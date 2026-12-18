@@ -181,9 +181,23 @@
     html:not(.dark) ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     html:not(.dark) input[type="date"],
     html:not(.dark) input[type="text"].report-input { color-scheme: light; }
+    
+    /* Погода: Canvas поверх всего, но клики проходят сквозь него */
+    #weatherCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999; 
+    }
   </style>
 </head>
-<body class="bg-[#080c14] text-slate-200 min-h-screen">
+<body class="bg-[#080c14] text-slate-200 min-h-screen relative overflow-x-hidden">
+
+  <!-- Канвас для погоды -->
+  <canvas id="weatherCanvas"></canvas>
 
   <div id="loginScreen" class="fixed inset-0 z-[100] flex items-center justify-center bg-[#080c14]">
     <div class="absolute inset-0 overflow-hidden pointer-events-none">
@@ -220,6 +234,7 @@
           </div>
         </div>
         <div class="flex sm:hidden items-center gap-1">
+          <button id="weatherBtnMob" class="w-8 h-8 rounded-lg bg-[#0f1624] border border-slate-700 text-slate-300 text-xs">🌤️</button>
           <button id="themeBtnMob" class="w-8 h-8 rounded-lg bg-[#0f1624] border border-slate-700 text-slate-300 text-xs">☀️</button>
           <button id="langBtnMob" class="w-8 h-8 rounded-lg bg-[#0f1624] border border-slate-700 text-slate-300 text-[10px] font-semibold">RU</button>
           <button id="logoutBtnMob" class="w-8 h-8 rounded-lg bg-[#0f1624] border border-slate-700 text-slate-400 text-xs">⎋</button>
@@ -242,6 +257,7 @@
           </button>
 
           <div class="hidden sm:flex gap-2">
+            <button id="weatherBtn" title="Погода" class="w-9 h-9 rounded-lg bg-[#0f1624] border border-slate-700 hover:border-brand-500 text-slate-300 text-sm transition">🌤️</button>
             <button id="themeBtn" title="Тема" data-i18n-title="themeTitle"
               class="w-9 h-9 rounded-lg bg-[#0f1624] border border-slate-700 hover:border-brand-500 text-slate-300 text-sm transition">☀️</button>
             <button id="langBtn" title="Язык" data-i18n-title="langTitle"
@@ -260,7 +276,7 @@
     </div>
   </section>
 
-  <main class="max-w-7xl mx-auto px-2 py-3 sm:px-4 sm:py-5 space-y-3 sm:space-y-5">
+  <main class="relative z-10 max-w-7xl mx-auto px-2 py-3 sm:px-4 sm:py-5 space-y-3 sm:space-y-5">
     <div class="flex flex-col lg:flex-row lg:items-center gap-2 sm:gap-3">
       <div id="tabs" class="flex gap-1.5 overflow-x-auto pb-1 scrollbar-hide"></div>
       <div id="statusFilter" class="flex gap-1.5 overflow-x-auto pb-1 lg:ml-auto scrollbar-hide"></div>
@@ -358,6 +374,134 @@
   </div>
 
 <script>
+/* =========================================================
+   ПОГОДА (Снег / Дождь / Ясно)
+   ========================================================= */
+const canvas = document.getElementById('weatherCanvas');
+const ctx = canvas.getContext('2d');
+let width, height;
+let particles = [];
+
+// Состояния: 'none', 'rain', 'snow'
+let weatherMode = localStorage.getItem('weatherMode') || 'none'; 
+let lightningAlpha = 0;
+let lastLightning = 0;
+
+function resize() {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+function initParticles() {
+  particles = [];
+  if (weatherMode === 'none') return;
+  
+  const count = weatherMode === 'snow' ? 150 : 200;
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      // Для снега
+      r: Math.random() * 2.5 + 1, 
+      speed: weatherMode === 'snow' ? Math.random() * 0.8 + 0.4 : Math.random() * 12 + 8,
+      drift: Math.random() * 0.6 - 0.3,
+      // Для дождя
+      length: Math.random() * 20 + 10,
+      opacity: Math.random() * 0.5 + 0.5
+    });
+  }
+}
+
+function updateWeatherBtn() {
+  const icons = {
+    'none': '🌤️',
+    'rain': '🌧️',
+    'snow': '❄️'
+  };
+  const titles = {
+    'none': 'Погода: Ясно (нажми для дождя)',
+    'rain': 'Погода: Дождь (нажми для снега)',
+    'snow': 'Погода: Снег (нажми для отключения)'
+  };
+  
+  document.querySelectorAll('#weatherBtn, #weatherBtnMob').forEach(btn => {
+    if (btn) {
+      btn.textContent = icons[weatherMode];
+      btn.title = titles[weatherMode];
+    }
+  });
+}
+
+function drawWeather() {
+  ctx.clearRect(0, 0, width, height);
+
+  // Молния (только в режиме дождя)
+  if (weatherMode === 'rain') {
+    if (Date.now() - lastLightning > 3000 && Math.random() < 0.01) {
+      lightningAlpha = 0.8;
+      lastLightning = Date.now();
+    }
+    if (lightningAlpha > 0) {
+      ctx.fillStyle = `rgba(255, 255, 255, ${lightningAlpha})`;
+      ctx.fillRect(0, 0, width, height);
+      lightningAlpha -= 0.05;
+      if (lightningAlpha < 0) lightningAlpha = 0;
+    }
+  }
+
+  if (weatherMode === 'snow') {
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+      
+      p.y += p.speed;
+      p.x += p.drift + Math.sin(p.y * 0.02) * 0.5; // Легкое покачивание
+
+      if (p.y > height) { p.y = -10; p.x = Math.random() * width; }
+      if (p.x > width) p.x = 0;
+      if (p.x < 0) p.x = width;
+    });
+  } else if (weatherMode === 'rain') {
+    ctx.strokeStyle = 'rgba(150, 200, 255, 0.6)';
+    ctx.lineWidth = 1.5;
+    ctx.lineCap = 'round';
+
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(p.x + p.drift * 10, p.y + p.length); // Наклон дождя
+      ctx.stroke();
+
+      p.y += p.speed;
+      p.x += p.drift;
+
+      if (p.y > height) { 
+        p.y = -20; 
+        p.x = Math.random() * width; 
+      }
+      if (p.x > width) p.x = 0;
+      if (p.x < 0) p.x = width;
+    });
+  }
+
+  requestAnimationFrame(drawWeather);
+}
+
+function toggleWeather() {
+  if (weatherMode === 'none') weatherMode = 'rain';
+  else if (weatherMode === 'rain') weatherMode = 'snow';
+  else weatherMode = 'none';
+  
+  localStorage.setItem('weatherMode', weatherMode);
+  updateWeatherBtn();
+  initParticles();
+}
+drawWeather();
+
 /* =========================================================
    МУЛЬТИЯЗЫЧНОСТЬ (RU / TJ)
    ========================================================= */
@@ -544,124 +688,47 @@ const STORAGE_VALUE = 'verified_true';
    БАЗА ДАННЫХ (ТУТ ВПИСЫВАЙТЕ НОМЕРА ТЕЛЕФОНОВ)
    ========================================================= */
 const OCCUPIED = [
-  /* БЛОК А */
-  {block:'А', number:'1/1', name:'№23 Сангов Илхомуддин Боронович', phone:'+992887005703', area:425.0, price:10500, roomAmount:4462500, paid:2112122, baqiya:2350378, history:[
-    {m:'2026-01',v:1338750},{m:'2026-03',v:178000},{m:'2026-04',v:86500},{m:'2026-05',v:90000},{m:'2026-06',v:82000},{m:'2026-07',v:85000}
-    ,{m:'2026-11',v:251872}
+  /* ==================== БЛОК А ==================== */
+  {block:'А', number:'8/4', name:'№63 Мирзозода Рухулло Саид', phone:'+992938440607', area:50.0, price:5000, roomAmount:250000, paid:36000, baqiya:214000, history:[
+    {m:'2026-10',v:28000},{m:'2026-11',v:4000},{m:'2026-12',v:4000}
   ]},
-  {block:'А', number:'1/2', name:'№22 Начимов Рахматулло Абдук', phone:'+992931909191', area:100.0, price:11000, roomAmount:1100000, paid:344000, baqiya:766000, history:[
-    {m:'2026-01',v:150000},{m:'2026-02',v:20000},{m:'2026-03',v:20000},{m:'2026-04',v:20000},{m:'2026-05',v:20000},{m:'2026-06',v:23000},{m:'2026-07',v:20000},{m:'2026-09',v:61000}
+  {block:'А', number:'7/4', name:'№50 Чумахмедова Мавлуда Абдур', phone:'+992884822323', area:50.0, price:4500, roomAmount:225000, paid:16000, baqiya:209000, history:[
+    {m:'2026-07',v:9000},{m:'2026-08',v:1500},{m:'2026-09',v:2500},{m:'2026-12',v:3000}
   ]},
-  {block:'А', number:'1/3', name:'№16 Хомидов Аличон Мукимчон', phone:'+992937455051', area:120.0, price:12000, roomAmount:1440000, paid:723847, baqiya:716153, history:[
-    {m:'2025-11',v:300000},{m:'2025-12',v:35100},{m:'2026-01',v:36000},{m:'2026-02',v:36300},{m:'2026-03',v:34500},{m:'2026-04',v:41600}
-    ,{m:'2026-05',v:38060},{m:'2026-06',v:34957},{m:'2026-07',v:32000},{m:'2026-08',v:103230},{m:'2026-11',v:32100}
+  {block:'А', number:'6/4', name:'№55 Назаров Ривочиддин Серг', phone:'+992938333436', area:50.0, price:500, roomAmount:250000, paid:80000, baqiya:170000, history:[
+    {m:'2026-06',v:50000},{m:'2026-07',v:11200},{m:'2026-08',v:5800},{m:'2026-09',v:6000},{m:'2026-11',v:7000}
+  ]},
+  {block:'А', number:'5/3', name:'№53 Нозимов Бекижон Абдушари', phone:'+992936006288', area:70.5, price:4500, roomAmount:317250, paid:45060, baqiya:272190, history:[
+    {m:'2026-08',v:9000},{m:'2026-09',v:9000},{m:'2026-10',v:9020},{m:'2026-11',v:9020},{m:'2026-12',v:9020}
+  ]},
+  {block:'А', number:'4/2', name:'№48 Шарифзода Далер Ахтамчон', phone:'+992883393636', area:69.3, price:5000, roomAmount:346500, paid:82600, baqiya:263900, history:[
+    {m:'2026-06',v:30000},{m:'2026-07',v:6600},{m:'2026-08',v:6500},{m:'2026-09',v:6600},{m:'2026-10',v:32900}
   ]},
   {block:'А', number:'3/3', name:'№25 Хабибова Сайпочо Карим', phone:'+992937045168', area:70.5, price:5000, roomAmount:352500, paid:172500, baqiya:180000, history:[
     {m:'2026-02',v:102500},{m:'2026-08',v:8334},{m:'2026-09',v:20000},{m:'2026-10',v:10000},{m:'2026-11',v:8334},{m:'2026-12',v:23332}
   ]},
   {block:'А', number:'3/6', name:'№19 Бекназаров Музаффар Саит..', phone:'+992900650362', area:70.5, price:5500, roomAmount:387750, paid:221725, baqiya:166025, history:[
-    {m:'2025-12',v:138945},{m:'2026-03',v:7540},{m:'2026-04',v:7540},{m:'2026-05',v:7540},{m:'2026-06',v:30160}
-    ,{m:'2026-10',v:15000}  ,{m:'2026-12',v:15000}
+    {m:'2025-12',v:138945},{m:'2026-03',v:7540},{m:'2026-04',v:7540},{m:'2026-05',v:7540},{m:'2026-06',v:30160},{m:'2026-10',v:15000},{m:'2026-12',v:15000}
   ]},
-  {block:'А', number:'4/2', name:'№48Шарифзода Далер Ахтамчон', phone:'+992883393636', area:69.3, price:5000, roomAmount:346500, paid:82600, baqiya:263900, history:[
-    {m:'2026-06',v:30000},{m:'2026-07',v:6600},{m:'2026-08',v:6500},{m:'2026-09',v:6600},{m:'2026-10',v:32900}
+  {block:'А', number:'1/1', name:'№16 Хомидов Аличон Мукимчон', phone:'+992937455051', area:120.0, price:12000, roomAmount:1440000, paid:723847, baqiya:716153, history:[
+    {m:'2025-11',v:300000},{m:'2025-12',v:35100},{m:'2026-01',v:36000},{m:'2026-02',v:36300},{m:'2026-03',v:34500},{m:'2026-04',v:41600},{m:'2026-05',v:38060},{m:'2026-06',v:34957},{m:'2026-07',v:32000},{m:'2026-08',v:103230},{m:'2026-11',v:32100}
   ]},
-  {block:'А', number:'5/3', name:'№53 Нозимов Бекижон Абдушари', phone:'+992936006288', area:70.5, price:4500, roomAmount:317250, paid:45060, baqiya:272190, history:[
-    {m:'2026-08',v:9000},{m:'2026-09',v:9000},{m:'2026-10',v:9020},{m:'2026-11',v:9020},{m:'2026-12',v:9020}
+  {block:'А', number:'1/2', name:'№23 Сангов Илхомуддин Боронович', phone:'+992887005703', area:425.0, price:10500, roomAmount:4462500, paid:2112122, baqiya:2350378, history:[
+    {m:'2026-01',v:1338750},{m:'2026-03',v:178000},{m:'2026-04',v:86500},{m:'2026-05',v:90000},{m:'2026-06',v:82000},{m:'2026-07',v:85000},{m:'2026-11',v:251872}
   ]},
-  {block:'А', number:'6/4', name:'№55 Назаров Ривочиддин Серг', phone:'+992938333436', area:50.0, price:500, roomAmount:250000, paid:80000, baqiya:170000, history:[
-    {m:'2026-06',v:50000},{m:'2026-07',v:11200},{m:'2026-08',v:5800},{m:'2026-09',v:6000},{m:'2026-11',v:7000}
+  {block:'А', number:'1/3', name:'№23 Сангов Илхомуддин Боронович', phone:'+992887005703', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
+  {block:'А', number:'1/4', name:'№23 Сангов Илхомуддин Боронович', phone:'+992887005703', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
+  {block:'А', number:'1/5', name:'№23 Сангов Илхомуддин Боронович', phone:'+992887005703', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
+  {block:'А', number:'1/6', name:'№22 Начимов Рахматулло Абдук', phone:'+992931909191', area:100.0, price:11000, roomAmount:1100000, paid:344000, baqiya:766000, history:[
+    {m:'2026-01',v:150000},{m:'2026-02',v:20000},{m:'2026-03',v:20000},{m:'2026-04',v:20000},{m:'2026-05',v:20000},{m:'2026-06',v:23000},{m:'2026-07',v:20000},{m:'2026-09',v:61000}
   ]},
-  {block:'А', number:'7/4', name:'№50 Чумахмедова Мавлуда Абдур', phone:'+992884822323', area:50.0, price:4500, roomAmount:225000, paid:16000, baqiya:209000, history:[
-    {m:'2026-07',v:9000},{m:'2026-08',v:1500},{m:'2026-09',v:2500},{m:'2026-12',v:3000}
-  ]},
-   {block:'А', number:'8/8', name:'№70 Абдурахмонов Чумабек Муродбекович', phone:'+992934165355', area:66.5, price:5500, roomAmount:365750, paid:0, baqiya:365750, history:[
-  
-  ]},
-  {block:'А', number:'8/4', name:'№63 Мирзозода Рухулло Саид', phone:'+992938440607', area:50.0, price:5000, roomAmount:250000, paid:36000, baqiya:214000, history:[
-    {m:'2026-10',v:28000}, {m:'2026-11',v:4000},, {m:'2026-12',v:4000},
+  {block:'А', number:'1/7', name:'№6 Розиков Сайжамил Чалил', phone:'+992110998484', area:120.0, price:1200, roomAmount:1327639, paid:599310, baqiya:728329, history:[
+    {m:'2025-08',v:345000},{m:'2025-09',v:9350},{m:'2025-10',v:15725},{m:'2025-11',v:18600},{m:'2025-12',v:18600},{m:'2026-01',v:23375},{m:'2026-02',v:19000},{m:'2026-03',v:19200},{m:'2026-04',v:18700},{m:'2026-05',v:18560},{m:'2026-06',v:34000},{m:'2026-10',v:20000},{m:'2026-11',v:20000}
   ]},
 
-  /* БЛОК Б */
-   {block:'Б', number:'0/3', name:'№67 Гуломов Фирдавс Зикруллоевич', phone:'+992', area:18.0, price:9000, roomAmount:162000, paid:150000, baqiya:12000, history:[
-  {m:'2026-11',v:150000}
-  ]},
-  {block:'Б', number:'0/4', name:'№58 Эмомов Чума Халил', phone:'+992937006694', area:120.0, price:12000, roomAmount:1440000, paid:500000, baqiya:940000, history:[
-    {m:'2026-08',v:180000},{m:'2026-09',v:120000},{m:'2026-10',v:100000},{m:'2026-11',v:100000}
-  ]},
-  {block:'Б', number:'1/1', name:'Азизов Шукрулло Махмад', phone:'+992', area:null, price:null, roomAmount:null, paid:0, baqiya:null, history:[]},
-  {block:'Б', number:'1/2', name:'№24 Качулов Махмадхуча Юсуф', phone:'+992934466444', area:120.0, price:1100, roomAmount:1320000, paid:1040000, baqiya:280000, history:[
-    {m:'2026-02',v:840000},{m:'2026-11',v:200000}
-  ]},
-  {block:'Б', number:'1/3', name:'№24 Шарипов Шамсиддин Саид', phone:'+992930223322', area:120.0, price:1200, roomAmount:1440000, paid:370000, baqiya:1070000, history:[
-    {m:'2026-01',v:150000},{m:'2026-02',v:20000},{m:'2026-03',v:20000},{m:'2026-04',v:15000},{m:'2026-05',v:15000},{m:'2026-06',v:50000},{m:'2026-07',v:20000},{m:'2026-08',v:15000}
-    ,{m:'2026-10',v:45000} ,{m:'2026-11',v:20000}
-  ]},
-  {block:'Б', number:'1/4', name:'№15 Хомидов Аличон Муким', phone:'+992937455051', area:70.0, price:11500, roomAmount:805000, paid:666690, baqiya:138310, history:[
-    {m:'2025-11',v:200000},{m:'2025-12',v:72500},{m:'2026-01',v:15000},{m:'2026-02',v:45000},{m:'2026-03',v:20000},{m:'2026-04',v:80000}
-    ,{m:'2026-05',v:73000},{m:'2026-08',v:15000},{m:'2026-09',v:15000},{m:'2026-10',v:41290},{m:'2026-11',v:15000},{m:'2026-12',v:74900}
-  ]},
-  {block:'Б', number:'1/5', name:'№7 Точибаева Мухабатхон', phone:'+992931203600', area:120.0, price:1200, roomAmount:1327639, paid:632139, baqiya:695500, history:[
-    {m:'2025-08',v:200000},{m:'2025-09',v:37400},{m:'2025-10',v:40529},{m:'2025-11',v:37200},{m:'2025-12',v:27900},{m:'2026-01',v:37400}
-    ,{m:'2026-02',v:33250},{m:'2026-03',v:38400},{m:'2026-04',v:28050},{m:'2026-05',v:31650},{m:'2026-06',v:25000},{m:'2026-07',v:35360}
-    ,{m:'2026-10',v:30000},{m:'2026-11',v:30000}
-  ]},
-  {block:'Б', number:'2/1', name:'№6 Розиков Сайжамил Чалил', phone:'+992110998484', area:120.0, price:1200, roomAmount:1327639, paid:599310, baqiya:728329, history:[
-    {m:'2025-08',v:345000},{m:'2025-09',v:9350},{m:'2025-10',v:15725},{m:'2025-11',v:18600},{m:'2025-12',v:18600},{m:'2026-01',v:23375}
-    ,{m:'2026-02',v:19000},{m:'2026-03',v:19200},{m:'2026-04',v:18700},{m:'2026-05',v:18560},{m:'2026-06',v:34000}
-    ,{m:'2026-10',v:20000},{m:'2026-11',v:20000}
-  ]},
-  {block:'Б', number:'3/7', name:'№36 Сафаров Мирзоназар Саймуза', phone:'+992931985678', area:69.3, price:5200, roomAmount:360360, paid:200676, baqiya:159694, history:[
-    {m:'2026-04',v:120000},{m:'2026-05',v:10023},{m:'2026-06',v:10607},{m:'2026-07',v:12530},{m:'2026-08',v:11504},{m:'2026-09',v:12012},{m:'2026-10',v:12000}
-    ,{m:'2026-11',v:12000}
-  ]},
-   {block:'Б', number:'3/8', name:'№65 Акобиров Махсудчон Махмудович', phone:'+992934028281', area:66.5, price:5900, roomAmount:392350, paid:168920, baqiya:223430, history:[
-    {m:'2026-11',v:137000},{m:'2026-11',v:31920}
-  ]},
-  {block:'Б', number:'4/1', name:'№44 Фозилов Хадятулло Шамс', phone:'+992', area:118.0, price:5300, roomAmount:625400, paid:253000, baqiya:372400, history:[
-    {m:'2026-05',v:180000},{m:'2026-10',v:73000}
-  ]},
-  {block:'Б', number:'4/2', name:'№44 Фозилов Хадятулло Шамс', phone:'+992', area:null, price:null, roomAmount:null, paid:0, baqiya:null, history:[]},
-  {block:'Б', number:'4/4', name:'№11 Сафаров Сангак Рач', phone:'+992', area:49.8, price:4000, roomAmount:200000, paid:200000, baqiya:0, history:[
-    {m:'2025-11',v:100000},{m:'2025-12',v:74000},{m:'2026-06',v:25000}
-  ]},
-  {block:'Б', number:'4/6', name:'№37 Умронов Амрулло Диловар', phone:'+992938383238', area:70.5, price:5000, roomAmount:352500, paid:200000, baqiya:152500, history:[
-    {m:'2026-04',v:200000}
-  ]},
-  {block:'Б', number:'5/2', name:'№51 Шарипов Мухаммадчон Саф', phone:'+79242046097', area:70.5, price:4500, roomAmount:317250, paid:177000, baqiya:140250, history:[
-    {m:'2026-07',v:100000},{m:'2026-08',v:10000},{m:'2026-09',v:10000},{m:'2026-10',v:37000},{m:'2026-12',v:20000}
-  ]},
-   {block:'Б', number:'5/3', name:'№69 Фозилов Зикруллох Мулочонович', phone:'+992937062546', area:70.5, price:5500, roomAmount:387750, paid:38000, baqiya:349750, history:[
-    {m:'2026-11',v:38000}
-  ]},
-  {block:'Б', number:'5/4', name:'№38 Асроров Муродбек Давлат', phone:'+79955578869', area:49.8, price:4317, roomAmount:215000, paid:106027, baqiya:108973, history:[
-    {m:'2026-04',v:64000},{m:'2026-05',v:6017},{m:'2026-06',v:6000},{m:'2026-07',v:6000},{m:'2026-08',v:6010},{m:'2026-09',v:6000}
-    ,{m:'2026-10',v:6000},{m:'2026-11',v:6000}
-  ]},
-  {block:'Б', number:'5/5', name:'№42 Шамсов Саймуддин Ахлид', phone:'+992937878007', area:49.8, price:5000, roomAmount:250000, paid:145000, baqiya:105000, history:[
-    {m:'2026-05',v:123000},{m:'2026-10',v:22000}
-  ]},
-  {block:'Б', number:'5/8', name:'№54 Икромов Умар Толибович', phone:'+7474697799', area:66.5, price:4850, roomAmount:322525, paid:72500, baqiya:253025, history:[
-    {m:'2026-07',v:22500},{m:'2026-08',v:12500},{m:'2026-09',v:12500},{m:'2026-10',v:12500},{m:'2026-11',v:12500}
-  ]},
-  {block:'Б', number:'6/4', name:'№73 Грибель Алеся Ивановна', phone:'+992935003355', area:49.8, price:5800, roomAmount:290000, paid:100000, baqiya:190000, history:[
-    {m:'2026-12',v:100000}
-  ]},
-  
-  {block:'Б', number:'6/7', name:'№66 Додарбеков Рахмончон  Карим', phone:'+992931171997', area:69.3, price:4850, roomAmount:360000, paid:139500, baqiya:220500, history:[
-    {m:'2026-11',v:108000},{m:'2026-12',v:31500}
-  ]},
-  {block:'Б', number:'6/8', name:'№46 Жураев Абдухолик Махм', phone:'+992938140909', area:66.5, price:4800, roomAmount:319200, paid:189200, baqiya:130000, history:[
-    {m:'2026-06',v:100000},{m:'2026-07',v:5000},{m:'2026-08',v:30000},{m:'2026-12',v:24200}
-  ]},
-  {block:'Б', number:'7/4', name:'№52 Мухритдинов Одилжон Ак', phone:'+992', area:50.0, price:4300, roomAmount:215000, paid:165000, baqiya:50000, history:[
-    {m:'2026-07',v:150000},{m:'2026-08',v:5000},{m:'2026-09',v:10000}
-  ]},
-  {block:'Б', number:'7/5', name:'№61 Сангаков Убайдулло Рахматуллоевич', phone:'+9929774596283', area:50.0, price:5000, roomAmount:250000, paid:107450, baqiya:142550, history:[
-    {m:'2026-10',v:82800}, {m:'2026-11',v:10650}, {m:'2026-12',v:14000}
-  ]},
-   {block:'Б', number:'8/1', name:'№71 Собиров Назарали Курбоналиевич', phone:'+992935000626', area:47.0, price:5000, roomAmount:235000, paid:0, baqiya:235000, history:[
-
+  /* ==================== БЛОК Б ==================== */
+  {block:'Б', number:'9/5', name:'№35 Хомидов Аличон Муким', phone:'+992937455051', area:49.8, price:4000, roomAmount:200000, paid:102000, baqiya:98000, history:[
+    {m:'2026-04',v:50000},{m:'2026-05',v:6000},{m:'2026-06',v:6000},{m:'2026-08',v:10000},{m:'2026-09',v:10000},{m:'2026-10',v:10000},{m:'2026-11',v:10000}
   ]},
   {block:'Б', number:'8/3', name:'№62 Муминзода Мухаммадсолех', phone:'+992918485980', area:70.5, price:4920, roomAmount:346860, paid:29000, baqiya:317860, history:[
     {m:'2026-10',v:10000},{m:'2026-11',v:12000},{m:'2026-12',v:7000}
@@ -669,10 +736,80 @@ const OCCUPIED = [
   {block:'Б', number:'8/5', name:'№40 Каримова Матлубахон Джур', phone:'+992', area:49.8, price:4000, roomAmount:200000, paid:200000, baqiya:0, history:[
     {m:'2026-05',v:80000},{m:'2026-06',v:60000},{m:'2026-10',v:30000},{m:'2026-12',v:16000},{m:'2026-12',v:14000}
   ]},
-  {block:'Б', number:'9/5', name:'№35 Хомидов Аличон Муким', phone:'+992937455051', area:49.8, price:4000, roomAmount:200000, paid:102000, baqiya:98000, history:[
-    {m:'2026-04',v:50000},{m:'2026-05',v:6000},{m:'2026-06',v:6000},{m:'2026-08',v:10000},{m:'2026-09',v:10000},{m:'2026-10',v:10000}
-    ,{m:'2026-11',v:10000}
+  {block:'Б', number:'7/4', name:'№52 Мухритдинов Одилжон Ак', phone:'+992', area:50.0, price:4300, roomAmount:215000, paid:165000, baqiya:50000, history:[
+    {m:'2026-07',v:150000},{m:'2026-08',v:5000},{m:'2026-09',v:10000}
   ]},
+  {block:'Б', number:'7/5', name:'№61 Сангаков Убайдулло Рахматуллоевич', phone:'+9929774596283', area:50.0, price:5000, roomAmount:250000, paid:107450, baqiya:142550, history:[
+    {m:'2026-10',v:82800},{m:'2026-11',v:10650},{m:'2026-12',v:14000}
+  ]},
+  {block:'Б', number:'6/7', name:'№66 Додарбеков Рахмончон Карим', phone:'+992931171997', area:69.3, price:4850, roomAmount:360000, paid:139500, baqiya:220500, history:[
+    {m:'2026-11',v:108000},{m:'2026-12',v:31500}
+  ]},
+  {block:'Б', number:'6/8', name:'№46 Жураев Абдухолик Махм', phone:'+992938140909', area:66.5, price:4800, roomAmount:319200, paid:189200, baqiya:130000, history:[
+    {m:'2026-06',v:100000},{m:'2026-07',v:5000},{m:'2026-08',v:30000},{m:'2026-12',v:24200}
+  ]},
+  {block:'Б', number:'5/3', name:'№51 Шарипов Мухаммадчон Саф', phone:'+79242046097', area:70.5, price:4500, roomAmount:317250, paid:177000, baqiya:140250, history:[
+    {m:'2026-07',v:100000},{m:'2026-08',v:10000},{m:'2026-09',v:10000},{m:'2026-10',v:37000},{m:'2026-12',v:20000}
+  ]},
+  {block:'Б', number:'5/4', name:'№38 Асроров Муродбек Давлат', phone:'+79955578869', area:49.8, price:4317, roomAmount:215000, paid:106027, baqiya:108973, history:[
+    {m:'2026-04',v:64000},{m:'2026-05',v:6017},{m:'2026-06',v:6000},{m:'2026-07',v:6000},{m:'2026-08',v:6010},{m:'2026-09',v:6000},{m:'2026-10',v:6000},{m:'2026-11',v:6000}
+  ]},
+  {block:'Б', number:'5/5', name:'№42 Шамсов Саймуддин Ахлид', phone:'+992937878007', area:49.8, price:5000, roomAmount:250000, paid:145000, baqiya:105000, history:[
+    {m:'2026-05',v:123000},{m:'2026-10',v:22000}
+  ]},
+  {block:'Б', number:'4/1', name:'№44 Фозилов Хадятулло Шамс', phone:'+992', area:118.0, price:5300, roomAmount:625400, paid:253000, baqiya:372400, history:[
+    {m:'2026-05',v:180000},{m:'2026-10',v:73000}
+  ]},
+  {block:'Б', number:'4/2', name:'№44 Фозилов Хадятулло Шамс', phone:'+992', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
+  {block:'Б', number:'4/4', name:'№11 Сафаров Сангак Рач', phone:'+992', area:49.8, price:4000, roomAmount:200000, paid:200000, baqiya:0, history:[
+    {m:'2025-11',v:100000},{m:'2025-12',v:74000},{m:'2026-06',v:25000}
+  ]},
+  {block:'Б', number:'4/5', name:'№101 Караев Шерали', phone:'', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
+  {block:'Б', number:'4/6', name:'№37 Умронов Амрулло Диловар', phone:'+992938383238', area:70.5, price:5000, roomAmount:352500, paid:200000, baqiya:152500, history:[
+    {m:'2026-04',v:200000}
+  ]},
+  {block:'Б', number:'5/8', name:'№54 Икромов Умар Толибович', phone:'+7474697799', area:66.5, price:4850, roomAmount:322525, paid:72500, baqiya:253025, history:[
+    {m:'2026-07',v:22500},{m:'2026-08',v:12500},{m:'2026-09',v:12500},{m:'2026-10',v:12500},{m:'2026-11',v:12500}
+  ]},
+  {block:'Б', number:'3/2', name:'№100 Муминов Зайнин Абдурахимович', phone:'', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
+  {block:'Б', number:'3/5', name:'№101 Караев Шерали', phone:'', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
+  {block:'Б', number:'3/6', name:'№102 Абулозода Манучехр', phone:'', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
+  {block:'Б', number:'3/7', name:'№36 Сафаров Мирзоназар Саймуза', phone:'+992931985678', area:69.3, price:5200, roomAmount:360360, paid:200676, baqiya:159694, history:[
+    {m:'2026-04',v:120000},{m:'2026-05',v:10023},{m:'2026-06',v:10607},{m:'2026-07',v:12530},{m:'2026-08',v:11504},{m:'2026-09',v:12012},{m:'2026-10',v:12000},{m:'2026-11',v:12000}
+  ]},
+  {block:'Б', number:'3/8', name:'№65 Акобиров Махсудчон Махмудович', phone:'+992934028281', area:66.5, price:5900, roomAmount:392350, paid:168920, baqiya:223430, history:[
+    {m:'2026-11',v:137000},{m:'2026-11',v:31920}
+  ]},
+  {block:'Б', number:'1/1', name:'№24 Качулов Махмадхуча Юсуф', phone:'+992934466444', area:120.0, price:1100, roomAmount:1320000, paid:1040000, baqiya:280000, history:[
+    {m:'2026-02',v:840000},{m:'2026-11',v:200000}
+  ]},
+  {block:'Б', number:'1/2', name:'№7 Точибаева Мухабатхон', phone:'+992931203600', area:120.0, price:1200, roomAmount:1327639, paid:632139, baqiya:695500, history:[
+    {m:'2025-08',v:200000},{m:'2025-09',v:37400},{m:'2025-10',v:40529},{m:'2025-11',v:37200},{m:'2025-12',v:27900},{m:'2026-01',v:37400},{m:'2026-02',v:33250},{m:'2026-03',v:38400},{m:'2026-04',v:28050},{m:'2026-05',v:31650},{m:'2026-06',v:25000},{m:'2026-07',v:35360},{m:'2026-10',v:30000},{m:'2026-11',v:30000}
+  ]},
+  {block:'Б', number:'1/3', name:'№15 Хомидов Аличон Муким', phone:'+992937455051', area:70.0, price:11500, roomAmount:805000, paid:666690, baqiya:138310, history:[
+    {m:'2025-11',v:200000},{m:'2025-12',v:72500},{m:'2026-01',v:15000},{m:'2026-02',v:45000},{m:'2026-03',v:20000},{m:'2026-04',v:80000},{m:'2026-05',v:73000},{m:'2026-08',v:15000},{m:'2026-09',v:15000},{m:'2026-10',v:41290},{m:'2026-11',v:15000},{m:'2026-12',v:74900}
+  ]},
+  {block:'Б', number:'1/4', name:'№24 Шарипов Шамсиддин Саид', phone:'+992930223322', area:120.0, price:1200, roomAmount:1440000, paid:370000, baqiya:1070000, history:[
+    {m:'2026-01',v:150000},{m:'2026-02',v:20000},{m:'2026-03',v:20000},{m:'2026-04',v:15000},{m:'2026-05',v:15000},{m:'2026-06',v:50000},{m:'2026-07',v:20000},{m:'2026-08',v:15000},{m:'2026-10',v:45000},{m:'2026-11',v:20000}
+  ]},
+  {block:'Б', number:'1/5', name:'№58 Эмомов Чума Халил', phone:'+992937006694', area:120.0, price:12000, roomAmount:1440000, paid:500000, baqiya:940000, history:[
+    {m:'2026-08',v:180000},{m:'2026-09',v:120000},{m:'2026-10',v:100000},{m:'2026-11',v:100000}
+  ]},
+  {block:'Б', number:'0/3', name:'№67 Гуломов Фирдавс Зикруллоевич', phone:'+992', area:18.0, price:9000, roomAmount:162000, paid:150000, baqiya:12000, history:[
+    {m:'2026-11',v:150000}
+  ]},
+
+  /* ==================== Дополнительные (позиции не были в таблице) ==================== */
+  {block:'А', number:'8/8', name:'№70 Абдурахмонов Чумабек Муродбекович', phone:'+992934165355', area:66.5, price:5500, roomAmount:365750, paid:0, baqiya:365750, history:[]},
+  {block:'Б', number:'6/4', name:'№73 Грибель Алеся Ивановна', phone:'+992935003355', area:49.8, price:5800, roomAmount:290000, paid:100000, baqiya:190000, history:[
+    {m:'2026-12',v:100000}
+  ]},
+  {block:'Б', number:'5/3-extra', name:'№69 Фозилов Зикруллох Мулочонович', phone:'+992937062546', area:70.5, price:5500, roomAmount:387750, paid:38000, baqiya:349750, history:[
+    {m:'2026-11',v:38000}
+  ]},
+  {block:'Б', number:'8/1', name:'№71 Собиров Назарали Курбоналиевич', phone:'+992935000626', area:47.0, price:5000, roomAmount:235000, paid:0, baqiya:235000, history:[]},
+  {block:'Б', number:'unknown', name:'Азизов Шукрулло Махмад (непонятный)', phone:'+992', area:0, price:0, roomAmount:0, paid:0, baqiya:0, history:[]},
+
 
   /* БЛОК В */
   {block:'В', number:'0/1', name:'№57 Ахмадчонов Зиевиддин Кием', phone:'+992119999565', area:70.0, price:10500, roomAmount:735000, paid:630000, baqiya:105000, history:[
@@ -773,10 +910,10 @@ const OCCUPIED = [
   ]}
 ];
 
-const LAYOUT = [
-  {floor:0,  units:[1,2,3,4,5]},
-  {floor:1,  units:[1,2,3,4,5]},
-  {floor:2,  units:[1,2,3,4,5]},
+const LAYOUT_AB = [
+  {floor:0,  units:[1,2,3,4,5,6,7]}, // 7 магазинов
+  {floor:1,  units:[1,2,3,4,5,6,7]}, // 7 магазинов
+  {floor:2,  units:[1,2,3,4,5,6,7]}, // 7 магазинов
   {floor:3,  units:[1,2,3,4,5,6,7,8]},
   {floor:4,  units:[1,2,3,4,5,6,7,8]},
   {floor:5,  units:[1,2,3,4,5,6,7,8]},
@@ -786,11 +923,32 @@ const LAYOUT = [
   {floor:9,  units:[1,2,3,4,5,6,7,8]},
   {floor:10, units:[1,2,3,4,5]}
 ];
+
+const LAYOUT_V = [
+  {floor:0,  units:[1,2,3,4,5]}, // 5 магазинов (как было)
+  {floor:1,  units:[1,2,3,4,5]}, // 5 магазинов (как было)
+  {floor:2,  units:[1,2,3,4,5]}, // 5 магазинов (как было)
+  {floor:3,  units:[1,2,3,4,5,6,7,8]},
+  {floor:4,  units:[1,2,3,4,5,6,7,8]},
+  {floor:5,  units:[1,2,3,4,5,6,7,8]},
+  {floor:6,  units:[1,2,3,4,5,6,7,8]},
+  {floor:7,  units:[1,2,3,4,5,6,7,8]},
+  {floor:8,  units:[1,2,3,4,5,6,7,8]},
+  {floor:9,  units:[1,2,3,4,5,6,7,8]},
+  {floor:10, units:[1,2,3,4,5]}
+];
+
+// Функция, которая выбирает нужную планировку в зависимости от блока
+function getLayout(block) {
+  return (block === 'А' || block === 'Б') ? LAYOUT_AB : LAYOUT_V;
+}
+
 const BLOCKS = ['А','Б','В'];
 
 const ALL_OBJECTS = [];
 BLOCKS.forEach(block => {
-  LAYOUT.forEach(({floor, units}) => {
+  const blockLayout = getLayout(block);
+  blockLayout.forEach(({floor, units}) => {
     units.forEach(unit => {
       const number = `${floor}/${unit}`;
       const occ = OCCUPIED.find(o => o.block === block && o.number === number);
@@ -902,8 +1060,9 @@ function renderStatusFilter() {
 
 function renderChessboard(block) {
   const objects = ALL_OBJECTS.filter(o => o.block === block);
-  const floors = [...new Set(LAYOUT.map(l => l.floor))].sort((a,b) => b - a);
-  const maxUnits = Math.max(...LAYOUT.map(l => l.units.length));
+  const blockLayout = getLayout(block);
+  const floors = [...new Set(blockLayout.map(l => l.floor))].sort((a,b) => b - a);
+  const maxUnits = Math.max(...blockLayout.map(l => l.units.length));
 
   const houseSvg = `<svg class="apt-sq-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -912,7 +1071,7 @@ function renderChessboard(block) {
 
   let rows = '';
   floors.forEach(floor => {
-    const units = LAYOUT.find(l => l.floor === floor).units;
+    const units = blockLayout.find(l => l.floor === floor).units;
     let cells = '';
     for (let i = 1; i <= maxUnits; i++) {
       if (units.includes(i)) {
@@ -1576,389 +1735,134 @@ async function loadReportsFromServer() {
     pageToken = data.nextPageToken || '';
   } while (pageToken);
 
-  collected.forEach(doc => {
-    const item = fsDocToReport(doc);
-    if (!item.id) return;
-    const exp = Number(item.deleteAfter || 0);
-    if (!exp || exp <= now) { expiredIds.push(item.id); return; }
-    if (item.reportType && fresh[item.reportType]) fresh[item.reportType].push(item);
+  collected.forEach(d => {
+    const r = fsDocToReport(d);
+    if (r.deleteAfter && Number(r.deleteAfter) < now) {
+      expiredIds.push(r.id);
+    } else {
+      if (fresh[r.reportType]) fresh[r.reportType].push(r);
+    }
   });
 
-  if (expiredIds.length) {
-    await Promise.all(expiredIds.map(id => deleteReportDoc(id).catch(err => {
-      console.warn('Не удалось удалить просроченный отчёт:', id, err);
-    })));
+  for (const id of expiredIds) {
+    try { await deleteReportDoc(id); } catch (e) {}
   }
-
-  Object.keys(fresh).forEach(k => {
-    fresh[k].sort((a, b) => (Number(b.dateUploaded) || 0) - (Number(a.dateUploaded) || 0));
-  });
 
   reportsCache = fresh;
-  return reportsCache;
+  reportsState = 'ready';
 }
 
-async function prepareImageDataUrl(file) {
-  const MAX_ORIGINAL = 30 * 1024 * 1024;
-  if (file.size > MAX_ORIGINAL) throw new Error('Файл слишком большой (макс. 30 МБ): ' + file.name);
-  if (!file.type || !file.type.startsWith('image/')) throw new Error('Не изображение: ' + (file.name || 'файл'));
-  const dataUrl = await new Promise((resolve, reject) => {
-    const fr = new FileReader();
-    fr.onload = () => resolve(String(fr.result || ''));
-    fr.onerror = () => reject(new Error('Не удалось прочитать файл'));
-    fr.readAsDataURL(file);
-  });
-  const img = await new Promise((resolve, reject) => {
-    const i = new Image();
-    i.onload = () => resolve(i);
-    i.onerror = () => reject(new Error('Формат не поддерживается браузером: ' + (file.name || '')));
-    i.src = dataUrl;
-  });
-  const MAX_SIDE = 1800;
-  let w = img.naturalWidth || img.width;
-  let h = img.naturalHeight || img.height;
-  if (!w || !h) throw new Error('Пустое изображение');
-  if (w > MAX_SIDE || h > MAX_SIDE) {
-    const k = MAX_SIDE / Math.max(w, h);
-    w = Math.max(1, Math.round(w * k));
-    h = Math.max(1, Math.round(h * k));
-  }
-  const canvas = document.createElement('canvas');
-  canvas.width = w; canvas.height = h;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, w, h);
-  ctx.drawImage(img, 0, 0, w, h);
-  return canvas.toDataURL('image/jpeg', 0.75);
-}
-
-function dataUrlToBlob(dataUrl) {
-  const comma = dataUrl.indexOf(',');
-  const header = dataUrl.slice(0, comma);
-  const b64 = dataUrl.slice(comma + 1);
-  const mime = (header.match(/data:([^;]+)/) || [])[1] || 'image/jpeg';
-  const bin = atob(b64);
-  const len = bin.length;
-  const bytes = new Uint8Array(len);
-  for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
-  return new Blob([bytes], { type: mime });
-}
-
-async function uploadImageToImgBB(file) {
-  const jpegDataUrl = await prepareImageDataUrl(file);
-  const blob = dataUrlToBlob(jpegDataUrl);
-  const form = new FormData();
-  form.append('image', blob, 'report.jpg');
-  let lastErr = null;
-  for (const key of IMGBB_KEYS) {
-    try {
-      const res = await fetch('https://api.imgbb.com/1/upload?key=' + key, {
-        method: 'POST',
-        body: form
+function renderReports() {
+  const wrap = document.getElementById('reportsBody');
+  if (reportsState === 'loading' || reportsState === 'idle') {
+    wrap.innerHTML = `<div class="text-center text-xs text-slate-500 py-4">${t('loadingReports')}</div>`;
+    if (reportsState === 'idle') {
+      reportsState = 'loading';
+      loadReportsFromServer().then(renderReports).catch(err => {
+        reportsState = 'error';
+        reportsError = err.message;
+        renderReports();
       });
-      if (!res.ok) {
-        let txt = '';
-        try { txt = await res.text(); } catch (e) {}
-        throw new Error('HTTP ' + res.status + ' ' + String(txt).slice(0, 200));
-      }
-      const data = await res.json();
-      if (data && data.data && data.data.url) return data.data.url;
-      throw new Error('Пустой ответ ImgBB');
-    } catch (e) { lastErr = e; }
-  }
-  throw lastErr || new Error('Не удалось загрузить изображение');
-}
-
-function todayKey() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-
-function getDailyCount() {
-  try {
-    const raw = localStorage.getItem('dailyUploadCount') || '{}';
-    const obj = JSON.parse(raw);
-    return obj[todayKey()] || 0;
-  } catch (e) { return 0; }
-}
-
-function incDailyCount(n = 1) {
-  try {
-    const raw = localStorage.getItem('dailyUploadCount') || '{}';
-    const obj = JSON.parse(raw);
-    const k = todayKey();
-    obj[k] = (obj[k] || 0) + n;
-    Object.keys(obj).forEach(dk => { if (dk !== k) delete obj[dk]; });
-    localStorage.setItem('dailyUploadCount', JSON.stringify(obj));
-  } catch (e) {}
-}
-
-async function renderReports() {
-  const body = document.getElementById('reportsBody');
-  if (!body) return;
-  body.innerHTML = `<div class="text-center py-8 text-slate-500 text-xs">${t('loadingReports')}</div>`;
-  try {
-    await loadReportsFromServer();
-    reportsState = 'loaded';
-    reportsError = '';
-  } catch (e) {
-    reportsState = 'error';
-    reportsError = String(e.message || e);
-  }
-  if (reportsState === 'error') {
-    body.innerHTML = `
-      <div class="text-center py-6">
-        <div class="text-rose-400 text-xs mb-2">${t('firebaseErr')}${reportsError}</div>
-        <button onclick="renderReports()" class="px-3 py-1.5 rounded-lg bg-brand-500 text-slate-950 text-xs font-medium">${t('retry')}</button>
-        <p class="text-[10px] text-slate-500 mt-3 max-w-md mx-auto">${t('rulesHint')}</p>
-      </div>`;
+    }
     return;
   }
-  const daily = getDailyCount();
-  body.innerHTML = `
-    <div class="mb-4 p-3 bg-[#080c14]/60 border border-slate-800 rounded-xl">
-      <span class="text-xs text-slate-400">${t('dailyUploadedToday')}: <b class="text-brand-500">${daily}/${DAILY_LIMIT}</b></span>
-    </div>
-    <div class="space-y-6">
-      ${REPORT_IDS.map(id => renderReportCard(id)).join('')}
-    </div>
-  `;
-  REPORT_IDS.forEach(id => {
-    const inp = document.getElementById('upload-' + id);
-    if (inp) inp.onchange = () => handleUpload(id, inp.files);
-  });
-}
-
-function renderReportCard(id) {
-  const list = reportsFor(id);
-  const items = list.length
-    ? list.map(r => `
-        <div class="bg-[#080c14]/60 border border-slate-800 rounded-lg p-2 mb-2 flex gap-2 items-start">
-          <a href="${r.imageUrl}" target="_blank" class="shrink-0">
-            <img src="${r.imageUrl}" class="w-16 h-16 object-cover rounded border border-slate-700" />
-          </a>
-          <div class="flex-1 min-w-0">
-            <div class="text-[11px] text-slate-300">${r.customDate || t('reportNoteEmpty')} · ${r.note || t('reportNoteEmpty')}</div>
-            <div class="text-[10px] text-slate-500 mt-0.5">${t('uploadedAt')}: ${new Date(Number(r.dateUploaded)).toLocaleString()}</div>
-            <div class="text-[10px] text-amber-400/80">${t('expiresAt')}: ${new Date(Number(r.deleteAfter)).toLocaleString()}</div>
-          </div>
-          <button onclick="deleteReport('${r.id}')" class="text-rose-400 hover:text-rose-300 text-xs px-1">✕</button>
-        </div>
-      `).join('')
-    : `<div class="text-[11px] text-slate-500 text-center py-2">${t('noReports')}</div>`;
-  return `
-    <div class="border border-slate-800 rounded-xl overflow-hidden">
-      <div class="px-3 py-2 bg-[#0f1624] border-b border-slate-800">
-        <h4 class="text-xs font-semibold">${reportName(id)}</h4>
+  
+  if (reportsState === 'error') {
+    wrap.innerHTML = `
+      <div class="text-center text-xs text-rose-400 py-4">
+        ${t('firebaseErr')} ${reportsError}
+        <br><button onclick="loadReportsFromServer().then(renderReports)" class="mt-2 px-3 py-1 bg-slate-800 rounded">${t('retry')}</button>
+        <div class="mt-2 text-[10px] text-slate-500">${t('rulesHint')}</div>
       </div>
-      <div class="p-3">
-        ${items}
-        <label class="block mt-2">
-          <input type="file" id="upload-${id}" accept="image/*" multiple class="hidden" />
-          <span class="block text-center text-[11px] py-2 rounded-lg bg-brand-500/10 border border-brand-500/30 text-brand-500 cursor-pointer hover:bg-brand-500/20 transition">${t('uploadBtn')}</span>
-        </label>
-      </div>
-    </div>
-  `;
-}
-
-async function handleUpload(reportId, files) {
-  if (!files || !files.length) return;
-  const daily = getDailyCount();
-  const remaining = DAILY_LIMIT - daily;
-  if (remaining <= 0) { alert(t('dailyLimitReached')); return; }
-  const toUpload = Array.from(files).slice(0, remaining);
-  if (toUpload.length < files.length) alert(t('dailyLimitPartial'));
-  for (const file of toUpload) {
-    try {
-      const url = await uploadImageToImgBB(file);
-      const now = Date.now();
-      const item = {
-        id: 'r_' + now + '_' + Math.random().toString(36).slice(2, 8),
-        reportType: reportId,
-        imageUrl: url,
-        dateUploaded: now,
-        deleteAfter: now + REPORT_TTL,
-        customDate: '',
-        note: ''
-      };
-      await addReportDoc(item);
-      incDailyCount(1);
-    } catch (e) {
-      alert(t('uploadErr') + String(e.message || e));
-    }
+    `;
+    return;
   }
-  await renderReports();
+
+  wrap.innerHTML = REPORT_IDS.map(id => {
+    const list = reportsFor(id);
+    return `
+      <div class="mb-4">
+        <h4 class="font-semibold text-sm mb-2">${reportName(id)}</h4>
+        ${list.length === 0 ? `<div class="text-xs text-slate-500">${t('noReports')}</div>` : `
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            ${list.map(r => `
+              <div class="relative group bg-[#080c14] border border-slate-800 rounded-lg overflow-hidden">
+                <img src="${r.imageUrl}" class="w-full h-24 object-cover cursor-pointer" onclick="window.open('${r.imageUrl}', '_blank')" />
+                <div class="p-1.5 text-[10px]">
+                  <div class="text-slate-400">${r.customDate || r.dateUploaded.split('T')[0]}</div>
+                  <div class="text-slate-300 truncate">${r.note || t('reportNoteEmpty')}</div>
+                </div>
+                <button onclick="deleteReport('${r.id}')" class="absolute top-1 right-1 bg-black/60 hover:bg-rose-500 text-white w-5 h-5 rounded flex items-center justify-center text-[10px] opacity-0 group-hover:opacity-100 transition">✕</button>
+              </div>
+            `).join('')}
+          </div>
+        `}
+      </div>
+    `;
+  }).join('');
 }
 
-async function deleteReport(docId) {
+window.deleteReport = async function(id) {
   if (!confirm(t('confirmDelete'))) return;
   try {
-    await deleteReportDoc(docId);
-    await renderReports();
+    await deleteReportDoc(id);
+    for (const key in reportsCache) {
+      reportsCache[key] = reportsCache[key].filter(r => r.id !== id);
+    }
+    renderReports();
   } catch (e) {
-    alert(t('deleteErr') + String(e.message || e));
+    alert(t('deleteErr') + e.message);
   }
-}
+};
 
-/* === Обработчики модалок и кнопок === */
 document.getElementById('reportsBtn').onclick = () => {
   document.getElementById('reportsModal').classList.remove('hidden');
   renderReports();
 };
-document.getElementById('reportsClose').onclick = () => {
-  document.getElementById('reportsModal').classList.add('hidden');
-};
-document.getElementById('reportsBackdrop').onclick = () => {
-  document.getElementById('reportsModal').classList.add('hidden');
-};
+document.getElementById('reportsClose').onclick = () => document.getElementById('reportsModal').classList.add('hidden');
+document.getElementById('reportsBackdrop').onclick = () => document.getElementById('reportsModal').classList.add('hidden');
 
-document.getElementById('modalClose').onclick = closeModal;
-document.getElementById('modalBackdrop').onclick = closeModal;
-
-document.getElementById('search').oninput = (e) => {
-  state.search = e.target.value;
-  renderAll();
-};
-
-document.querySelectorAll('#themeBtn, #themeBtnMob').forEach(b => {
-  if (b) b.onclick = () => {
-    const isDark = document.documentElement.classList.contains('dark');
-    applyTheme(isDark ? 'light' : 'dark');
-  };
-});
-document.querySelectorAll('#langBtn, #langBtnMob').forEach(b => {
-  if (b) b.onclick = () => {
-    applyLanguage(lang === 'ru' ? 'tj' : 'ru');
-  };
-});
-
-/* === Инициализация === */
-(function initApp() {
-  applyTheme(localStorage.getItem('theme') || 'dark');
+/* =========================================================
+   ИНИЦИАЛИЗАЦИЯ
+   ========================================================= */
+document.addEventListener('DOMContentLoaded', () => {
   applyLanguage(lang);
+  applyTheme(localStorage.getItem('theme') || 'dark');
   syncPaymentsFromHistory();
-})();
-</script>
-<!-- ❄️ ЗИМНИЙ РЕЖИМ: вставьте этот блок целиком перед </body> (после последнего </script>) -->
-<script>
-(function () {
-  var snow = { on: false, canvas: null, ctx: null, flakes: [], raf: 0, w: 0, h: 0 };
+  renderAll();
+  
+  // Погода
+  updateWeatherBtn();
+  initParticles();
+  document.getElementById('weatherBtn')?.addEventListener('click', toggleWeather);
+  document.getElementById('weatherBtnMob')?.addEventListener('click', toggleWeather);
 
-  /* --- Кнопки: создаются сами и ставятся перед кнопкой темы --- */
-  function makeBtn(id, cls) {
-    var b = document.createElement('button');
-    b.id = id;
-    b.title = 'Зимний режим';
-    b.textContent = '❄️';
-    b.className = cls;
-    return b;
-  }
-  var themeDesk = document.getElementById('themeBtn');
-  var themeMob = document.getElementById('themeBtnMob');
-  if (themeDesk) {
-    themeDesk.parentNode.insertBefore(
-      makeBtn('snowBtn', 'w-9 h-9 rounded-lg bg-[#0f1624] border border-slate-700 hover:border-brand-500 text-slate-300 text-sm transition'),
-      themeDesk
-    );
-  }
-  if (themeMob) {
-    themeMob.parentNode.insertBefore(
-      makeBtn('snowBtnMob', 'w-8 h-8 rounded-lg bg-[#0f1624] border border-slate-700 text-slate-300 text-xs'),
-      themeMob
-    );
-  }
-
-  /* --- Снег --- */
-  function color() {
-    return document.documentElement.classList.contains('dark') ? '255,255,255' : '56,189,248';
-  }
-
-  function make(randomY) {
-    return {
-      x: Math.random() * snow.w,
-      y: randomY ? Math.random() * snow.h : -10,
-      r: 1 + Math.random() * 2.8,
-      vy: 0.4 + Math.random() * 1.1,
-      sw: Math.random() * Math.PI * 2,
-      ss: 0.01 + Math.random() * 0.02,
-      amp: 0.3 + Math.random() * 0.7
-    };
-  }
-
-  function resize() {
-    if (!snow.canvas) return;
-    var dpr = window.devicePixelRatio || 1;
-    snow.w = window.innerWidth;
-    snow.h = window.innerHeight;
-    snow.canvas.width = snow.w * dpr;
-    snow.canvas.height = snow.h * dpr;
-    snow.canvas.style.width = snow.w + 'px';
-    snow.canvas.style.height = snow.h + 'px';
-    snow.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var count = Math.min(160, Math.floor(snow.w / 9));
-    while (snow.flakes.length < count) snow.flakes.push(make(true));
-    snow.flakes.length = count;
-  }
-
-  function loop() {
-    if (!snow.on) return;
-    var ctx = snow.ctx, col = color();
-    ctx.clearRect(0, 0, snow.w, snow.h);
-    snow.flakes.forEach(function (f) {
-      f.sw += f.ss;
-      f.x += Math.sin(f.sw) * f.amp;
-      f.y += f.vy * (0.5 + f.r / 3);
-      if (f.y > snow.h + 10) Object.assign(f, make(false));
-      if (f.x > snow.w + 10) f.x = -10;
-      if (f.x < -10) f.x = snow.w + 10;
-      ctx.beginPath();
-      ctx.fillStyle = 'rgba(' + col + ',' + (0.45 + f.r / 6) + ')';
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fill();
-    });
-    snow.raf = requestAnimationFrame(loop);
-  }
-
-  function setSnow(on) {
-    snow.on = !!on;
-    try { localStorage.setItem('snow', snow.on ? '1' : '0'); } catch (e) {}
-
-    if (snow.on) {
-      if (!snow.canvas) {
-        snow.canvas = document.createElement('canvas');
-        snow.canvas.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:90;';
-        snow.ctx = snow.canvas.getContext('2d');
-        document.body.appendChild(snow.canvas);
-        window.addEventListener('resize', resize);
-      }
-      resize();
-      cancelAnimationFrame(snow.raf);
-      snow.raf = requestAnimationFrame(loop);
-    } else {
-      cancelAnimationFrame(snow.raf);
-      if (snow.canvas) {
-        snow.canvas.remove();
-        window.removeEventListener('resize', resize);
-        snow.canvas = null; snow.ctx = null; snow.flakes = [];
-      }
-    }
-
-    document.querySelectorAll('#snowBtn, #snowBtnMob').forEach(function (b) {
-      b.classList.toggle('border-brand-500', snow.on);
-      b.classList.toggle('bg-sky-500/20', snow.on);
+  // Обработчики поиска
+  const searchInput = document.getElementById('search');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderTable();
     });
   }
+  
+  // Закрытие модалки
+  const modalClose = document.getElementById('modalClose');
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  if (modalClose) modalClose.onclick = closeModal;
+  if (modalBackdrop) modalBackdrop.onclick = closeModal;
+  
+  // Переключатели темы и языка
+  const themeBtn = document.getElementById('themeBtn');
+  const themeBtnMob = document.getElementById('themeBtnMob');
+  if (themeBtn) themeBtn.onclick = () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+  if (themeBtnMob) themeBtnMob.onclick = () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
 
-  document.querySelectorAll('#snowBtn, #snowBtnMob').forEach(function (b) {
-    b.onclick = function () { setSnow(!snow.on); };
-  });
-
-  /* Восстановить состояние после перезагрузки */
-  var saved = null;
-  try { saved = localStorage.getItem('snow'); } catch (e) {}
-  setSnow(saved === '1');
-})();
+  const langBtn = document.getElementById('langBtn');
+  const langBtnMob = document.getElementById('langBtnMob');
+  if (langBtn) langBtn.onclick = () => applyLanguage(lang === 'ru' ? 'tj' : 'ru');
+  if (langBtnMob) langBtnMob.onclick = () => applyLanguage(lang === 'ru' ? 'tj' : 'ru');
+});
 </script>
 </body>
 </html>
