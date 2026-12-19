@@ -1,1870 +1,1266 @@
 <!DOCTYPE html>
-<html lang="ru" class="dark">
+<html lang="ru" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Хисрав Сохтмон</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BAHOR MEBEL | Бахор мебель и техника</title>
 
-<link rel="apple-touch-icon" sizes="180x180" href="logo.jpg">
-<link rel="icon" type="image/png" sizes="192x192" href="logo.jpg">
-<link rel="icon" type="image/png" sizes="512x512" href="logo.jpg">
-<link rel="icon" type="image/png" sizes="32x32" href="logo.jpg">
-<link rel="icon" type="image/png" sizes="16x16" href="logo.jpg">
-<link rel="shortcut icon" href="logo.jpg">
+    <!-- ИКОНКИ САЙТА -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23064e3b'/%3E%3Ctext x='50' y='74' font-size='68' font-weight='900' fill='%23fbbf24' text-anchor='middle' font-family='Arial,sans-serif'%3E%D0%91%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/jpeg" href="11.jpg">
+    <link rel="shortcut icon" href="11.jpg">
+    <link rel="apple-touch-icon" sizes="180x180" href="11.jpg">
+    <meta name="theme-color" content="#064e3b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: { 500: '#38bdf8', 600: '#0ea5e9' },
-            base: { bg: '#080c14', card: '#0f1624' }
-          }
-        }
-      }
-    }
-  </script>
-
-  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
-  <script>
-    (function () {
-      try {
-        var th = localStorage.getItem('theme') || 'dark';
-        document.documentElement.classList.toggle('dark', th === 'dark');
-        var lg = localStorage.getItem('language') || 'ru';
-        document.documentElement.setAttribute('lang', lg === 'tj' ? 'tg' : 'ru');
-      } catch (e) {}
-    })();
-  </script>
-
-  <style>
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #080c14; }
-    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 8px; }
-    ::-webkit-scrollbar-thumb:hover { background: #334155; }
-
-    .apt-square {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 52px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      background: #1e293b;
-      gap: 2px;
-    }
-    .status-free.apt-square { border-color: #475569; background: rgba(30, 41, 59, 0.5); color: #94a3b8; }
-    .status-free.apt-square:hover { background: rgba(51, 65, 85, 0.7); border-color: #64748b; color: #cbd5e1; }
-    .status-inst.apt-square { border-color: #f59e0b; background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
-    .status-inst.apt-square:hover { background: rgba(245, 158, 11, 0.25); border-color: #fbbf24; }
-    .status-sold.apt-square { border-color: #10b981; background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
-    .status-sold.apt-square:hover { background: rgba(16, 185, 129, 0.25); border-color: #34d399; }
-
-    .apt-square:hover {
-      transform: translateY(-2px) scale(1.05);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-      z-index: 10;
-    }
-    .apt-sq-svg { width: 18px; height: 18px; }
-    .apt-sq-number { font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: -0.5px; }
-
-    .apt-tooltip {
-      position: absolute;
-      bottom: 115%;
-      left: 50%;
-      transform: translateX(-50%) translateY(10px);
-      background: #0f1624;
-      border: 1px solid #334155;
-      color: #e2e8f0;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 11px;
-      white-space: nowrap;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.2s ease;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-      pointer-events: none;
-      z-index: 50;
-    }
-    .apt-square:hover .apt-tooltip { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
-
-    #paymentsTableWrap::-webkit-scrollbar { width: 6px; height: 6px; }
-    #paymentsTableWrap::-webkit-scrollbar-track { background: #0f1624; }
-    #paymentsTableWrap::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
-
-    /* === ФИКС: первая строка матрицы оплат не прячется под шапкой === */
-    #paymentsTableWrap table {
-      border-collapse: separate;
-      border-spacing: 0;
-    }
-    #paymentsTableWrap thead th {
-      background-clip: padding-box;
-    }
-    #paymentsTableWrap tbody tr:first-child td {
-      border-top: 1px solid transparent;
-    }
-
-    @media (max-width: 640px) {
-      .modal-content {
-        position: fixed; left: 0; right: 0; bottom: 0; top: auto;
-        border-radius: 1.5rem 1.5rem 0 0; max-height: 92vh;
-        transform: translateY(100%); transition: transform .25s ease;
-      }
-      .modal-content.open { transform: translateY(0); }
-      .apt-square { height: 44px; border-radius: 6px; }
-      .apt-sq-svg { width: 14px; height: 14px; }
-      .apt-sq-number { font-size: 9px; }
-      .hide-on-mobile { display: none !important; }
-      .matrix-sticky-apt { left: 0 !important; min-width: 70px !important; }
-      .matrix-sticky-buyer { left: 70px !important; min-width: 110px !important; }
-    }
-
-    #loginScreen { transition: opacity .35s ease, visibility .35s ease; }
-    #loginScreen.hidden-login { opacity: 0; visibility: hidden; pointer-events: none; }
-
-    @keyframes shake {
-      0%,100% { transform: translateX(0); }
-      20% { transform: translateX(-6px); }
-      40% { transform: translateX(6px); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
-    }
-    .shake { animation: shake .4s ease; }
-
-    html:not(.dark) body { background-color: #eef2f7; color: #0f172a; }
-    html:not(.dark) [class*="bg-[#080c14]"] { background-color: #eef2f7 !important; }
-    html:not(.dark) [class*="bg-[#0f1624]"] { background-color: #ffffff !important; }
-    html:not(.dark) [class*="bg-[#080c14]/"] { background-color: #f1f5f9 !important; }
-    html:not(.dark) [class*="bg-[#0f1624]/"] { background-color: #f8fafc !important; }
-    html:not(.dark) [class*="border-slate-800"] { border-color: #dbe3ee !important; }
-    html:not(.dark) [class*="border-slate-700"] { border-color: #cbd5e1 !important; }
-    html:not(.dark) [class*="border-slate-600"] { border-color: #94a3b8 !important; }
-    html:not(.dark) [class*="divide-slate-800"] > * + * { border-color: #dbe3ee !important; }
-    html:not(.dark) [class*="text-slate-100"] { color: #0f172a !important; }
-    html:not(.dark) [class*="text-slate-200"] { color: #1e293b !important; }
-    html:not(.dark) [class*="text-slate-300"] { color: #334155 !important; }
-    html:not(.dark) [class*="text-slate-400"] { color: #475569 !important; }
-    html:not(.dark) [class*="text-slate-500"] { color: #64748b !important; }
-    html:not(.dark) [class*="text-slate-600"] { color: #94a3b8 !important; }
-    html:not(.dark) [class*="text-emerald-300"] { color: #047857 !important; }
-    html:not(.dark) [class*="text-emerald-400"] { color: #059669 !important; }
-    html:not(.dark) [class*="text-amber-300"] { color: #b45309 !important; }
-    html:not(.dark) [class*="text-amber-400"] { color: #d97706 !important; }
-    html:not(.dark) [class*="text-rose-300"] { color: #be123c !important; }
-    html:not(.dark) [class*="hover:text-rose-400"]:hover { color: #e11d48 !important; }
-    html:not(.dark) [class*="hover:bg-slate-800"]:hover { background-color: #e2e8f0 !important; }
-    html:not(.dark) [class*="hover:bg-slate-800/40"]:hover { background-color: rgba(148,163,184,.18) !important; }
-    html:not(.dark) [class*="bg-slate-100"] { background-color: #0f172a !important; }
-    html:not(.dark) [class*="text-slate-900"] { color: #f8fafc !important; }
-    html:not(.dark) [class*="border-slate-100"] { border-color: #0f172a !important; }
-    html:not(.dark) [class*="bg-slate-700/40"] { background-color: rgba(100,116,139,.15) !important; }
-    html:not(.dark) [class*="bg-slate-800/40"] { background-color: rgba(148,163,184,.15) !important; }
-
-    html:not(.dark) .status-free.apt-square { border-color: #cbd5e1; background: #f8fafc; color: #64748b; }
-    html:not(.dark) .status-free.apt-square:hover { background: #f1f5f9; border-color: #94a3b8; color: #475569; }
-    html:not(.dark) .status-inst.apt-square { border-color: #d97706; background: rgba(253, 230, 138, 0.5); color: #b45309; }
-    html:not(.dark) .status-inst.apt-square:hover { background: rgba(253, 230, 138, 0.8); border-color: #f59e0b; }
-    html:not(.dark) .status-sold.apt-square { border-color: #059669; background: rgba(167, 243, 208, 0.5); color: #047857; }
-    html:not(.dark) .status-sold.apt-square:hover { background: rgba(167, 243, 208, 0.8); border-color: #10b981; }
-    html:not(.dark) .apt-tooltip { background: #ffffff; border-color: #cbd5e1; color: #0f172a; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-
-    html:not(.dark) ::-webkit-scrollbar-track { background: #e2e8f0; }
-    html:not(.dark) ::-webkit-scrollbar-thumb { background: #cbd5e1; }
-    html:not(.dark) ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-    html:not(.dark) input[type="date"],
-    html:not(.dark) input[type="text"].report-input { color-scheme: light; }
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     
-    /* Погода: Canvas поверх всего, но клики проходят сквозь него */
-    #weatherCanvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 9999; 
-    }
-  </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Montserrat', 'sans-serif'] },
+                    colors: { brand: { green:'#064e3b', lightgreen:'#10b981', gold:'#fbbf24', dark:'#0f172a' } },
+                    boxShadow: {
+                        'premium':'0 4px 20px -5px rgba(0,0,0,0.05)',
+                        'premium-hover':'0 10px 25px -5px rgba(0,0,0,0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .cart-open { transform: translateX(0) !important; }
+        .overlay-open { opacity: 1 !important; pointer-events: auto !important; }
+        .toast-show { transform: translateY(0) !important; opacity: 1 !important; }
+        .dot { transition: all 0.3s ease; }
+        .dot.active { background-color: #fbbf24; width: 16px; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #064e3b; border-radius: 4px; }
+        .app-view { animation: fadeIn 0.3s ease-in-out forwards; }
+        @keyframes fadeIn { from { opacity:0; transform:translateY(10px);} to {opacity:1;transform:translateY(0);} }
+        .hero-slide { opacity: 0; transition: opacity 0.7s ease; pointer-events: none; position: absolute; inset: 0; }
+        .hero-slide.active { opacity: 1; pointer-events: auto; }
+        .side-menu { transform: translateX(-100%); transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); }
+        .side-menu.open { transform: translateX(0); }
+        .fade-in-img { animation: imgFadeIn 0.4s ease; }
+        @keyframes imgFadeIn { from {opacity:0.3;transform:scale(0.98);} to {opacity:1;transform:scale(1);} }
+        .modal-open { display: flex !important; }
+    </style>
 </head>
-<body class="bg-[#080c14] text-slate-200 min-h-screen relative overflow-x-hidden">
+<body class="bg-[#f8fafc] text-gray-800 dark:bg-brand-dark dark:text-gray-100 pb-24 md:pb-0 font-sans relative overflow-x-hidden selection:bg-brand-gold selection:text-brand-green">
 
-  <!-- Канвас для погоды -->
-  <canvas id="weatherCanvas"></canvas>
-
-  <div id="loginScreen" class="fixed inset-0 z-[100] flex items-center justify-center bg-[#080c14]">
-    <div class="absolute inset-0 overflow-hidden pointer-events-none">
-      <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-brand-500/10 blur-3xl"></div>
-      <div class="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl"></div>
+    <!-- ЗАГРУЗКА -->
+    <div id="splashScreen" class="fixed inset-0 z-[999] bg-[#f8fafc] dark:bg-brand-dark flex flex-col items-center justify-center transition-opacity duration-700">
+        <div class="w-32 h-32 mb-4 relative animate-pulse">
+            <img src="11.jpg" alt="BAHOR MEBEL" class="w-full h-full object-contain filter drop-shadow-xl" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="absolute inset-0 hidden items-center justify-center bg-brand-green rounded-full border-4 border-brand-gold text-brand-gold text-5xl font-black">Б</div>
+        </div>
+        <h1 class="text-2xl font-black text-brand-green dark:text-white mb-2 tracking-tight">БАХОР МЕБЕЛ</h1>
+        <p class="text-brand-gold font-bold tracking-[0.2em] text-[10px] mb-8">СИФАТ • ЗЕБОӢ • БАРОДАТӢ</p>
+        <div class="w-48 h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden">
+            <div id="splashProgress" class="h-full bg-gradient-to-r from-brand-green to-brand-gold w-0 transition-all duration-[3500ms] ease-in-out"></div>
+        </div>
     </div>
 
-    <form id="loginForm" class="relative w-full max-w-sm mx-4 bg-[#0f1624]/95 border border-slate-800 rounded-2xl shadow-2xl p-6 sm:p-8 backdrop-blur">
-      <div class="flex flex-col items-center text-center mb-6">
-        <div class="w-14 h-14 rounded-2xl bg-[#0284c7] border border-sky-400/40 flex items-center justify-center text-white font-bold text-lg mb-3 shadow-lg">ЖК</div>
-        <h1 class="text-lg font-semibold tracking-tight" data-i18n="loginTitle">директор</h1>
-        <p class="text-xs text-slate-400 mt-1" data-i18n="loginSubtitle">ул. К. Худжанди · Блоки А, Б, В</p>
-      </div>
+    <div id="overlay" class="fixed inset-0 bg-brand-dark/60 backdrop-blur-md z-[60] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    <div id="toastContainer" class="fixed bottom-24 left-1/2 transform -translate-x-1/2 z-[80] flex flex-col gap-3 w-full max-w-sm px-4 pointer-events-none"></div>
 
-      <label for="password" class="block text-xs uppercase tracking-wide text-slate-400 mb-2" data-i18n="loginLabel">Пароль управляющего</label>
-      <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" data-i18n-ph="loginPlaceholder"
-        class="w-full bg-[#080c14] border border-slate-700 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-brand-500 placeholder:text-slate-600 mb-3" />
-
-      <div id="loginError" class="hidden text-xs text-rose-400 mb-3" data-i18n="loginError">Отказ в доступе. Неверный пароль.</div>
-
-      <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 transition text-slate-950 font-semibold rounded-xl py-2.5 text-sm" data-i18n="loginBtn">Войти</button>
-      <p class="text-[10px] text-slate-600 text-center mt-4" data-i18n="loginNote">Доступ только для сотрудников</p>
-    </form>
-  </div>
-
-  <header class="sticky top-0 z-40 bg-[#080c14]/95 backdrop-blur border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-3 py-2 sm:px-4 sm:py-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-      <div class="flex items-center justify-between w-full sm:w-auto">
-        <div class="flex items-center gap-2 sm:gap-3">
-          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#0284c7] border border-sky-400/40 flex items-center justify-center text-white font-bold text-xs">ЖК</div>
-          <div>
-            <h1 class="text-base sm:text-lg font-semibold tracking-tight leading-tight" data-i18n="appTitle">директор</h1>
-            <p class="text-[10px] sm:text-xs text-slate-400" data-i18n="appSubtitle">ул. К. Худжанди · Блоки А, Б, В · 228 объектов</p>
-          </div>
+    <!-- БОКОВОЕ МЕНЮ -->
+    <aside id="sideMenu" class="side-menu fixed top-0 left-0 w-[280px] h-full bg-white dark:bg-brand-dark z-[75] shadow-2xl flex flex-col">
+        <div class="p-5 bg-gradient-to-br from-brand-green to-[#053a2a] text-white">
+            <div class="flex items-center gap-3 mb-1">
+                <div class="w-10 h-10 rounded-lg overflow-hidden bg-white flex items-center justify-center">
+                    <img src="11.jpg" alt="Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="hidden w-full h-full items-center justify-center text-brand-green font-black">Б</span>
+                </div>
+                <div>
+                    <h1 class="text-base font-black leading-none">БАХОР</h1>
+                    <p class="text-[9px] text-brand-gold font-bold tracking-[0.2em] mt-0.5">МЕБЕЛ</p>
+                </div>
+            </div>
+            <p class="text-[10px] text-green-100/70 mt-3">Мебель и техника премиум-класса</p>
         </div>
-        <div class="flex sm:hidden items-center gap-1">
-          <button id="weatherBtnMob" class="w-8 h-8 rounded-lg bg-[#0f1624] border border-slate-700 text-slate-300 text-xs">🌤️</button>
-          <button id="themeBtnMob" class="w-8 h-8 rounded-lg bg-[#0f1624] border border-slate-700 text-slate-300 text-xs">☀️</button>
-          <button id="langBtnMob" class="w-8 h-8 rounded-lg bg-[#0f1624] border border-slate-700 text-slate-300 text-[10px] font-semibold">RU</button>
-          <button id="logoutBtnMob" class="w-8 h-8 rounded-lg bg-[#0f1624] border border-slate-700 text-slate-400 text-xs">⎋</button>
+
+        <nav class="flex-1 overflow-y-auto p-3 space-y-1">
+            <button onclick="menuNavigate('home')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center"><i class="fa-solid fa-house text-xs"></i></div>
+                <span class="font-bold text-sm">Главная</span>
+            </button>
+            <button onclick="menuNavigate('catalog-categories')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center"><i class="fa-solid fa-list text-xs"></i></div>
+                <span class="font-bold text-sm">Каталог</span>
+            </button>
+            <button onclick="menuNavigate('profile')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center"><i class="fa-solid fa-user text-xs"></i></div>
+                <span class="font-bold text-sm">Профиль</span>
+            </button>
+            <button onclick="menuNavigate('delivery')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center"><i class="fa-solid fa-truck text-xs"></i></div>
+                <span class="font-bold text-sm">Адрес доставки</span>
+            </button>
+            <button onclick="menuNavigate('locations')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-pink-100 text-pink-700 flex items-center justify-center"><i class="fa-solid fa-location-dot text-xs"></i></div>
+                <span class="font-bold text-sm">Локации / точки выдачи</span>
+            </button>
+            <button onclick="menuNavigate('partners')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-cyan-100 text-cyan-700 flex items-center justify-center"><i class="fa-solid fa-handshake text-xs"></i></div>
+                <span class="font-bold text-sm">Партнёры</span>
+            </button>
+            <button onclick="menuNavigateCart()" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center"><i class="fa-solid fa-bag-shopping text-xs"></i></div>
+                <span class="font-bold text-sm">Корзина</span>
+            </button>
+        </nav>
+
+        <div class="p-3 border-t border-gray-100 dark:border-gray-800">
+            <button onclick="closeSideMenu()" class="w-full flex items-center justify-center gap-2 py-3 bg-gray-100 dark:bg-gray-800 hover:bg-brand-green hover:text-white text-gray-800 dark:text-gray-200 font-bold text-sm rounded-xl transition-colors">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Назад</span>
+            </button>
         </div>
-      </div>
+    </aside>
 
-      <div class="sm:ml-auto w-full sm:w-auto flex flex-wrap items-center gap-2">
-        <input id="search" type="text" placeholder="Поиск: ФИО или № квартиры…" data-i18n-ph="searchPlaceholder"
-          class="flex-1 min-w-[120px] sm:w-72 bg-[#0f1624] border border-slate-700 rounded-lg px-3 py-1.5 text-xs sm:text-sm outline-none focus:border-brand-500 placeholder:text-slate-500" />
+    <!-- ХЕДЕР -->
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-brand-dark/90 backdrop-blur-xl border-b border-gray-100 dark:border-gray-800 shadow-sm">
+        <div class="container mx-auto px-4 py-2 sm:py-3">
+            <div class="flex justify-between items-center gap-2">
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <button onclick="openSideMenu()" class="w-10 h-10 flex items-center justify-center rounded-full text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    <a href="#" class="flex items-center gap-2" onclick="event.preventDefault(); menuNavigate('home')">
+                        <div class="w-9 h-9 rounded-lg overflow-hidden flex items-center justify-center bg-white shadow-sm border border-gray-100 dark:border-gray-800">
+                            <img src="11.jpg" alt="Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <span class="hidden w-full h-full items-center justify-center text-brand-green font-black text-lg">Б</span>
+                        </div>
+                        <div class="hidden sm:block">
+                            <h1 class="text-base font-black text-brand-green dark:text-white leading-none tracking-tight">БАХОР</h1>
+                            <p class="text-[9px] text-brand-gold font-bold tracking-[0.2em] mt-0.5">МЕБЕЛ</p>
+                        </div>
+                    </a>
+                </div>
 
-        <div class="flex gap-1.5 sm:gap-2 w-full sm:w-auto">
-          <button id="paymentsBtn" title="Оплаты" data-i18n-title="paymentsBtn"
-            class="flex-1 sm:flex-none justify-center px-3 py-1.5 h-9 rounded-lg bg-[#0f1624] border border-slate-700 hover:border-brand-500 text-slate-300 text-[11px] font-medium transition flex items-center gap-1.5 whitespace-nowrap">
-            <span>💳</span><span data-i18n="paymentsBtn">Оплаты</span>
-          </button>
+                <div class="hidden md:flex flex-1 max-w-lg relative mx-4 group">
+                    <input type="text" id="searchInput" placeholder="Поиск по названию, коду, категории..." class="w-full bg-gray-100 dark:bg-gray-800/50 border border-transparent focus:border-brand-gold rounded-xl py-2 px-4 pr-10 focus:ring-2 focus:ring-brand-gold/20 outline-none text-sm transition-all">
+                    <button class="absolute right-3 top-2.5 text-gray-400 group-focus-within:text-brand-gold"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
 
-          <button id="reportsBtn" title="Отчёты" data-i18n-title="reportsBtn"
-            class="flex-1 sm:flex-none justify-center px-3 py-1.5 h-9 rounded-lg bg-[#0f1624] border border-slate-700 hover:border-brand-500 text-slate-300 text-[11px] font-medium transition flex items-center gap-1.5 whitespace-nowrap">
-            <span>📊</span><span data-i18n="reportsBtn">Отчёты</span>
-          </button>
-
-          <div class="hidden sm:flex gap-2">
-            <button id="weatherBtn" title="Погода" class="w-9 h-9 rounded-lg bg-[#0f1624] border border-slate-700 hover:border-brand-500 text-slate-300 text-sm transition">🌤️</button>
-            <button id="themeBtn" title="Тема" data-i18n-title="themeTitle"
-              class="w-9 h-9 rounded-lg bg-[#0f1624] border border-slate-700 hover:border-brand-500 text-slate-300 text-sm transition">☀️</button>
-            <button id="langBtn" title="Язык" data-i18n-title="langTitle"
-              class="w-9 h-9 rounded-lg bg-[#0f1624] border border-slate-700 hover:border-brand-500 text-slate-300 text-[10px] font-semibold transition">RU</button>
-            <button id="logoutBtn" title="Выйти" data-i18n-title="logoutTitle"
-              class="w-9 h-9 rounded-lg bg-[#0f1624] border border-slate-700 hover:border-rose-500/60 hover:text-rose-400 text-slate-400 text-sm transition">⎋</button>
-          </div>
+                <div class="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+                    <button onclick="toggleCart(true)" class="w-10 h-10 flex items-center justify-center rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 relative transition-all">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span id="cartCount" class="absolute top-0 right-0 bg-brand-gold text-gray-900 text-[10px] font-black rounded-full h-4 w-4 flex items-center justify-center border-2 border-white dark:border-brand-dark shadow-sm">0</span>
+                    </button>
+                </div>
+            </div>
+            <div class="mt-2 md:hidden relative group">
+                <input type="text" id="mobileSearchInput" placeholder="Поиск..." class="w-full bg-gray-100 dark:bg-gray-800 border border-transparent focus:border-brand-gold rounded-xl py-2 px-4 pr-10 focus:ring-2 focus:ring-brand-gold/20 outline-none text-sm transition-all">
+                <button class="absolute right-3 top-2.5 text-gray-400"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
         </div>
-      </div>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main id="app" class="relative min-h-[70vh]">
+
+        <!-- ГЛАВНАЯ -->
+        <section id="view-home" class="app-view container mx-auto px-4 mt-4 sm:mt-6">
+            <div class="relative rounded-2xl overflow-hidden shadow-2xl mb-6 h-56 sm:h-72 lg:h-80">
+                <div id="heroCarousel" class="relative w-full h-full">
+                    <div class="hero-slide active" data-slide="0">
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover" alt="banner1">
+                        <div class="absolute inset-0 bg-gradient-to-r from-brand-green via-brand-green/85 to-brand-green/30"></div>
+                        <div class="absolute inset-0 flex items-center p-6 sm:p-10">
+                            <div class="max-w-md">
+                                <span class="bg-brand-gold text-brand-green text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider mb-3 inline-block">Доставка Бе Пул</span>
+                                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-2 leading-tight">Идеальный уют<br>для вашего дома</h2>
+                                <p class="text-green-50/90 text-xs sm:text-sm mb-4 font-medium">Мебель и техника высшего качества</p>
+                                <button onclick="navigateTo('catalog-categories')" class="bg-brand-gold hover:bg-white text-brand-green font-bold py-2 px-5 rounded-xl shadow-lg transition-all transform active:scale-95 text-xs sm:text-sm">Смотреть каталог</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-slide" data-slide="1">
+                        <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover" alt="banner2">
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/85 to-[#0f172a]/30"></div>
+                        <div class="absolute inset-0 flex items-center p-6 sm:p-10">
+                            <div class="max-w-md">
+                                <span class="bg-brand-gold text-brand-green text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider mb-3 inline-block">Скидки до 30%</span>
+                                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-2 leading-tight">Спальни Аркон<br>по супер-цене</h2>
+                                <p class="text-gray-200 text-xs sm:text-sm mb-4 font-medium">Премиальное качество по доступной цене</p>
+                                <button onclick="openCategory('mebel')" class="bg-brand-gold hover:bg-white text-brand-green font-bold py-2 px-5 rounded-xl shadow-lg transition-all transform active:scale-95 text-xs sm:text-sm">Выбрать спальню</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-slide" data-slide="2">
+                        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover" alt="banner3">
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#7c2d12] via-[#7c2d12]/85 to-[#7c2d12]/30"></div>
+                        <div class="absolute inset-0 flex items-center p-6 sm:p-10">
+                            <div class="max-w-md">
+                                <span class="bg-brand-gold text-brand-green text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider mb-3 inline-block">Новинки</span>
+                                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-2 leading-tight">Техника для<br>вашей кухни</h2>
+                                <p class="text-orange-50/90 text-xs sm:text-sm mb-4 font-medium">Холодильники, плиты, микроволновки</p>
+                                <button onclick="openCategory('tehnika')" class="bg-brand-gold hover:bg-white text-brand-green font-bold py-2 px-5 rounded-xl shadow-lg transition-all transform active:scale-95 text-xs sm:text-sm">Купить технику</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="changeHeroSlide(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-md flex items-center justify-center text-white transition-colors z-10"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                <button onclick="changeHeroSlide(1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-md flex items-center justify-center text-white transition-colors z-10"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                <div id="heroDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10"></div>
+            </div>
+
+            <div class="flex items-center justify-between mb-3 px-1">
+                <h3 class="text-lg font-black text-gray-900 dark:text-white">Популярные товары</h3>
+                <button onclick="navigateTo('catalog-categories')" class="text-brand-green dark:text-brand-gold font-bold text-xs hover:underline">Все категории</button>
+            </div>
+            <div id="homeProductGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+        </section>
+
+        <!-- КАТЕГОРИИ -->
+        <section id="view-catalog-categories" class="app-view hidden container mx-auto px-4 mt-4">
+            <h3 class="text-xl font-black mb-4 text-gray-900 dark:text-white">Каталог товаров</h3>
+            <div id="categoryGrid" class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4"></div>
+        </section>
+
+        <!-- СПИСОК ТОВАРОВ -->
+        <section id="view-catalog-products" class="app-view hidden container mx-auto px-4 mt-4">
+            <div class="flex items-center gap-3 mb-4">
+                <button onclick="history.back()" class="w-8 h-8 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-sm border border-gray-200 dark:border-gray-700 hover:bg-gray-50 transition-colors">
+                    <i class="fa-solid fa-arrow-left text-gray-600 dark:text-gray-300 text-sm"></i>
+                </button>
+                <h3 id="currentCategoryTitle" class="text-xl font-black text-gray-900 dark:text-white">Категория</h3>
+            </div>
+            <div id="catalogProductGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+        </section>
+
+        <!-- ДЕТАЛИ ТОВАРА -->
+        <section id="view-product-details" class="app-view hidden container mx-auto px-4 mt-2 pb-10">
+            <button onclick="history.back()" class="mb-3 flex items-center gap-2 text-gray-500 hover:text-brand-green font-bold text-sm transition-colors">
+                <i class="fa-solid fa-arrow-left"></i> <span>Назад</span>
+            </button>
+
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium overflow-hidden border border-gray-100 dark:border-gray-700">
+                <div class="flex flex-col lg:flex-row">
+                    <div class="w-full lg:w-1/2 p-4 bg-gray-50 dark:bg-gray-900/50 relative">
+                        <div class="relative aspect-square rounded-xl overflow-hidden bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700" ontouchstart="handleDetailsTouchStart(event)" ontouchend="handleDetailsTouchEnd(event)">
+                            <img id="detailImg" src="" class="w-full h-full object-cover fade-in-img">
+                            <button onclick="changeDetailImage(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 dark:bg-gray-800/90 w-9 h-9 rounded-full flex items-center justify-center shadow-md hover:bg-white transition-colors"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                            <button onclick="changeDetailImage(1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 dark:bg-gray-800/90 w-9 h-9 rounded-full flex items-center justify-center shadow-md hover:bg-white transition-colors"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                        </div>
+                        <div id="detailThumbs" class="flex gap-2 mt-3 overflow-x-auto hide-scrollbar"></div>
+                        <div id="detailDots" class="absolute bottom-24 left-1/2 -translate-x-1/2 flex gap-1.5 bg-black/30 px-2 py-1.5 rounded-full backdrop-blur-md"></div>
+                    </div>
+                    <div class="w-full lg:w-1/2 p-5 flex flex-col">
+                        <span id="detailCategory" class="text-brand-gold text-[10px] font-black uppercase tracking-wider mb-1">Категория</span>
+                        <h2 id="detailTitle" class="text-xl sm:text-2xl font-black text-gray-900 dark:text-white leading-tight mb-3">Название</h2>
+                        <div class="flex items-center gap-3 mb-4 pb-4 border-b border-gray-100 dark:border-gray-700">
+                            <span id="detailPrice" class="text-2xl font-black text-brand-green dark:text-brand-gold">0 c.</span>
+                            <span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-1 rounded">В наличии</span>
+                        </div>
+                        <div class="mb-6 flex-1">
+                            <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-2">Описание</h3>
+                            <p id="detailDesc" class="text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed">Описание...</p>
+                        </div>
+                        <!-- Кнопки действий -->
+                        <div class="flex gap-2">
+                            <button id="detailAddToCartBtn" class="flex-1 bg-brand-green hover:bg-brand-lightgreen text-white font-bold py-3 rounded-xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 text-sm">
+                                <i class="fa-solid fa-cart-plus"></i> <span>В корзину</span>
+                            </button>
+                            <button onclick="openShareModal()" class="w-12 h-12 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 rounded-xl flex items-center justify-center transition-all active:scale-95 flex-shrink-0" title="Поделиться товаром">
+                                <i class="fa-solid fa-share-nodes"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 border-t border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50">
+                    <h3 class="text-sm font-black text-gray-900 dark:text-white mb-3">Похожие товары</h3>
+                    <div id="similarProductsGrid" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ПРОФИЛЬ -->
+        <section id="view-profile" class="app-view hidden container mx-auto px-4 mt-4 pb-10">
+            <h3 class="text-xl font-black mb-4 text-gray-900 dark:text-white">Профиль</h3>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium overflow-hidden border border-gray-100 dark:border-gray-700">
+                <div class="p-6 flex flex-col items-center border-b border-gray-100 dark:border-gray-700 bg-gradient-to-br from-brand-green to-[#053a2a]">
+                    <input type="file" id="avatarInput" accept="image/*" class="hidden" onchange="handleAvatarChange(event)">
+                    <div onclick="document.getElementById('avatarInput').click()" class="relative w-24 h-24 rounded-full overflow-hidden border-4 border-brand-gold shadow-xl mb-3 cursor-pointer group">
+                        <img id="profileAvatar" src="" class="w-full h-full object-cover bg-white" alt="avatar">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <i class="fa-solid fa-camera text-white text-xl"></i>
+                        </div>
+                    </div>
+                    <input id="profileName" type="text" placeholder="Ваше имя" class="bg-transparent border-b border-transparent focus:border-brand-gold text-white text-lg font-black text-center outline-none transition-colors placeholder-green-200/50 w-full max-w-[200px]">
+                    
+                    <!-- РЕДАКТИРУЕМЫЙ НОМЕР ТЕЛЕФОНА -->
+                    <input id="profilePhoneInput" type="tel" placeholder="+992 __ ___ __ __" class="bg-transparent border-b border-transparent focus:border-brand-gold text-green-100 text-xs text-center outline-none transition-colors placeholder-green-200/50 w-full max-w-[200px] mt-1">
+                    
+                    <button onclick="saveProfile()" class="mt-4 px-6 py-2 bg-brand-gold text-brand-green text-xs font-black rounded-xl shadow-md hover:bg-white transition-colors"><i class="fa-solid fa-check mr-1"></i> Сохранить</button>
+                </div>
+                <div class="p-4 space-y-2">
+                    <button onclick="navigateTo('delivery')" class="w-full flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-truck"></i></div>
+                            <div class="text-left">
+                                <span class="text-sm font-bold text-gray-800 dark:text-gray-200 block">Адрес доставки</span>
+                                <span id="deliveryPreview" class="text-[10px] text-gray-500">Не выбран</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400 text-xs"></i>
+                    </button>
+                    <button onclick="navigateTo('locations')" class="w-full flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-pink-100 text-pink-600 flex items-center justify-center"><i class="fa-solid fa-location-dot"></i></div>
+                            <span class="text-sm font-bold text-gray-800 dark:text-gray-200">Локации / точки выдачи</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400 text-xs"></i>
+                    </button>
+                    <button onclick="navigateTo('partners')" class="w-full flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-cyan-100 text-cyan-600 flex items-center justify-center"><i class="fa-solid fa-handshake"></i></div>
+                            <span class="text-sm font-bold text-gray-800 dark:text-gray-200">Партнёры</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400 text-xs"></i>
+                    </button>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-globe"></i></div>
+                            <span class="text-sm font-bold text-gray-800 dark:text-gray-200">Язык сайта</span>
+                        </div>
+                        <select id="profileLangSelect" class="bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 text-sm rounded-lg px-2 py-1 outline-none font-medium cursor-pointer">
+                            <option value="ru">Русский</option>
+                            <option value="tj">Тоҷикӣ</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-yellow-100 text-yellow-600 flex items-center justify-center"><i class="fa-solid fa-moon"></i></div>
+                            <span class="text-sm font-bold text-gray-800 dark:text-gray-200">Тёмная тема</span>
+                        </div>
+                        <button id="profileThemeToggle" class="w-12 h-6 bg-gray-300 dark:bg-brand-green rounded-full relative transition-colors">
+                            <div class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 dark:translate-x-6 transition-transform shadow-sm"></div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- АДРЕС ДОСТАВКИ -->
+        <section id="view-delivery" class="app-view hidden container mx-auto px-4 mt-4 pb-10">
+            <button onclick="history.back()" class="mb-3 flex items-center gap-2 text-gray-500 hover:text-brand-green font-bold text-sm"><i class="fa-solid fa-arrow-left"></i> Назад</button>
+            <h3 class="text-xl font-black mb-4 text-gray-900 dark:text-white">Адрес доставки</h3>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-5 space-y-4">
+                <div>
+                    <label class="text-xs font-bold text-gray-600 dark:text-gray-400 block mb-1">Город / район</label>
+                    <input id="addrCity" type="text" placeholder="Душанбе" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl py-2.5 px-3 outline-none focus:border-brand-gold text-sm">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-600 dark:text-gray-400 block mb-1">Улица, дом, квартира</label>
+                    <input id="addrStreet" type="text" placeholder="ул. Рудаки, 15, кв. 20" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl py-2.5 px-3 outline-none focus:border-brand-gold text-sm">
+                </div>
+                <button onclick="saveDelivery()" class="w-full bg-brand-green hover:bg-brand-lightgreen text-white font-bold py-3 rounded-xl shadow-md transition-all active:scale-95 text-sm"><i class="fa-solid fa-check mr-1"></i> Сохранить адрес</button>
+                <p id="savedAddressLabel" class="text-xs text-center text-gray-500"></p>
+            </div>
+        </section>
+
+        <!-- ЛОКАЦИИ -->
+        <section id="view-locations" class="app-view hidden container mx-auto px-4 mt-4 pb-10">
+            <button onclick="history.back()" class="mb-3 flex items-center gap-2 text-gray-500 hover:text-brand-green font-bold text-sm"><i class="fa-solid fa-arrow-left"></i> Назад</button>
+            <h3 class="text-xl font-black mb-4 text-gray-900 dark:text-white">Локации / точки выдачи</h3>
+            <div class="space-y-3">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-store"></i></div>
+                    <div><h4 class="font-black text-sm">Главный магазин — Бахор</h4><p class="text-xs text-gray-500 mt-1">Бахор 2 ошена</p><p class="text-xs text-gray-500">Пн–Вс: 08:00 – 18:00</p></div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-store"></i></div>
+                    <div><h4 class="font-black text-sm">Филиал — доми нав, подвал</h4><p class="text-xs text-gray-500 mt-1">ул. К. Хучанди, 12</p></div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-warehouse"></i></div>
+                    <div><h4 class="font-black text-sm">на проекте, процесс</h4><p class="text-xs text-gray-500 mt-1"></p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ПАРТНЁРЫ -->
+        <section id="view-partners" class="app-view hidden container mx-auto px-4 mt-4 pb-10">
+            <button onclick="history.back()" class="mb-3 flex items-center gap-2 text-gray-500 hover:text-brand-green font-bold text-sm"><i class="fa-solid fa-arrow-left"></i> Назад</button>
+            <h3 class="text-xl font-black mb-4 text-gray-900 dark:text-white">Наши партнёры</h3>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-brand-green text-brand-gold flex items-center justify-center mb-2"><i class="fa-solid fa-couch"></i></div>
+                    <h4 class="font-black text-sm">Arkon Mebel</h4><p class="text-[10px] text-gray-500 mt-1">Спальни</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-brand-green text-brand-gold flex items-center justify-center mb-2"><i class="fa-solid fa-tv"></i></div>
+                    <h4 class="font-black text-sm">Samsung</h4><p class="text-[10px] text-gray-500 mt-1">Техника</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-brand-green text-brand-gold flex items-center justify-center mb-2"><i class="fa-solid fa-industry"></i></div>
+                    <h4 class="font-black text-sm">Geran Express</h4><p class="text-[10px] text-gray-500 mt-1">маркетплейс</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-brand-green text-brand-gold flex items-center justify-center mb-2"><i class="fa-solid fa-fire-burner"></i></div>
+                    <h4 class="font-black text-sm">Beko</h4><p class="text-[10px] text-gray-500 mt-1">Кухня</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- КОРЗИНА -->
+    <div id="cartSidebar" class="fixed top-0 right-0 w-full sm:w-[380px] h-full bg-white dark:bg-brand-dark z-[70] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col sm:rounded-l-3xl overflow-hidden">
+        <div class="flex justify-between items-center p-4 border-b border-gray-100 dark:border-gray-800">
+            <h2 class="text-lg font-black flex items-center gap-2"><i class="fa-solid fa-bag-shopping text-brand-gold"></i> Корзина</h2>
+            <button onclick="toggleCart(false)" class="text-gray-400 hover:text-red-500 bg-gray-100 dark:bg-gray-800 rounded-full w-8 h-8 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3 bg-gray-50/50 dark:bg-gray-900/50"></div>
+        
+        <div class="p-4 border-t border-gray-100 dark:border-gray-800 space-y-3">
+            <!-- ИНФО О КЛИЕНТЕ (автоматически из профиля) -->
+            <div class="bg-gray-100 dark:bg-gray-800/80 p-3 rounded-xl text-xs space-y-1.5 text-gray-700 dark:text-gray-300">
+                <div class="flex justify-between items-center">
+                    <span>👤 Клиент:</span>
+                    <span id="checkoutClientName" class="font-bold text-gray-900 dark:text-white">Не указан</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span>📞 Телефон:</span>
+                    <span id="checkoutClientPhone" class="font-bold text-gray-900 dark:text-white">Не указан</span>
+                </div>
+                <div class="flex justify-between items-start pt-1.5 border-t border-gray-200 dark:border-gray-700">
+                    <span>📍 Адрес:</span>
+                    <span id="checkoutAddressLabel" class="font-bold text-right max-w-[200px] text-gray-900 dark:text-white">Не выбран</span>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-end">
+                <span class="text-gray-500 text-sm font-medium">Итого:</span>
+                <span id="cartTotal" class="text-2xl font-black text-brand-green dark:text-brand-gold">0 c.</span>
+            </div>
+            <button onclick="checkoutWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold py-3 rounded-xl shadow-lg transition-all active:scale-95 text-sm flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i> Оформить заказ
+            </button>
+        </div>
     </div>
-  </header>
 
-  <section class="sticky top-[95px] sm:top-[57px] z-30 bg-[#080c14]/95 backdrop-blur border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-2 py-2 sm:px-4 sm:py-3">
-      <div id="kpi" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2 sm:gap-3"></div>
-    </div>
-  </section>
-
-  <main class="relative z-10 max-w-7xl mx-auto px-2 py-3 sm:px-4 sm:py-5 space-y-3 sm:space-y-5">
-    <div class="flex flex-col lg:flex-row lg:items-center gap-2 sm:gap-3">
-      <div id="tabs" class="flex gap-1.5 overflow-x-auto pb-1 scrollbar-hide"></div>
-      <div id="statusFilter" class="flex gap-1.5 overflow-x-auto pb-1 lg:ml-auto scrollbar-hide"></div>
-    </div>
-
-    <div class="grid lg:grid-cols-3 gap-4 sm:gap-6">
-      <div class="lg:col-span-2 space-y-4 sm:space-y-6">
-        <div id="chessboards" class="space-y-4 sm:space-y-6"></div>
-      </div>
-
-      <aside class="bg-[#0f1624] border border-slate-800 rounded-2xl overflow-hidden">
-        <div class="px-3 py-2 sm:px-4 sm:py-3 border-b border-slate-800 flex items-center justify-between">
-          <h2 class="font-semibold text-xs sm:text-sm" data-i18n="objectsTitle">Объекты</h2>
-          <span id="filteredCount" class="text-[10px] sm:text-xs text-slate-400"></span>
+    <!-- МОДАЛЬНОЕ ОКНО ПОДЕЛИТЬСЯ -->
+    <div id="shareModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeShareModal()"></div>
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 relative z-10 w-full max-w-sm shadow-2xl transform transition-all">
+            <h3 class="text-lg font-black mb-4 text-gray-900 dark:text-white text-center">Поделиться товаром</h3>
+            <div class="flex justify-center gap-4 mb-6">
+                <!-- Изменили теги a на button и добавили вызов функции -->
+                <button onclick="shareProduct('wa')" class="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-2xl hover:scale-110 transition-transform shadow-md"><i class="fa-brands fa-whatsapp"></i></button>
+                <button onclick="shareProduct('tg')" class="w-14 h-14 bg-[#0088cc] text-white rounded-full flex items-center justify-center text-2xl hover:scale-110 transition-transform shadow-md"><i class="fa-brands fa-telegram"></i></button>
+                <button onclick="copyShareLink()" class="w-14 h-14 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-full flex items-center justify-center text-2xl hover:scale-110 transition-transform shadow-md" title="Копировать ссылку"><i class="fa-solid fa-link"></i></button>
+            </div>
+            <button onclick="closeShareModal()" class="w-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200 font-bold py-3 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm">Отмена</button>
         </div>
-        <div id="tableWrap" class="overflow-auto max-h-[60vh] sm:max-h-[70vh]"></div>
-      </aside>
     </div>
-  </main>
 
-  <div id="modal" class="fixed inset-0 z-50 hidden">
-    <div id="modalBackdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
-    <div id="modalContent" class="modal-content sm:relative sm:mx-auto sm:my-10 sm:max-w-lg sm:rounded-2xl bg-[#0f1624] border border-slate-700 shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
-        <h3 id="modalTitle" class="font-semibold text-sm sm:text-base"></h3>
-        <button id="modalClose" class="w-8 h-8 rounded-lg hover:bg-slate-800 text-slate-400">✕</button>
-      </div>
-      <div id="modalBody" class="p-3 sm:p-4 overflow-auto max-h-[75vh]"></div>
-    </div>
-  </div>
-
-  <div id="reportsModal" class="fixed inset-0 z-[60] hidden">
-    <div id="reportsBackdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
-    <div id="reportsContent" class="modal-content sm:relative sm:mx-auto sm:my-10 sm:max-w-2xl sm:rounded-2xl bg-[#0f1624] border border-slate-700 shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
-        <h3 id="reportsModalTitle" class="font-semibold text-sm sm:text-base" data-i18n="reportsTitle">Отчёты</h3>
-        <button id="reportsClose" class="w-8 h-8 rounded-lg hover:bg-slate-800 text-slate-400">✕</button>
-      </div>
-      <div id="reportsBody" class="p-3 sm:p-4 overflow-auto max-h-[75vh]"></div>
-    </div>
-  </div>
-
-  <div id="paymentsModal" class="fixed inset-0 z-[70] hidden">
-    <div id="paymentsBackdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
-    <div id="paymentsContent" class="modal-content sm:relative sm:mx-auto sm:my-6 sm:max-w-[95vw] sm:rounded-2xl bg-[#0f1624] border border-slate-700 shadow-2xl overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[90vh]">
-
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between px-3 py-3 sm:px-5 sm:py-4 border-b border-slate-800 bg-[#0f1624] shrink-0 gap-2">
-        <div class="flex items-center justify-between w-full sm:w-auto">
-          <h3 class="font-semibold text-sm sm:text-lg" data-i18n="paymentsBtn">Оплаты</h3>
-          <button id="paymentsClose" class="sm:hidden w-7 h-7 rounded-lg hover:bg-slate-800 text-slate-400 transition">✕</button>
-        </div>
-        <div class="flex items-center gap-2 w-full sm:w-auto">
-          <div class="flex flex-1 sm:flex-none bg-[#080c14] rounded-lg p-0.5 sm:p-1 border border-slate-700">
-            <button id="btnViewMatrix" class="flex-1 sm:flex-none px-2 py-1 sm:px-3 sm:py-1.5 rounded-md text-[10px] sm:text-xs font-medium transition bg-slate-700 text-white">Матрица</button>
-            <button id="btnViewSingle" class="flex-1 sm:flex-none px-2 py-1 sm:px-3 sm:py-1.5 rounded-md text-[10px] sm:text-xs font-medium transition text-slate-400 hover:text-slate-200">По месяцам</button>
-          </div>
-          <button id="paymentsCloseDesk" class="hidden sm:block w-8 h-8 rounded-lg hover:bg-slate-800 text-slate-400 transition">✕</button>
-        </div>
-      </div>
-
-      <div class="px-3 py-2 sm:px-5 sm:py-3 border-b border-slate-800 bg-[#080c14]/50 flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3 items-start sm:items-center shrink-0">
-        <div class="flex flex-wrap gap-1.5 w-full sm:w-auto">
-          <select id="payFilterBlock" class="flex-1 sm:flex-none bg-[#0f1624] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] sm:text-xs text-slate-200 outline-none focus:border-brand-500">
-            <option value="ALL">Все блоки</option>
-            <option value="А">Блок А</option>
-            <option value="Б">Блок Б</option>
-            <option value="В">Блок В</option>
-          </select>
-          <select id="payFilterStatus" class="flex-1 sm:flex-none bg-[#0f1624] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] sm:text-xs text-slate-200 outline-none focus:border-brand-500">
-            <option value="all">Все статусы</option>
-            <option value="installment">В рассрочке</option>
-            <option value="sold">Продано</option>
-          </select>
-
-          <div id="monthSelectorWrap" class="hidden w-full sm:w-auto items-center gap-1 mt-1 sm:mt-0">
-            <span class="text-[10px] sm:text-xs text-slate-400">Месяц:</span>
-            <select id="payFilterMonth" class="flex-1 sm:flex-none bg-[#0f1624] border border-brand-500/50 rounded-lg px-2 py-1.5 text-[11px] sm:text-xs text-brand-500 font-bold outline-none focus:border-brand-500"></select>
-          </div>
-
-          <select id="payFilterPayment" class="hidden flex-1 sm:flex-none bg-[#0f1624] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] sm:text-xs text-slate-200 outline-none focus:border-brand-500 mt-1 sm:mt-0">
-            <option value="all">Все оплаты</option>
-            <option value="paid">Только оплаченные</option>
-            <option value="unpaid">Только должники</option>
-          </select>
-        </div>
-
-        <div class="flex items-center gap-3 sm:gap-4 text-[10px] sm:text-xs bg-[#0f1624] px-2 sm:px-3 py-1.5 rounded-lg border border-slate-700 w-full sm:w-auto sm:ml-auto mt-1 sm:mt-0 justify-center sm:justify-start">
-          <div class="text-emerald-400">Получено: <span id="payTotalReceived" class="font-bold text-xs sm:text-sm">0 с.</span></div>
-          <div class="text-rose-400">Должников: <span id="payTotalDebtors" class="font-bold text-xs sm:text-sm">0</span></div>
-        </div>
-      </div>
-
-      <div class="overflow-auto flex-1 p-0 relative" id="paymentsTableWrap"></div>
-    </div>
-  </div>
+    <!-- МОБИЛЬНАЯ НАВИГАЦИЯ -->
+    <nav class="fixed bottom-4 left-4 right-4 bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl border border-gray-200 dark:border-gray-800 flex justify-around items-center h-[64px] z-50 md:hidden shadow-[0_5px_20px_rgba(0,0,0,0.1)] rounded-2xl">
+        <button onclick="navigateTo('home')" id="nav-btn-home" class="flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors">
+            <i class="fa-solid fa-house text-xl mb-0.5"></i><span class="text-[9px] font-bold">Главная</span>
+        </button>
+        <button onclick="navigateTo('catalog-categories')" id="nav-btn-catalog" class="flex flex-col items-center text-gray-400 hover:text-brand-green dark:hover:text-brand-gold w-14 transition-colors">
+            <i class="fa-solid fa-list text-xl mb-0.5"></i><span class="text-[9px] font-medium">Каталог</span>
+        </button>
+        <button onclick="toggleCart(true)" class="flex flex-col items-center text-gray-400 hover:text-brand-green dark:hover:text-brand-gold relative w-14 transition-colors">
+            <i class="fa-solid fa-bag-shopping text-xl mb-0.5"></i>
+            <span class="absolute top-0 right-1 bg-brand-gold text-gray-900 text-[9px] font-black rounded-full h-4 w-4 flex items-center justify-center border border-white dark:border-gray-900 mobile-cart-count shadow-sm">0</span>
+            <span class="text-[9px] font-medium">Корзина</span>
+        </button>
+        <button onclick="navigateTo('profile')" id="nav-btn-profile" class="flex flex-col items-center text-gray-400 hover:text-brand-green dark:hover:text-brand-gold w-14 transition-colors">
+            <i class="fa-regular fa-user text-xl mb-0.5"></i><span class="text-[9px] font-medium">Профиль</span>
+        </button>
+    </nav>
 
 <script>
-/* =========================================================
-   ПОГОДА (Снег / Дождь / Ясно)
-   ========================================================= */
-const canvas = document.getElementById('weatherCanvas');
-const ctx = canvas.getContext('2d');
-let width, height;
-let particles = [];
-
-// Состояния: 'none', 'rain', 'snow'
-let weatherMode = localStorage.getItem('weatherMode') || 'none'; 
-let lightningAlpha = 0;
-let lastLightning = 0;
-
-function resize() {
-  width = canvas.width = window.innerWidth;
-  height = canvas.height = window.innerHeight;
-}
-window.addEventListener('resize', resize);
-resize();
-
-function initParticles() {
-  particles = [];
-  if (weatherMode === 'none') return;
-  
-  const count = weatherMode === 'snow' ? 150 : 200;
-  for (let i = 0; i < count; i++) {
-    particles.push({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      // Для снега
-      r: Math.random() * 2.5 + 1, 
-      speed: weatherMode === 'snow' ? Math.random() * 0.8 + 0.4 : Math.random() * 12 + 8,
-      drift: Math.random() * 0.6 - 0.3,
-      // Для дождя
-      length: Math.random() * 20 + 10,
-      opacity: Math.random() * 0.5 + 0.5
-    });
-  }
-}
-
-function updateWeatherBtn() {
-  const icons = {
-    'none': '🌤️',
-    'rain': '🌧️',
-    'snow': '❄️'
-  };
-  const titles = {
-    'none': 'Погода: Ясно (нажми для дождя)',
-    'rain': 'Погода: Дождь (нажми для снега)',
-    'snow': 'Погода: Снег (нажми для отключения)'
-  };
-  
-  document.querySelectorAll('#weatherBtn, #weatherBtnMob').forEach(btn => {
-    if (btn) {
-      btn.textContent = icons[weatherMode];
-      btn.title = titles[weatherMode];
-    }
-  });
-}
-
-function drawWeather() {
-  ctx.clearRect(0, 0, width, height);
-
-  // Молния (только в режиме дождя)
-  if (weatherMode === 'rain') {
-    if (Date.now() - lastLightning > 3000 && Math.random() < 0.01) {
-      lightningAlpha = 0.8;
-      lastLightning = Date.now();
-    }
-    if (lightningAlpha > 0) {
-      ctx.fillStyle = `rgba(255, 255, 255, ${lightningAlpha})`;
-      ctx.fillRect(0, 0, width, height);
-      lightningAlpha -= 0.05;
-      if (lightningAlpha < 0) lightningAlpha = 0;
-    }
-  }
-
-  if (weatherMode === 'snow') {
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-    particles.forEach(p => {
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fill();
-      
-      p.y += p.speed;
-      p.x += p.drift + Math.sin(p.y * 0.02) * 0.5; // Легкое покачивание
-
-      if (p.y > height) { p.y = -10; p.x = Math.random() * width; }
-      if (p.x > width) p.x = 0;
-      if (p.x < 0) p.x = width;
-    });
-  } else if (weatherMode === 'rain') {
-    ctx.strokeStyle = 'rgba(150, 200, 255, 0.6)';
-    ctx.lineWidth = 1.5;
-    ctx.lineCap = 'round';
-
-    particles.forEach(p => {
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-      ctx.lineTo(p.x + p.drift * 10, p.y + p.length); // Наклон дождя
-      ctx.stroke();
-
-      p.y += p.speed;
-      p.x += p.drift;
-
-      if (p.y > height) { 
-        p.y = -20; 
-        p.x = Math.random() * width; 
-      }
-      if (p.x > width) p.x = 0;
-      if (p.x < 0) p.x = width;
-    });
-  }
-
-  requestAnimationFrame(drawWeather);
-}
-
-function toggleWeather() {
-  if (weatherMode === 'none') weatherMode = 'rain';
-  else if (weatherMode === 'rain') weatherMode = 'snow';
-  else weatherMode = 'none';
-  
-  localStorage.setItem('weatherMode', weatherMode);
-  updateWeatherBtn();
-  initParticles();
-}
-drawWeather();
-
-/* =========================================================
-   МУЛЬТИЯЗЫЧНОСТЬ (RU / TJ)
-   ========================================================= */
-const I18N = {
-  ru: {
-    appTitle: 'директор', appSubtitle: 'ул. К. Худжанди · Блоки А, Б, В · 228 объектов',
-    loginTitle: 'директор', loginSubtitle: 'ул. К. Худжанди · Блоки А, Б, В',
-    loginLabel: 'Пароль управляющего', loginPlaceholder: '••••••••',
-    loginError: 'Отказ в доступе. Неверный пароль.', loginBtn: 'Войти',
-    loginNote: 'Доступ только для сотрудников',
-    searchPlaceholder: 'Поиск: ФИО или № квартиры…', logoutTitle: 'Выйти',
-    reportsBtn: 'Отчёты', themeTitle: 'Тема: тёмная / светлая',
-    langTitle: 'Язык: русский / таджикский',
-    kpiTotal: 'Всего объектов', kpiSold: 'Продано', kpiInst: 'В рассрочке',
-    kpiFree: 'Свободно', kpiPaid: 'Итого получено', kpiBaqiya: 'Остаток к получению',
-    tabAll: 'Все блоки', tabA: 'Блок А', tabB: 'Блок Б', tabV: 'Блок В',
-    stAll: 'Все статусы', stSold: 'Продано', stInst: 'Рассрочка', stFree: 'Свободно',
-    objectsTitle: 'Объекты', pcs: 'шт.', notFound: 'Ничего не найдено',
-    thNum: '№', thBuyer: 'Покупатель', thStatus: 'Статус', thPaid: 'Оплачено', thBaqiya: 'Остаток',
-    blockWord: 'Блок', freeWord: 'Свободно',
-    buyerLabel: 'Покупатель', statusLabel: 'Статус', areaLabel: 'Площадь',
-    costLabel: 'Стоимость', paidLabel: 'Оплачено', baqiyaLabel: 'Остаток',
-    historyTitle: 'История выплат по месяцам', noHistory: 'Нет помесячной детализации',
-    reportsTitle: 'Отчёты', back: '← Назад',
-    uploadBtn: 'Загрузить отчёт', uploading: 'Загрузка…',
-    selectImages: 'Выберите изображения или скриншоты Excel',
-    noReports: 'Пока нет загруженных отчётов',
-    delete: 'Удалить', uploadedAt: 'Загружено', expiresAt: 'Удалится',
-    uploadOk: 'Успешно загружено: ', uploadErr: 'Ошибка загрузки: ',
-    confirmDelete: 'Удалить этот отчёт?',
-    reportDateLabel: 'Дата отчёта', reportNoteLabel: 'Комментарий',
-    reportNotePlaceholder: 'Например: оплата за сентябрь', reportNoteEmpty: '—',
-    loadingReports: 'Загрузка отчётов с сервера…',
-    firebaseErr: 'Ошибка Firebase: ', retry: 'Повторить',
-    deleteErr: 'Не удалось удалить: ',
-    dailyUploadedToday: 'Загружено сегодня',
-    dailyLimitReached: 'Достигнут дневной лимит: не более 10 изображений в день для одного отчёта.',
-    dailyLimitPartial: 'Часть файлов не загружена — дневной лимит 10 шт.',
-    rulesHint: 'Если видите ошибку 403 — откройте Firebase Console → Firestore → Rules и разрешите чтение/запись для коллекции reports.',
-    paymentsBtn: 'Оплаты',
-    callBtn: 'Звонок',
-    messageBtn: 'Сообщение'
-  },
-  tj: {
-    appTitle: 'Директор', appSubtitle: 'кӯч. К. Хуҷандӣ · Блокҳои А, Б, В · 228 объект',
-    loginTitle: 'Директор', loginSubtitle: 'кӯч. К. Хуҷандӣ · Блокҳои А, Б, В',
-    loginLabel: 'Рамзи идоракунанда', loginPlaceholder: '••••••••',
-    loginError: 'Дастрасӣ рад шуд. Рамз нодуруст аст.', loginBtn: 'Даромадан',
-    loginNote: 'Дастрасӣ танҳо барои кормандон',
-    searchPlaceholder: 'Ҷустуҷӯ: Ном ё № хона…', logoutTitle: 'Баромадан',
-    reportsBtn: 'Ҳисоботҳо', themeTitle: 'Мавзӯъ: торик / равшан',
-    langTitle: 'Забон: русӣ / тоҷикӣ',
-    kpiTotal: 'Ҳамагӣ объектҳо', kpiSold: 'Фурӯхта шуд', kpiInst: 'Дар қисмҳо',
-    kpiFree: 'Озод', kpiPaid: 'Ҳамагӣ гирифта шуд', kpiBaqiya: 'Боқимонда барои гирифтан',
-    tabAll: 'Ҳамаи блокҳо', tabA: 'Блоки А', tabB: 'Блоки Б', tabV: 'Блоки В',
-    stAll: 'Ҳамаи ҳолатҳо', stSold: 'Фурӯхта', stInst: 'Қисмҳо', stFree: 'Озод',
-    objectsTitle: 'Объектҳо', pcs: 'дона', notFound: 'Чизе ёфт нашуд',
-    thNum: '№', thBuyer: 'Харидор', thStatus: 'Ҳолат', thPaid: 'Пардохт', thBaqiya: 'Боқимонда',
-    blockWord: 'Блок', freeWord: 'Озод',
-    buyerLabel: 'Харидор', statusLabel: 'Ҳолат', areaLabel: 'Масоҳат',
-    costLabel: 'Арзиш', paidLabel: 'Пардохтшуда', baqiyaLabel: 'Боқимонда',
-    historyTitle: 'Таърихи пардохтҳо аз рӯи моҳҳо', noHistory: 'Тафсилоти моҳона нест',
-    reportsTitle: 'Ҳисоботҳо', back: '← Бозгашт',
-    uploadBtn: 'Боргузории ҳисобот', uploading: 'Боргузорӣ…',
-    selectImages: 'Тасвирҳо ё скриншотҳои Excel-ро интихоб кунед',
-    noReports: 'Ҳанӯз ҳисоботи боргузорӣшуда нест',
-    delete: 'Нест кардан', uploadedAt: 'Боргузорӣ шуд', expiresAt: 'Нест мешавад',
-    uploadOk: 'Бомуваффақият боргузорӣ шуд: ', uploadErr: 'Хатои боргузорӣ: ',
-    confirmDelete: 'Ин ҳисобот нест карда шавад?',
-    reportDateLabel: 'Санаи ҳисобот', reportNoteLabel: 'Шарҳ',
-    reportNotePlaceholder: 'Масалан: пардохти сентябр', reportNoteEmpty: '—',
-    loadingReports: 'Боргузории ҳисоботҳо аз сервер…',
-    firebaseErr: 'Хатои Firebase: ', retry: 'Такрор',
-    deleteErr: 'Нест кардан муяссар нашуд: ',
-    dailyUploadedToday: 'Имрӯз боргузорӣ шуд',
-    dailyLimitReached: 'Лимити рӯзона расид: на бештар аз 10 тасвир дар як рӯз барои як ҳисобот.',
-    dailyLimitPartial: 'Қисми файлҳо боргузорӣ нашуданд — лимити рӯзона 10 дона.',
-    rulesHint: 'Агар хатои 403 бинед — Firebase Console → Firestore → Rules кушоед ва барои коллексияи reports иҷозат диҳед.',
-    paymentsBtn: 'Пардохтҳо',
-    callBtn: 'Занг',
-    messageBtn: 'Паём'
-  }
+// ========== i18n ==========
+const translations = {
+    ru: { mebel:"Мебель", tv:"Телевизоры", fridge:"Холодильники", stove:"Плиты", tehnika:"Бытовая техника", empty_cart:"Корзина пуста", add_to_cart:"Добавлено в корзину" },
+    tj: { mebel:"Мебел", tv:"Телевизорҳо", fridge:"Яхдонҳо", stove:"Плитаҳо", tehnika:"Техникаи маишӣ", empty_cart:"Сабад холӣ аст", add_to_cart:"Ба сабад илова шуд" },
+    en: { mebel:"Furniture", tv:"TVs", fridge:"Refrigerators", stove:"Stoves", tehnika:"Appliances", empty_cart:"Cart is empty", add_to_cart:"Added to cart" }
 };
+let currentLang = localStorage.getItem('site_lang') || 'ru';
 
-let lang = (function () {
-  try { return localStorage.getItem('language') || 'ru'; } catch (e) { return 'ru'; }
-})();
+// ========== DATA ==========
+const categoriesData = [
+    { id:'mebel', key:'mebel', icon:'fa-couch', img:'meb.png' },
+    { id:'tv', key:'tv', icon:'fa-tv', img:'tel.png' },
+    { id:'fridge', key:'fridge', icon:'fa-box-archive', img:'xol.png' },
+    { id:'stove', key:'stove', icon:'fa-fire-burner', img:'plit.png' },
+    { id:'tehnika', key:'tehnika', icon:'fa-plug', img:'mosh.png' }
+];
+const fallbackImages = {
+    mebel: ['https://images.unsplash.com/photo-1505693314120-0d443867891c?auto=format&fit=crop&q=80&w=600','https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=600','https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&q=80&w=600'],
+    tehnika: ['https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&q=80&w=600','https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&q=80&w=600','https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=600']
+};
+function getProductImages(p) { return (p.images && p.images.length > 0) ? p.images : (fallbackImages[p.category] || fallbackImages.mebel); }
 
-function t(key) {
-  if (I18N[lang] && I18N[lang][key]) return I18N[lang][key];
-  if (I18N.ru[key]) return I18N.ru[key];
-  return key;
-}
+const products = [
+    { id:1, name:'Спальня Аркон (Код 1010)', price:14500, category:'mebel', description:'Гарнитур Аркон.', images:['f1.jpg','f2.jpg','f3.jpg','f4.jpg','f5.jpg'] },
+    { id:2, name:'Спальня Аркон (Код 4444)', price:18000, category:'mebel', description:'Просторный гарнитур.', images:['e1.jpg','e2.jpg','e3.jpg','e4.jpg','e5.jpg'] },
+    { id:3, name:'Аркон мебель (Код 1111)', price:18500, category:'mebel', description:'Премиальный.', images:['q1.jpg','q2.jpg','q3.jpg','q4.jpg'] },
+    { id:4, name:'Спальня Аркон (Код 9999)', price:14500, category:'mebel', description:'Классическая.', images:['r1.jpg','r2.jpg','r3.jpg','r4.jpg'] },
+    { id:5, name:'Спальня Аркон (Код 9090)', price:10500, category:'mebel', description:'Компактная.', images:['t1.jpg','t2.jpg','t3.jpg','t4.jpg'] },
+    { id:6, name:'Спальня Рейс (Код 8383)', price:9000, category:'mebel', description:'Современный дизайн.', images:['y1.jpg','y2.jpg','y3.jpg','y4.jpg'] },
+    { id:7, name:'Спальня (Код 1212)', price:11500, category:'mebel', description:'Уютная.', images:['u1.jpg','u2.jpg','u3.jpg'] },
+    { id:8, name:'Спальня (Код 3535)', price:9500, category:'mebel', description:'Практичный.', images:['3535.jpg','3536.jpg','3537.jpg'] },
+    { id:9, name:'Аркон мебель (Код 7777)', price:12000, category:'mebel', description:'Элегантная.', images:['i1.jpg','i2.jpg','i3.jpg','i4.jpg'] },
+    { id:10, name:'Спальня Аркон (Код 0808)', price:9500, category:'mebel', description:'Матовые фасады.', images:['o1.jpg','o2.jpg','o3.jpg','o4.jpg'] },
+    { id:11, name:'Спальня Шохона', price:14000, category:'mebel', description:'Роскошная.', images:['qq1.jpg','qq2.jpg','qq3.jpg','qq4.jpg'] },
+    { id:12, name:'Спальня Снег', price:12000, category:'mebel', description:'Белоснежный.', images:['ww1.jpg','ww2.jpg','ww3.jpg','ww4.jpg'] },
+    { id:13, name:'Спальня Аркон (Код 2525)', price:5900, category:'mebel', description:'Бюджетный.', images:['ee1.jpg','ee2.jpg','ee3.jpg','ee4.jpg'] },
+    { id:14, name:'Спальня Аркон (Код 0707)', price:11000, category:'mebel', description:'Стильная.', images:['tt1.jpg','tt2.jpg','tt3.jpg','tt4.jpg'] },
+    { id:15, name:'Спальня Аркон (Код 0606)', price:10500, category:'mebel', description:'Вместительный шкаф.', images:['dd1.jpg','dd2.jpg','dd3.jpg','dd4.jpg'] },
+    { id:16, name:'Спальня Аркон (Код 0505)', price:10500, category:'mebel', description:'Комфорт.', images:['ff1.jpg','ff2.jpg','ff3.jpg','ff4.jpg'] },
+    { id:17, name:'Спальня Аркон (Код 0101)', price:16000, category:'mebel', description:'Премиум.', images:['gg1.jpg','gg2.jpg','gg3.jpg','gg4.jpg'] },
+    { id:18, name:'Спальня Аркон (Код 0404)', price:9000, category:'mebel', description:'Компактный.', images:['aa1.jpg','aa2.jpg','aa3.jpg','aa4.jpg'] },
+    { id:19, name:'Спальня Аркон (Код 0303)', price:9000, category:'mebel', description:'Нейтральные тона.', images:['g1.jpg','g2.jpg','g3.jpg','g4.jpg'] },
+    { id:20, name:'Спальня Аркон (Код 0202)', price:10200, category:'mebel', description:'Зеркальные вставки.', images:['j1.jpg','j2.jpg','j3.jpg','j4.jpg'] },
+    { id:21, name:'Спальня Моника', price:14500, category:'mebel', description:'Утонченный дизайн.', images:['d1.jpg','d2.jpg','d3.jpg','d4.jpg'] },
+    { id:22, name:'Спальня Хает', price:13000, category:'mebel', description:'Уютная.', images:['c1.jpg','c2.jpg','c3.jpg','c4.jpg'] },
+    { id:23, name:'Спальня (Код 6666)', price:9000, category:'mebel', description:'Классическая.', images:['xx1.jpg','xx2.jpg','xx3.jpg','xx4.jpg'] },
+    { id:24, name:'Спальня Мария 2', price:10500, category:'mebel', description:'Женственный.', images:['b1.jpg','b2.jpg','b3.jpg'] },
+    { id:25, name:'Спальня (Код 1100)', price:9000, category:'mebel', description:'Практичный.', images:['a1.jpg','a2.jpg','a3.jpg','a4.jpg'] },
+    { id:26, name:'Спальня (Код 1200)', price:9000, category:'mebel', description:'Современная.', images:['cc1.jpg','cc2.jpg','cc3.jpg','cc4.jpg'] },
+    { id:27, name:'Аркон — мебель Истанбул', price:14500, category:'mebel', description:'Эксклюзивная.', images:['bb1.jpg','bb2.jpg','bb3.jpg','bb4.jpg'] },
+    { id:28, name:'Спальня (Код 8888)', price:8600, category:'mebel', description:'Доступная.', images:['vv1.jpg','vv2.jpg','vv3.jpg'] },
+    { id:29, name:'Спальня (Код 1515)', price:10200, category:'mebel', description:'Стильная.', images:['ddd1.jpg','ddd2.jpg','ddd3.jpg','ddd4.jpg'] },
+    { id:30, name:'Спальня (Код 1133)', price:10200, category:'mebel', description:'Качественный.', images:['1113.jpg'] },
+    { id:31, name:'Спальня (Код 7575)', price:6500, category:'mebel', description:'Компактная.', images:['7575.jpg','7576.jpg','7577.jpg','7578.jpg'] },
+    { id:32, name:'Спальня (Код 6868)', price:10500, category:'mebel', description:'Качественный.', images:['ccc1.jpg','ccc2.jpg','ccc3.jpg','ccc4.jpg'] },
+    { id:33, name:'Спальня (Код 3401)', price:7500, category:'mebel', description:'Надежная.', images:['3401.jpg','3402.jpg','3403.jpg'] },
+    { id:34, name:'Спальня (Код 3636)', price:6900, category:'mebel', description:'Скандинавский.', images:['n1.jpg','n2.jpg','n3.jpg','n4.jpg'] },
+    { id:35, name:'Спальня (Код 2626)', price:11000, category:'mebel', description:'Эргономика.', images:['qqq1.jpg','qqq2.jpg','qqq3.jpg','qqq4.jpg'] },
+    { id:36, name:'Спальня (Код 1919)', price:13000, category:'mebel', description:'С декором.', images:['v1.jpg','v2.jpg','v3.jpg',] },
+    { id:37, name:'Спальня (Код 5555)', price:9000, category:'mebel', description:'Надежная.', images:['ttt1.jpg','ttt2.jpg','ttt3.jpg','ttt4.jpg'] },
+    { id:38, name:'Спальня Мария 1', price:10500, category:'mebel', description:'Классическая.', images:['m1.jpg','m2.jpg','m3.jpg','m4.jpg'] },
+    { id:39, name:'Спални Аркон 1818', price:9500, category:'mebel', description:'Классическая.', images:['1818.jpg','1819.jpg','1820.jpg','1821.jpg'] },
+    { id:40, name:' Спални (Код 5757)', price:10000, category:'mebel', description:'Качественный.', images:['5757.jpg','5758.jpg','5759.jpg','5760.jpg'] },
+    { id:41, name:' Спальня Аркон(Код 3333)', price:11000, category:'mebel', description:'Качественный.', images:['new11.jpg','new12.jpg','new13.jpg'] },
+    { id:42, name:' Спални (Код 7777)', price:9500, category:'mebel', description:'Качественный.', images:['7779.jpg','7778.jpg','7777.jpg'] },
+    { id:42, name:' Спални крем (Код 1111)', price:10500, category:'mebel', description:'Качественный.', images:['1111.jpg','1112.jpg','1114.jpg'] },
+    { id:43, name:' Спални new (Код 8888)', price:11000, category:'mebel', description:'Качественный.', images:['8888.jpg','8889.jpg','8890.jpg','8891.jpg'] },
+    { id:44, name:' Спални сери (Код 1111)', price:10500, category:'mebel', description:'Качественный.', images:['1115.jpg','1116.jpg','1117.jpg'] },
+    { id:45, name:' Спални Валенсия', price:9000, category:'mebel', description:'Качественный.', images:['new1.jpg','new2.jpg','new3.jpg'] },
+    { id:46, name:' Спальня (Код 8282)', price:9700, category:'mebel', description:'Качественный.', images:['nnew1.jpg','nnew2.jpg','nnew3.jpg','nnew4.jpg'] },
+    { id:47, name:'Дивани кунҷии «Люкс»', price:6500, category:'mebel', description:'Классическая.', images:['divan2.jpg'] },
+    { id:48, name:'Дивани кунҷии «Премиум Люкс»', price:4500, category:'mebel', description:'Классическая.', images:['divan3.jpg'] },
+    { id:49, name:'Диван (бело-чёрный)', price:3200, category:'mebel', description:'Классическая.', images:['divan1.jpg'] },
+    { id:50, name:'Велосипеди сечархаи кӯдакона ADL', price:250, category:'tehnika', description:'Классическая.', images:['250.jpg','251.jpg','253.jpg'] },
 
-function applyLanguage(next) {
-  lang = next === 'tj' ? 'tj' : 'ru';
-  try { localStorage.setItem('language', lang); } catch (e) {}
-  document.documentElement.setAttribute('lang', lang === 'tj' ? 'tg' : 'ru');
+    { id:51, name:'Велосипеди сечархаи кӯдакона ADL', price:250, category:'tehnika', description:'Классическая.', images:['250.jpg','251.jpg','253.jpg'] },
 
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const v = t(el.dataset.i18n);
-    if (v) el.textContent = v;
-  });
-  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-    const v = t(el.dataset.i18nPh);
-    if (v) el.placeholder = v;
-  });
-  document.querySelectorAll('[data-i18n-title]').forEach(el => {
-    const v = t(el.dataset.i18nTitle);
-    if (v) el.title = v;
-  });
+   { id:70, name:'Термекс Crystal 50L', price:1050, category:'tehnika', description:'Классическая.', images:['70.jpg'] },
+{ id:71, name:'Термекс Bars 80L', price:1150, category:'tehnika', description:'Классическая.', images:['71.jpg'] },
+{ id:72, name:'Термекс плоски Rrystal 50L', price:1250, category:'tehnika', description:'Классическая.', images:['72.jpg'] },
+{ id:73, name:'Термекс Imperia 80L', price:1450, category:'tehnika', description:'Классическая.', images:['73.jpg'] },
+{ id:74, name:'Термекс плоски Rrystal 80L', price:1550, category:'tehnika', description:'Классическая.', images:['74.jpg'] },
+{ id:75, name:'Термекс плоски Rrystal 50L', price:1300, category:'tehnika', description:'Классическая.', images:['75.jpg'] },
+{ id:76, name:'Термекс 10л', price:650, category:'tehnika', description:'Классическая.', images:['76.jpg'] },
+{ id:77, name:'Термекс 15л', price:750, category:'tehnika', description:'Классическая.', images:['77.jpg'] },
+{ id:78, name:'Стиральная машина 10кг', price:2800, category:'tehnika', description:'Классическая.', images:['78.jpg'] },
+{ id:79, name:'Стиральная машина 8.5кг', price:2450, category:'tehnika', description:'Классическая.', images:['79.jpg'] },
+{ id:80, name:'Стиральная машина 8.5кг Inverter', price:2450, category:'tehnika', description:'Классическая.', images:['80.jpg'] },
+{ id:81, name:'Стиральная машина 7.5кг', price:2250, category:'tehnika', description:'Классическая.', images:['81.jpg'] },
+{ id:82, name:'Пылесос бочковой BARS', price:650, category:'tehnika', description:'Классическая.', images:['82.jpg'] },
+{ id:83, name:'Масляный обогреватель BARS', price:620, category:'stove', description:'Классическая.', images:['83.jpg'] },
+{ id:84, name:'Стиральная машина 9кг', price:2700, category:'tehnika', description:'Классическая.', images:['84.jpg'] },
+{ id:85, name:'Стиральная машина 10.5кг', price:2750, category:'tehnika', description:'Классическая.', images:['85.jpg'] },
+{ id:86, name:'Кондиционер / Сплит-система Crystal 18 (Inverter)', price:3500, category:'tehnika', description:'Классическая.', images:['86.jpg'] },
+{ id:87, name:'Кондиционер / Сплит-система BARS 12 (Inverter)', price:2600, category:'tehnika', description:'Классическая.', images:['87.jpg'] },
+{ id:88, name:'Кондиционер / Сплит-система Crystal 12 (Inverter)', price:2600, category:'tehnika', description:'Классическая.', images:['88.jpg'] },
+{ id:89, name:'Кондиционер / Сплит-система Crystal 12 (Inverter, Heat Pump)', price:2600, category:'tehnika', description:'Классическая.', images:['89.jpg'] },
+{ id:90, name:'Духовка электрическая + варочная панель Crystal', price:3500, category:'stove', description:'Классическая.', images:['90.jpg'] },
+{ id:91, name:'Холодильник чёрный Crystal (185×60)', price:4200, category:'fridge', description:'Классическая.', images:['91.jpg'] },
+{ id:92, name:'Холодильник чёрный Crystal (145×55)', price:2200, category:'fridge', description:'Классическая.', images:['92.jpg'] },
+{ id:93, name:'Холодильник серебристый Crystal (195×60, No Frost, Inverter)', price:4500, category:'fridge', description:'Классическая.', images:['93.jpg'] },
+{ id:94, name:'Холодильник серебристый Crystal (185×71)', price:4700, category:'fridge', description:'Классическая.', images:['94.jpg'] },
+{ id:95, name:'Телевизор Model 60" (126 см) 4K UHD webOS Smart TV', price:2450, category:'tv', description:'Классическая.', images:['95.jpg'] },
+{ id:96, name:'Телевизор Model 65" (140 см) 4K UHD webOS Smart TV', price:2800, category:'tv', description:'Классическая.', images:['96.jpg'] },
+{ id:97, name:'Телевизор Model 75" (152 см) 4K UHD webOS Smart TV', price:3500, category:'tv', description:'Классическая.', images:['97.jpg'] },
+{ id:98, name:'Подставки для кондиционера', price:40, category:'tehnika', description:'Классическая.', images:['98.jpg'] },
+{ id:99, name:'Термос Rrystal 80L', price:1150, category:'tehnika', description:'Классическая.', images:['99.jpg'] },
 
-  document.querySelectorAll('#langBtn, #langBtnMob').forEach(btn => {
-    if (btn) btn.textContent = lang === 'ru' ? 'RU' : 'TJ';
-  });
+{ id:100, name:'Плита Silver Craesit', price:180, category:'tehnika', description:'Классическая.', images:['114.jpg','106.jpg'] },
+{ id:101, name:'Плита Sonifer', price:250, category:'tehnika', description:'Классическая.', images:['113.jpg','112.jpg'] },
+{ id:102, name:'Микроволновка Crystal', price:700, category:'tehnika', description:'Классическая.', images:['110.jpg'] },
+{ id:103, name:'Микроволновка Империя', price:700, category:'tehnika', description:'Классическая.', images:['109.jpg'] },
+{ id:104, name:'Печка Eurotech', price:650, category:'tehnika', description:'Классическая.', images:['107.jpg','108.jpg'] },
+{ id:105, name:'Печка ODIL', price:440, category:'tehnika', description:'Классическая.', images:['115.jpg'] },
+{ id:106, name:'Утюг Super Crest (чёрный)', price:300, category:'tehnika', description:'Классическая.', images:['100.jpg'] },
+{ id:107, name:'Утюг Super Crest (белый/бирюзовый)', price:240, category:'tehnika', description:'Классическая.', images:['101.jpg','102.jpg'] },
+{ id:108, name:'Пылесос (серебристо-красный)', price:1050, category:'tehnika', description:'Классическая.', images:['103.jpg'] },
+{ id:109, name:'Пылесос Sonifer 2800W', price:1050, category:'tehnika', description:'Классическая.', images:['104.jpg'] },
+{ id:110, name:'Пылесосы EURO-MAX + SIZLER', price:850, category:'tehnika', description:'Классическая.', images:['105.jpg'] },
 
-  renderAll();
+{ id:111, name:'Стиральная машина ELEMENT 10 кг (розовые листья)', price:0, category:'tehnika', description:'Полуавтомат.', images:['140.jpg'] },
+{ id:112, name:'Стиральная машина PLATINUM 7,5 кг', price:0, category:'tehnika', description:'Полуавтомат.', images:['141.jpg'] },
+{ id:113, name:'Стиральная машина SONOR 7 кг (река)', price:0, category:'tehnika', description:'Полуавтомат.', images:['142.jpg'] },
+{ id:114, name:'Стиральная машина ELEMENT 7 кг (тёмные листья)', price:0, category:'tehnika', description:'Полуавтомат.', images:['143.jpg'] },
+{ id:115, name:'Стиральная машина ELEMENT 10 кг (зелёные листья)', price:0, category:'tehnika', description:'Полуавтомат.', images:['144.jpg'] },
+{ id:116, name:'Стиральная машина ELEMENT 7 кг (синие пузыри)', price:0, category:'tehnika', description:'Полуавтомат.', images:['145.jpg'] },
+{ id:117, name:'Стиральная машина SONOR 8 кг (цветы)', price:0, category:'tehnika', description:'Полуавтомат.', images:['146.jpg'] },
 
-  const rm = document.getElementById('reportsModal');
-  if (rm && !rm.classList.contains('hidden')) renderReports();
+{ id:118, name:'Полка пластиковая коричневая 4 яруса', price:0, category:'tehnika', description:'Стеллаж.', images:['130.jpg'] },
+{ id:119, name:'Полка обувная дерево + металл (золото)', price:0, category:'tehnika', description:'Стеллаж.', images:['131.jpg'] },
+{ id:120, name:'Полка металлическая белая 5 ярусов', price:0, category:'tehnika', description:'Стеллаж.', images:['132.jpg'] },
+{ id:121, name:'Масляный радиатор CRESS (серый)', price:0, category:'tehnika', description:'Обогреватель.', images:['133.jpg'] },
+{ id:122, name:'Масляные обогреватели EURO-MAX + NIKURA', price:0, category:'tehnika', description:'Обогреватели.', images:['134.jpg'] },
+{ id:123, name:'Масляный обогреватель NIKURA', price:0, category:'tehnika', description:'Обогреватель.', images:['135.jpg'] },
+{ id:124, name:'Масляный радиатор IMPERIA (чёрный)', price:0, category:'tehnika', description:'Обогреватель.', images:['136.jpg'] },
 
-  const pm = document.getElementById('paymentsModal');
-  if (pm && !pm.classList.contains('hidden')) renderPaymentsTable();
-}
+{ id:125, name:'Стиральная машина Sonor белая BLDC Inverter Motor 7 кг', price:0, category:'tehnika', description:'Автомат.', images:['147.jpg'] },
+{ id:126, name:'Стиральная машина Sonor серебристая STEAM 7 кг', price:0, category:'tehnika', description:'Автомат.', images:['148.jpg'] }
 
-function applyTheme(theme) {
-  const isDark = theme !== 'light';
-  document.documentElement.classList.toggle('dark', isDark);
-  try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
-  document.querySelectorAll('#themeBtn, #themeBtnMob').forEach(btn => {
-    if (btn) btn.textContent = isDark ? '☀️' : '🌙';
-  });
-}
-
-/* =========================================================
-   АВТОРИЗАЦИЯ
-   ========================================================= */
-const ACCESS_PASSWORD = '181279';
-const STORAGE_KEY = 'sso_manager_token';
-const STORAGE_VALUE = 'verified_true';
-
-(function initAuth() {
-  const loginScreen = document.getElementById('loginScreen');
-  const form = document.getElementById('loginForm');
-  const input = document.getElementById('password');
-  const error = document.getElementById('loginError');
-
-  if (localStorage.getItem(STORAGE_KEY) === STORAGE_VALUE) {
-    loginScreen.classList.add('hidden-login');
-  } else {
-    setTimeout(() => input.focus(), 100);
-  }
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (input.value === ACCESS_PASSWORD) {
-      localStorage.setItem(STORAGE_KEY, STORAGE_VALUE);
-      loginScreen.classList.add('hidden-login');
-      input.value = '';
-      error.classList.add('hidden');
-    } else {
-      error.classList.remove('hidden');
-      form.classList.remove('shake');
-      void form.offsetWidth;
-      form.classList.add('shake');
-      input.select();
-    }
-  });
-
-  document.querySelectorAll('#logoutBtn, #logoutBtnMob').forEach(btn => {
-    if (btn) {
-      btn.addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_KEY);
-        loginScreen.classList.remove('hidden-login');
-        input.value = '';
-        error.classList.add('hidden');
-        setTimeout(() => input.focus(), 200);
-      });
-    }
-  });
-})();
-
-/* =========================================================
-   БАЗА ДАННЫХ (ТУТ ВПИСЫВАЙТЕ НОМЕРА ТЕЛЕФОНОВ)
-   ========================================================= */
-const OCCUPIED = [
-  /* ==================== БЛОК А ==================== */
-  {block:'А', number:'8/4', name:'№63 Мирзозода Рухулло Саид', phone:'+992938440607', area:50.0, price:5000, roomAmount:250000, paid:36000, baqiya:214000, history:[
-    {m:'2026-10',v:28000},{m:'2026-11',v:4000},{m:'2026-12',v:4000}
-  ]},
-  {block:'А', number:'7/4', name:'№50 Чумахмедова Мавлуда Абдур', phone:'+992884822323', area:50.0, price:4500, roomAmount:225000, paid:16000, baqiya:209000, history:[
-    {m:'2026-07',v:9000},{m:'2026-08',v:1500},{m:'2026-09',v:2500},{m:'2026-12',v:3000}
-  ]},
-  {block:'А', number:'6/4', name:'№55 Назаров Ривочиддин Серг', phone:'+992938333436', area:50.0, price:500, roomAmount:250000, paid:80000, baqiya:170000, history:[
-    {m:'2026-06',v:50000},{m:'2026-07',v:11200},{m:'2026-08',v:5800},{m:'2026-09',v:6000},{m:'2026-11',v:7000}
-  ]},
-  {block:'А', number:'5/3', name:'№53 Нозимов Бекижон Абдушари', phone:'+992936006288', area:70.5, price:4500, roomAmount:317250, paid:45060, baqiya:272190, history:[
-    {m:'2026-08',v:9000},{m:'2026-09',v:9000},{m:'2026-10',v:9020},{m:'2026-11',v:9020},{m:'2026-12',v:9020}
-  ]},
-  {block:'А', number:'4/2', name:'№48 Шарифзода Далер Ахтамчон', phone:'+992883393636', area:69.3, price:5000, roomAmount:346500, paid:82600, baqiya:263900, history:[
-    {m:'2026-06',v:30000},{m:'2026-07',v:6600},{m:'2026-08',v:6500},{m:'2026-09',v:6600},{m:'2026-10',v:32900}
-  ]},
-  {block:'А', number:'3/3', name:'№25 Хабибова Сайпочо Карим', phone:'+992937045168', area:70.5, price:5000, roomAmount:352500, paid:172500, baqiya:180000, history:[
-    {m:'2026-02',v:102500},{m:'2026-08',v:8334},{m:'2026-09',v:20000},{m:'2026-10',v:10000},{m:'2026-11',v:8334},{m:'2026-12',v:23332}
-  ]},
-  {block:'А', number:'3/6', name:'№19 Бекназаров Музаффар Саит..', phone:'+992900650362', area:70.5, price:5500, roomAmount:387750, paid:221725, baqiya:166025, history:[
-    {m:'2025-12',v:138945},{m:'2026-03',v:7540},{m:'2026-04',v:7540},{m:'2026-05',v:7540},{m:'2026-06',v:30160},{m:'2026-10',v:15000},{m:'2026-12',v:15000}
-  ]},
-  {block:'А', number:'1/1', name:'№16 Хомидов Аличон Мукимчон', phone:'+992937455051', area:120.0, price:12000, roomAmount:1440000, paid:723847, baqiya:716153, history:[
-    {m:'2025-11',v:300000},{m:'2025-12',v:35100},{m:'2026-01',v:36000},{m:'2026-02',v:36300},{m:'2026-03',v:34500},{m:'2026-04',v:41600},{m:'2026-05',v:38060},{m:'2026-06',v:34957},{m:'2026-07',v:32000},{m:'2026-08',v:103230},{m:'2026-11',v:32100}
-  ]},
-  {block:'А', number:'1/2', name:'№23 Сангов Илхомуддин Боронович', phone:'+992887005703', area:425.0, price:10500, roomAmount:4462500, paid:2112122, baqiya:2350378, history:[
-    {m:'2026-01',v:1338750},{m:'2026-03',v:178000},{m:'2026-04',v:86500},{m:'2026-05',v:90000},{m:'2026-06',v:82000},{m:'2026-07',v:85000},{m:'2026-11',v:251872}
-  ]},
-  {block:'А', number:'1/3', name:'№23 Сангов Илхомуддин Боронович', phone:'+992887005703', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
-  {block:'А', number:'1/4', name:'№23 Сангов Илхомуддин Боронович', phone:'+992887005703', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
-  {block:'А', number:'1/5', name:'№23 Сангов Илхомуддин Боронович', phone:'+992887005703', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
-  {block:'А', number:'1/6', name:'№22 Начимов Рахматулло Абдук', phone:'+992931909191', area:100.0, price:11000, roomAmount:1100000, paid:344000, baqiya:766000, history:[
-    {m:'2026-01',v:150000},{m:'2026-02',v:20000},{m:'2026-03',v:20000},{m:'2026-04',v:20000},{m:'2026-05',v:20000},{m:'2026-06',v:23000},{m:'2026-07',v:20000},{m:'2026-09',v:61000}
-  ]},
-  {block:'А', number:'1/7', name:'№6 Розиков Сайжамил Чалил', phone:'+992110998484', area:120.0, price:1200, roomAmount:1327639, paid:599310, baqiya:728329, history:[
-    {m:'2025-08',v:345000},{m:'2025-09',v:9350},{m:'2025-10',v:15725},{m:'2025-11',v:18600},{m:'2025-12',v:18600},{m:'2026-01',v:23375},{m:'2026-02',v:19000},{m:'2026-03',v:19200},{m:'2026-04',v:18700},{m:'2026-05',v:18560},{m:'2026-06',v:34000},{m:'2026-10',v:20000},{m:'2026-11',v:20000}
-  ]},
-
-  /* ==================== БЛОК Б ==================== */
-  {block:'Б', number:'9/5', name:'№35 Хомидов Аличон Муким', phone:'+992937455051', area:49.8, price:4000, roomAmount:200000, paid:102000, baqiya:98000, history:[
-    {m:'2026-04',v:50000},{m:'2026-05',v:6000},{m:'2026-06',v:6000},{m:'2026-08',v:10000},{m:'2026-09',v:10000},{m:'2026-10',v:10000},{m:'2026-11',v:10000}
-  ]},
-  {block:'Б', number:'8/3', name:'№62 Муминзода Мухаммадсолех', phone:'+992918485980', area:70.5, price:4920, roomAmount:346860, paid:29000, baqiya:317860, history:[
-    {m:'2026-10',v:10000},{m:'2026-11',v:12000},{m:'2026-12',v:7000}
-  ]},
-  {block:'Б', number:'8/5', name:'№40 Каримова Матлубахон Джур', phone:'+992', area:49.8, price:4000, roomAmount:200000, paid:200000, baqiya:0, history:[
-    {m:'2026-05',v:80000},{m:'2026-06',v:60000},{m:'2026-10',v:30000},{m:'2026-12',v:16000},{m:'2026-12',v:14000}
-  ]},
-  {block:'Б', number:'7/4', name:'№52 Мухритдинов Одилжон Ак', phone:'+992', area:50.0, price:4300, roomAmount:215000, paid:165000, baqiya:50000, history:[
-    {m:'2026-07',v:150000},{m:'2026-08',v:5000},{m:'2026-09',v:10000}
-  ]},
-  {block:'Б', number:'7/5', name:'№61 Сангаков Убайдулло Рахматуллоевич', phone:'+9929774596283', area:50.0, price:5000, roomAmount:250000, paid:107450, baqiya:142550, history:[
-    {m:'2026-10',v:82800},{m:'2026-11',v:10650},{m:'2026-12',v:14000}
-  ]},
-  {block:'Б', number:'6/7', name:'№66 Додарбеков Рахмончон Карим', phone:'+992931171997', area:69.3, price:4850, roomAmount:360000, paid:139500, baqiya:220500, history:[
-    {m:'2026-11',v:108000},{m:'2026-12',v:31500}
-  ]},
-  {block:'Б', number:'6/8', name:'№46 Жураев Абдухолик Махм', phone:'+992938140909', area:66.5, price:4800, roomAmount:319200, paid:189200, baqiya:130000, history:[
-    {m:'2026-06',v:100000},{m:'2026-07',v:5000},{m:'2026-08',v:30000},{m:'2026-12',v:24200}
-  ]},
-  {block:'Б', number:'5/3', name:'№51 Шарипов Мухаммадчон Саф', phone:'+79242046097', area:70.5, price:4500, roomAmount:317250, paid:177000, baqiya:140250, history:[
-    {m:'2026-07',v:100000},{m:'2026-08',v:10000},{m:'2026-09',v:10000},{m:'2026-10',v:37000},{m:'2026-12',v:20000}
-  ]},
-  {block:'Б', number:'5/4', name:'№38 Асроров Муродбек Давлат', phone:'+79955578869', area:49.8, price:4317, roomAmount:215000, paid:106027, baqiya:108973, history:[
-    {m:'2026-04',v:64000},{m:'2026-05',v:6017},{m:'2026-06',v:6000},{m:'2026-07',v:6000},{m:'2026-08',v:6010},{m:'2026-09',v:6000},{m:'2026-10',v:6000},{m:'2026-11',v:6000}
-  ]},
-  {block:'Б', number:'5/5', name:'№42 Шамсов Саймуддин Ахлид', phone:'+992937878007', area:49.8, price:5000, roomAmount:250000, paid:145000, baqiya:105000, history:[
-    {m:'2026-05',v:123000},{m:'2026-10',v:22000}
-  ]},
-  {block:'Б', number:'4/1', name:'№44 Фозилов Хадятулло Шамс', phone:'+992', area:118.0, price:5300, roomAmount:625400, paid:253000, baqiya:372400, history:[
-    {m:'2026-05',v:180000},{m:'2026-10',v:73000}
-  ]},
-  {block:'Б', number:'4/2', name:'№44 Фозилов Хадятулло Шамс', phone:'+992', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
-  {block:'Б', number:'4/4', name:'№11 Сафаров Сангак Рач', phone:'+992', area:49.8, price:4000, roomAmount:200000, paid:200000, baqiya:0, history:[
-    {m:'2025-11',v:100000},{m:'2025-12',v:74000},{m:'2026-06',v:25000}
-  ]},
-  {block:'Б', number:'4/5', name:'№101 Караев Шерали', phone:'', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
-  {block:'Б', number:'4/6', name:'№37 Умронов Амрулло Диловар', phone:'+992938383238', area:70.5, price:5000, roomAmount:352500, paid:200000, baqiya:152500, history:[
-    {m:'2026-04',v:200000}
-  ]},
-  {block:'Б', number:'5/8', name:'№54 Икромов Умар Толибович', phone:'+7474697799', area:66.5, price:4850, roomAmount:322525, paid:72500, baqiya:253025, history:[
-    {m:'2026-07',v:22500},{m:'2026-08',v:12500},{m:'2026-09',v:12500},{m:'2026-10',v:12500},{m:'2026-11',v:12500}
-  ]},
-  {block:'Б', number:'3/2', name:'№100 Муминов Зайнин Абдурахимович', phone:'', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
-  {block:'Б', number:'3/5', name:'№101 Караев Шерали', phone:'', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
-  {block:'Б', number:'3/6', name:'№102 Абулозода Манучехр', phone:'', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
-  {block:'Б', number:'3/7', name:'№36 Сафаров Мирзоназар Саймуза', phone:'+992931985678', area:69.3, price:5200, roomAmount:360360, paid:200676, baqiya:159694, history:[
-    {m:'2026-04',v:120000},{m:'2026-05',v:10023},{m:'2026-06',v:10607},{m:'2026-07',v:12530},{m:'2026-08',v:11504},{m:'2026-09',v:12012},{m:'2026-10',v:12000},{m:'2026-11',v:12000}
-  ]},
-  {block:'Б', number:'3/8', name:'№65 Акобиров Махсудчон Махмудович', phone:'+992934028281', area:66.5, price:5900, roomAmount:392350, paid:168920, baqiya:223430, history:[
-    {m:'2026-11',v:137000},{m:'2026-11',v:31920}
-  ]},
-  {block:'Б', number:'1/1', name:'№24 Качулов Махмадхуча Юсуф', phone:'+992934466444', area:120.0, price:1100, roomAmount:1320000, paid:1040000, baqiya:280000, history:[
-    {m:'2026-02',v:840000},{m:'2026-11',v:200000}
-  ]},
-  {block:'Б', number:'1/2', name:'№7 Точибаева Мухабатхон', phone:'+992931203600', area:120.0, price:1200, roomAmount:1327639, paid:632139, baqiya:695500, history:[
-    {m:'2025-08',v:200000},{m:'2025-09',v:37400},{m:'2025-10',v:40529},{m:'2025-11',v:37200},{m:'2025-12',v:27900},{m:'2026-01',v:37400},{m:'2026-02',v:33250},{m:'2026-03',v:38400},{m:'2026-04',v:28050},{m:'2026-05',v:31650},{m:'2026-06',v:25000},{m:'2026-07',v:35360},{m:'2026-10',v:30000},{m:'2026-11',v:30000}
-  ]},
-  {block:'Б', number:'1/3', name:'№15 Хомидов Аличон Муким', phone:'+992937455051', area:70.0, price:11500, roomAmount:805000, paid:666690, baqiya:138310, history:[
-    {m:'2025-11',v:200000},{m:'2025-12',v:72500},{m:'2026-01',v:15000},{m:'2026-02',v:45000},{m:'2026-03',v:20000},{m:'2026-04',v:80000},{m:'2026-05',v:73000},{m:'2026-08',v:15000},{m:'2026-09',v:15000},{m:'2026-10',v:41290},{m:'2026-11',v:15000},{m:'2026-12',v:74900}
-  ]},
-  {block:'Б', number:'1/4', name:'№24 Шарипов Шамсиддин Саид', phone:'+992930223322', area:120.0, price:1200, roomAmount:1440000, paid:370000, baqiya:1070000, history:[
-    {m:'2026-01',v:150000},{m:'2026-02',v:20000},{m:'2026-03',v:20000},{m:'2026-04',v:15000},{m:'2026-05',v:15000},{m:'2026-06',v:50000},{m:'2026-07',v:20000},{m:'2026-08',v:15000},{m:'2026-10',v:45000},{m:'2026-11',v:20000}
-  ]},
-  {block:'Б', number:'1/5', name:'№58 Эмомов Чума Халил', phone:'+992937006694', area:120.0, price:12000, roomAmount:1440000, paid:500000, baqiya:940000, history:[
-    {m:'2026-08',v:180000},{m:'2026-09',v:120000},{m:'2026-10',v:100000},{m:'2026-11',v:100000}
-  ]},
-  {block:'Б', number:'0/3', name:'№67 Гуломов Фирдавс Зикруллоевич', phone:'+992', area:18.0, price:9000, roomAmount:162000, paid:150000, baqiya:12000, history:[
-    {m:'2026-11',v:150000}
-  ]},
-
-  /* ==================== Дополнительные (позиции не были в таблице) ==================== */
-  {block:'А', number:'8/8', name:'№70 Абдурахмонов Чумабек Муродбекович', phone:'+992934165355', area:66.5, price:5500, roomAmount:365750, paid:4000, baqiya:361750, history:[
-     {m:'2026-12',v:4000},
-  ]},
-   {m:'2026-12',v:4000},
-  {block:'Б', number:'6/4', name:'№73 Грибель Алеся Ивановна', phone:'+992935003355', area:49.8, price:5800, roomAmount:290000, paid:100000, baqiya:190000, history:[
-    {m:'2026-12',v:100000}
-  ]},
-  {block:'Б', number:'5/3-extra', name:'№69 Фозилов Зикруллох Мулочонович', phone:'+992937062546', area:70.5, price:5500, roomAmount:387750, paid:38000, baqiya:349750, history:[
-    {m:'2026-11',v:38000}
-  ]},
-  {block:'Б', number:'8/1', name:'№71 Собиров Назарали Курбоналиевич', phone:'+992935000626', area:47.0, price:5000, roomAmount:235000, paid:0, baqiya:235000, history:[]},
-  {block:'Б', number:'unknown', name:'Азизов Шукрулло Махмад (непонятный)', phone:'+992', area:0, price:0, roomAmount:0, paid:0, baqiya:0, history:[]},
-
-
-  /* БЛОК В */
-  {block:'В', number:'0/1', name:'№57 Ахмадчонов Зиевиддин Кием', phone:'+992119999565', area:70.0, price:10500, roomAmount:735000, paid:630000, baqiya:105000, history:[
-    {m:'2026-08',v:600000},{m:'2026-09',v:10000},{m:'2026-10',v:10000},{m:'2026-12',v:10000}
-  ]},
-  {block:'В', number:'1/1', name:'№49 Собиров Мусаябджон Махмад', phone:'+992938518787', area:120.0, price:9000, roomAmount:1080000, paid:910000, baqiya:169200, history:[
-    {m:'2026-06',v:105800},{m:'2026-07',v:50000},{m:'2026-07',v:755000}
-  ]},
-  {block:'В', number:'1/2', name:'№43 Азизов Шукрулло Махмад', phone:'+79537852717', area:470.0, price:10500, roomAmount:4935000, paid:1465000, baqiya:3470000, history:[
-    {m:'2026-05',v:1000000},{m:'2026-08',v:465000}
-  ]},
-  {block:'В', number:'1/3', name:'№21 Шодмонзода Шодмон', phone:'+992934477172', area:70.0, price:9286, roomAmount:650020, paid:356000, baqiya:294000, history:[
-    {m:'2026-01',v:200000},{m:'2026-03',v:36000},{m:'2026-04',v:20000},{m:'2026-05',v:20000},{m:'2026-06',v:20000},{m:'2026-08',v:10000},{m:'2026-09',v:15000}
-    ,{m:'2026-11',v:20000} ,{m:'2026-12',v:15000}
-  ]},
-  {block:'В', number:'3/1', name:'№14 Шарипов Киёмудин Шо', phone:'+992937666390', area:47.0, price:4650, roomAmount:218550, paid:218500, baqiya:0, history:[
-    {m:'2025-11',v:135000},{m:'2025-12',v:17000},{m:'2026-03',v:20000},{m:'2026-05',v:20000},{m:'2026-06',v:5000},{m:'2026-11',v:21500}
-  ]},
-  {block:'В', number:'3/2', name:'№64 Абдуллаевв Робия', phone:'+992', area:69.3, price:4000, roomAmount:277200, paid:80000, baqiya:197200, history:[
-    {m:'2026-11',v:80000}
-  ]},
-  {block:'В', number:'3/3', name:'№18 Юлдашев Расулчон Хош', phone:'+992', area:70.5, price:4000, roomAmount:282000, paid:96000, baqiya:186000, history:[
-    {m:'2025-11',v:96000}
-  ]},
-    {block:'В', number:'3/4', name:'№9 Хусаинов Олимчон Мух', phone:'+992934204141', area:49.8, price:5300, roomAmount:263940, paid:227600, baqiya:27230, history:[
-    {m:'2025-09',v:100000},{m:'2025-10',v:9110},{m:'2025-11',v:9110},{m:'2025-12',v:45540},{m:'2026-05',v:9180},{m:'2026-06',v:9110},{m:'2026-07',v:9110},{m:'2026-08',v:9110},{m:'2026-09',v:9110}
-    ,{m:'2026-10',v:9110},{m:'2026-11',v:9110},{m:'2026-12',v:9110}
-  ]},
-  {block:'В', number:'3/5', name:'№12 Юлдашев Расулчон Хоч', phone:'+992987288484', area:49.8, price:4000, roomAmount:199200, paid:86900, baqiya:113100, history:[
-    {m:'2025-10',v:74500},{m:'2025-12',v:12400}
-  ]},
-  {block:'В', number:'3/6', name:'№26 Юсуфов Сабур Талбиев', phone:'+992977812266', area:70.5, price:4900, roomAmount:345450, paid:237000, baqiya:108450, history:[
-    {m:'2026-02',v:160000},{m:'2026-03',v:18000},{m:'2026-06',v:39000},{m:'2026-09',v:20000}
-  ]},
-  {block:'В', number:'3/7', name:'№34 Гафоров Махмад Шераф', phone:'+992933264041', area:69.3, price:5500, roomAmount:381150, paid:339000, baqiya:41000, history:[
-    {m:'2026-01',v:339000}
-  ]},
-  {block:'В', number:'3/8', name:'№27 Юсуфов Мухаммад Тал', phone:'+992935023962', area:66.5, price:4962, roomAmount:329973, paid:330000, baqiya:0, history:[
-    {m:'2026-02',v:330000}
-  ]},
-  {block:'В', number:'4/3', name:'№20 Юсуфова Файзимох Ахм', phone:'+992', area:70.5, price:4500, roomAmount:317250, paid:306100, baqiya:11150, history:[
-    {m:'2025-12',v:160000},{m:'2026-01',v:29000},{m:'2026-02',v:35600},{m:'2026-04',v:17000},{m:'2026-07',v:59100},{m:'2026-12',v:5400}
-  ]},
-  {block:'В', number:'4/4', name:'№10 Сафаров Сангак Рачабо', phone:'+992', area:49.8, price:4000, roomAmount:199200, paid:200000, baqiya:0, history:[
-    {m:'2025-10',v:200000}
-  ]},
-  {block:'В', number:'4/5', name:'№5 Куватова Замира Азамо', phone:'+992', area:49.8, price:4000, roomAmount:200000, paid:180000, baqiya:20000, history:[
-    {m:'2025-08',v:100000},{m:'2025-11',v:80000}
-  ]},
-  {block:'В', number:'4/6', name:'№30 Мачидов Зокирчон Зоир', phone:'+992', area:70.5, price:5000, roomAmount:352500, paid:181266, baqiya:171234, history:[
-    {m:'2026-02',v:114000},{m:'2026-03',v:11000},{m:'2026-04',v:11000},{m:'2026-06',v:12000},{m:'2026-07',v:11500},{m:'2026-08',v:11000},{m:'2026-09',v:10766}
-  ]},
-  {block:'В', number:'4/7', name:'№17 Миршарипов Мирзомуддин', phone:'+992', area:69.3, price:4000, roomAmount:277200, paid:110000, baqiya:167200, history:[
-    {m:'2025-11',v:100000},{m:'2026-01',v:10000}
-  ]},
-  {block:'В', number:'5/1', name:'№31 Шоймардиов Баргет Сафи', phone:'+992934100878', area:47.0, price:5000, roomAmount:235000, paid:191070, baqiya:43930, history:[
-    {m:'2026-03',v:75000},{m:'2026-04',v:13300},{m:'2026-05',v:13000},{m:'2026-06',v:13000},{m:'2026-07',v:12070},{m:'2026-08',v:13000}
-    ,{m:'2026-09',v:13000},{m:'2026-10',v:13000},{m:'2026-11',v:13000},{m:'2026-12',v:13000}
-  ]},
-  {block:'В', number:'5/7', name:'№8 Азизов Саламшо Курбона', phone:'+992800032511', area:69.3, price:4329, roomAmount:299999.7, paid:280930, baqiya:19050, history:[
-    {m:'2025-09',v:94860},{m:'2025-10',v:20000},{m:'2025-11',v:15170},{m:'2025-12',v:13100},{m:'2026-01',v:13300},{m:'2026-02',v:14300},{m:'2026-03',v:13200},{m:'2026-04',v:16070},{m:'2026-05',v:14680},{m:'2026-06',v:14450},{m:'2026-07',v:14000}
-    ,{m:'2026-08',v:14100},{m:'2026-09',v:6200},{m:'2026-10',v:7500},{m:'2026-11',v:10000}
-  ]},
-  {block:'В', number:'5/8', name:'№29 Болтаев Курбон Садикович', phone:'+992', area:66.5, price:5250, roomAmount:349125, paid:224000, baqiya:125125, history:[
-    {m:'2026-02',v:160000},{m:'2026-03',v:24000},{m:'2026-06',v:10000},{m:'2026-07',v:10000},{m:'2026-10',v:10000},{m:'2026-11',v:10000}
-  ]},
-  {block:'В', number:'6/1', name:'№32 Рахматова Мадина Кут...', phone:'+992935442611', area:47.0, price:4000, roomAmount:188000, paid:158000, baqiya:30000, history:[
-    {m:'2026-04',v:110000},{m:'2026-09',v:28000},{m:'2026-11',v:20000}
-  ]},
-  {block:'В', number:'6/4', name:'№13 Абдуллоев Саидакрам К...', phone:'+992', area:49.8, price:4000, roomAmount:199200, paid:164200, baqiya:35000, history:[
-    {m:'2025-11',v:60000},{m:'2025-12',v:8000},{m:'2026-01',v:8000},{m:'2026-02',v:8000},{m:'2026-03',v:8000},{m:'2026-04',v:8000},{m:'2026-05',v:8000},{m:'2026-06',v:8000},{m:'2026-07',v:8000},{m:'2026-08',v:8000},{m:'2026-09',v:8000},{m:'2026-10',v:8000}
-    ,{m:'2026-11',v:8000} ,{m:'2026-12',v:8200}
-  ]},
-  {block:'В', number:'6/5', name:'№47 Хомидов Аличон Муким', phone:'+992937455051', area:49.8, price:4300, roomAmount:215000, paid:215000, baqiya:0, history:[
-    {m:'2026-06',v:215000}
-  ]},
-  {block:'В', number:'7/1', name:'№33 Суфиева Махина Сироч...', phone:'+992909556155', area:47.0, price:3700, roomAmount:173900, paid:126840, baqiya:47060, history:[
-    {m:'2026-04',v:60000},{m:'2026-05',v:9420},{m:'2026-06',v:9420},{m:'2026-07',v:9420},{m:'2026-08',v:9420}
-    ,{m:'2026-10',v:18840} ,{m:'2026-11',v:9420}
-  ]},
-  {block:'В', number:'7/4', name:'№41 Шодмонзода Комрон Ш...', phone:'+992930024376', area:49.8, price:4000, roomAmount:200000, paid:55000, baqiya:145000, history:[
-    {m:'2026-05',v:25000},{m:'2026-06',v:15000},{m:'2026-11',v:10000},{m:'2026-12',v:5000}
-  ]},
-  {block:'В', number:'7/5', name:'№45 Курбонова Максуда Ма...', phone:'+992999999007', area:49.8, price:4000, roomAmount:200000, paid:120000, baqiya:80000, history:[
-    {m:'2026-05',v:100000},{m:'2026-08',v:20000}
-  ]},
-  {block:'В', number:'8/1', name:'№59 Хасанова Фируза Авазовна', phone:'+79120433205', area:47.0, price:5000, roomAmount:235000, paid:80770, baqiya:154230, history:[
-    {m:'2026-09',v:50000},{m:'2026-10',v:10270},{m:'2026-11',v:10000},{m:'2026-12',v:10500}
-  ]},
-  {block:'В', number:'8/4', name:'№60 Шоев Абдулманон Одилчон', phone:'+992555556076', area:50.0, price:4300, roomAmount:215000, paid:205000, baqiya:10000, history:[
-    {m:'2026-09',v:205000}
-  ]},
-  {block:'В', number:'8/5', name:'№56 Пиржанова Зулайхо Олимч', phone:'+992971200071', area:50.0, price:4200, roomAmount:210000, paid:135000, baqiya:75000, history:[
-    {m:'2026-08',v:120000},{m:'2026-09',v:15000}
-  ]},
-  {block:'В', number:'9/1', name:'№39 Шоймардиов Баргет Сафи', phone:'+992934100878', area:47.0, price:4600, roomAmount:216200, paid:163267, baqiya:52933, history:[
-    {m:'2026-05',v:110200},{m:'2026-06',v:7067},{m:'2026-07',v:26000},{m:'2026-10',v:7000},{m:'2026-11',v:7000},{m:'2026-12',v:6000}
-  ]}
 ];
 
-const LAYOUT_AB = [
-  {floor:0,  units:[1,2,3,4,5,6,7]}, // 7 магазинов
-  {floor:1,  units:[1,2,3,4,5,6,7]}, // 7 магазинов
-  {floor:2,  units:[1,2,3,4,5,6,7]}, // 7 магазинов
-  {floor:3,  units:[1,2,3,4,5,6,7,8]},
-  {floor:4,  units:[1,2,3,4,5,6,7,8]},
-  {floor:5,  units:[1,2,3,4,5,6,7,8]},
-  {floor:6,  units:[1,2,3,4,5,6,7,8]},
-  {floor:7,  units:[1,2,3,4,5,6,7,8]},
-  {floor:8,  units:[1,2,3,4,5,6,7,8]},
-  {floor:9,  units:[1,2,3,4,5,6,7,8]},
-  {floor:10, units:[1,2,3,4,5]}
-];
 
-const LAYOUT_V = [
-  {floor:0,  units:[1,2,3,4,5]}, // 5 магазинов (как было)
-  {floor:1,  units:[1,2,3,4,5]}, // 5 магазинов (как было)
-  {floor:2,  units:[1,2,3,4,5]}, // 5 магазинов (как было)
-  {floor:3,  units:[1,2,3,4,5,6,7,8]},
-  {floor:4,  units:[1,2,3,4,5,6,7,8]},
-  {floor:5,  units:[1,2,3,4,5,6,7,8]},
-  {floor:6,  units:[1,2,3,4,5,6,7,8]},
-  {floor:7,  units:[1,2,3,4,5,6,7,8]},
-  {floor:8,  units:[1,2,3,4,5,6,7,8]},
-  {floor:9,  units:[1,2,3,4,5,6,7,8]},
-  {floor:10, units:[1,2,3,4,5]}
-];
+// ========== STATE ==========
+let cart = JSON.parse(localStorage.getItem('cart_data') || '[]');
+let currentDetailProductId = null;
+let detailImgIndex = 0;
+let heroIndex = 0, heroInterval = null, searchTimeout = null;
+let depth = 0;
+let currentView = 'home';
+let pendingNavigation = null;
+let viewCache = {}; 
 
-// Функция, которая выбирает нужную планировку в зависимости от блока
-function getLayout(block) {
-  return (block === 'А' || block === 'Б') ? LAYOUT_AB : LAYOUT_V;
+// ========== UTILS ==========
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function showToast(msg, type='success'){
+    const c=document.getElementById('toastContainer');
+    const t=document.createElement('div');
+    t.className=`toast-show bg-${type==='error'?'red-500':'brand-green'} text-white px-4 py-3 rounded-xl shadow-2xl font-bold text-sm transform translate-y-20 opacity-0 transition-all duration-300`;
+    t.innerHTML=`<i class="fa-solid fa-${type==='error'?'circle-exclamation':'circle-check'} mr-2"></i>${msg}`;
+    c.appendChild(t);
+    setTimeout(()=>{t.style.opacity='0';t.style.transform='translateY(20px)';setTimeout(()=>t.remove(),300);},2200);
+}
+function isMenuOpen(){ return document.getElementById('sideMenu').classList.contains('open'); }
+function isCartOpen(){ return document.getElementById('cartSidebar').classList.contains('cart-open'); }
+function closeMenuVisually(){
+    document.getElementById('sideMenu').classList.remove('open');
+    document.body.style.overflow='';
+    if(!isCartOpen()) document.getElementById('overlay').classList.remove('overlay-open');
+}
+function closeCartVisually(){
+    document.getElementById('cartSidebar').classList.remove('cart-open');
+    document.body.style.overflow='';
+    if(!isMenuOpen()) document.getElementById('overlay').classList.remove('overlay-open');
 }
 
-const BLOCKS = ['А','Б','В'];
-
-const ALL_OBJECTS = [];
-BLOCKS.forEach(block => {
-  const blockLayout = getLayout(block);
-  blockLayout.forEach(({floor, units}) => {
-    units.forEach(unit => {
-      const number = `${floor}/${unit}`;
-      const occ = OCCUPIED.find(o => o.block === block && o.number === number);
-      if (occ) {
-        const hasOwner = !!occ.name;
-        const bal = (occ.baqiya === null || occ.baqiya === undefined) ? null : Number(occ.baqiya);
-        ALL_OBJECTS.push({
-          block, number, floor, unit,
-          name: occ.name || '', phone: occ.phone || '+992', area: occ.area, price: occ.price,
-          roomAmount: occ.roomAmount, paid: occ.paid || 0, baqiya: bal,
-          history: occ.history || [],
-          status: !hasOwner ? 'free' : (bal === 0 ? 'sold' : 'installment')
-        });
-      } else {
-        ALL_OBJECTS.push({
-          block, number, floor, unit,
-          name: '', phone: '', area: null, price: null, roomAmount: null,
-          paid: 0, baqiya: null, history: [], status: 'free'
-        });
-      }
-    });
-  });
-});
-
-function calcKpi(objects) {
-  const total = objects.length;
-  const sold = objects.filter(o => o.status === 'sold').length;
-  const inst = objects.filter(o => o.status === 'installment').length;
-  const free = objects.filter(o => o.status === 'free').length;
-  const paid = objects.reduce((s, o) => s + (o.paid || 0), 0);
-  const baqiya = objects.reduce((s, o) => s + (o.baqiya || 0), 0);
-  return { total, sold, inst, free, paid, baqiya };
-}
-
-const KPI = calcKpi(ALL_OBJECTS);
-
-function money(v) {
-  return new Intl.NumberFormat('ru-RU').format(Math.round(v || 0)) + ' с.';
-}
-
-function renderKpi() {
-  const el = document.getElementById('kpi');
-  const items = [
-    { label: t('kpiTotal'),  value: KPI.total,          color:'text-slate-100' },
-    { label: t('kpiSold'),   value: KPI.sold,           color:'text-emerald-400' },
-    { label: t('kpiInst'),   value: KPI.inst,           color:'text-amber-400' },
-    { label: t('kpiFree'),   value: KPI.free,           color:'text-slate-400' },
-    { label: t('kpiPaid'),   value: money(KPI.paid),    color:'text-emerald-300' },
-    { label: t('kpiBaqiya'), value: money(KPI.baqiya),  color:'text-rose-300' }
-  ];
-  el.innerHTML = items.map(i => `
-    <div class="bg-[#0f1624] border border-slate-800 rounded-xl sm:rounded-2xl px-2 py-1.5 sm:px-3 sm:py-2.5">
-      <div class="text-[9px] sm:text-[10px] uppercase tracking-wide text-slate-500 truncate">${i.label}</div>
-      <div class="text-xs sm:text-base font-semibold ${i.color} truncate">${i.value}</div>
-    </div>
-  `).join('');
-}
-
-const state = { block: 'ALL', status: 'all', search: '' };
-
-function filteredObjects() {
-  return ALL_OBJECTS.filter(o => {
-    if (state.block !== 'ALL' && o.block !== state.block) return false;
-    if (state.status !== 'all' && o.status !== state.status) return false;
-    if (state.search) {
-      const q = state.search.toLowerCase();
-      const hay = `${o.name} ${o.number} ${o.block}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-}
-
-function renderTabs() {
-  const el = document.getElementById('tabs');
-  const tabs = [
-    { id:'ALL', label: t('tabAll') }, { id:'А', label: t('tabA') },
-    { id:'Б', label: t('tabB') },     { id:'В', label: t('tabV') }
-  ];
-  el.innerHTML = tabs.map(tb => `
-    <button data-block="${tb.id}" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-xs sm:text-sm border transition whitespace-nowrap
-      ${state.block === tb.id ? 'bg-brand-500 text-slate-950 border-brand-500 font-medium' : 'bg-[#0f1624] border-slate-700 text-slate-300 hover:border-slate-500'}">
-      ${tb.label}
-    </button>
-  `).join('');
-  el.querySelectorAll('button').forEach(btn => {
-    btn.onclick = () => { state.block = btn.dataset.block; renderAll(); };
-  });
-}
-
-function renderStatusFilter() {
-  const el = document.getElementById('statusFilter');
-  const statuses = [
-    { id:'all',         label: t('stAll') },
-    { id:'sold',        label: t('stSold') },
-    { id:'installment', label: t('stInst') },
-    { id:'free',        label: t('stFree') }
-  ];
-  el.innerHTML = statuses.map(s => `
-    <button data-status="${s.id}" class="px-2 py-1 sm:px-3 sm:py-1.5 rounded-md sm:rounded-lg text-[10px] sm:text-xs border transition whitespace-nowrap
-      ${state.status === s.id ? 'bg-slate-100 text-slate-900 border-slate-100 font-medium' : 'bg-[#0f1624] border-slate-700 text-slate-300 hover:border-slate-500'}">
-      ${s.label}
-    </button>
-  `).join('');
-  el.querySelectorAll('button').forEach(btn => {
-    btn.onclick = () => { state.status = btn.dataset.status; renderAll(); };
-  });
-}
-
-function renderChessboard(block) {
-  const objects = ALL_OBJECTS.filter(o => o.block === block);
-  const blockLayout = getLayout(block);
-  const floors = [...new Set(blockLayout.map(l => l.floor))].sort((a,b) => b - a);
-  const maxUnits = Math.max(...blockLayout.map(l => l.units.length));
-
-  const houseSvg = `<svg class="apt-sq-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-    <polyline points="9 22 9 12 15 12 15 22"></polyline>
-  </svg>`;
-
-  let rows = '';
-  floors.forEach(floor => {
-    const units = blockLayout.find(l => l.floor === floor).units;
-    let cells = '';
-    for (let i = 1; i <= maxUnits; i++) {
-      if (units.includes(i)) {
-        const obj = objects.find(o => o.floor === floor && o.unit === i);
-        const statusClass = obj.status === 'sold' ? 'status-sold' : obj.status === 'installment' ? 'status-inst' : 'status-free';
-        let tooltipText = `${obj.number} · `;
-        if (obj.status === 'free') {
-          tooltipText += 'Свободно';
-        } else {
-          tooltipText += `${obj.name} | Оплачено: ${money(obj.paid)}`;
+// ========== HISTORY-ОРИЕНТИРОВАННАЯ НАВИГАЦИЯ ==========
+function renderViewContent(viewId, params){
+    if(viewId==='home'){ renderProducts(shuffle(products),'homeProductGrid'); } 
+    else if(viewId==='catalog-categories'){ renderCategories(); }
+    else if(viewId==='catalog-products'){
+        if(params && params.type==='category'){
+            const cat = categoriesData.find(c=>c.id===params.id);
+            if(cat) document.getElementById('currentCategoryTitle').innerText = translations[currentLang][cat.key];
+            
+            const cacheKey = `cat_${params.id}`;
+            if(!viewCache[cacheKey]){
+                const filtered = products.filter(p=>p.category===params.id || p.sub===params.id);
+                viewCache[cacheKey] = shuffle(filtered);
+            }
+            renderProducts(viewCache[cacheKey],'catalogProductGrid');
+            
+        } else if(params && params.type==='search'){
+            const q = params.query.toLowerCase();
+            const cacheKey = `search_${q}`;
+            if(!viewCache[cacheKey]){
+                const results = products.filter(p=>{
+                    const catTrans = translations[currentLang][getCategoryKey(p)] || '';
+                    return p.name.toLowerCase().includes(q) || (p.description||'').toLowerCase().includes(q) || catTrans.toLowerCase().includes(q) || String(p.price).includes(q);
+                });
+                viewCache[cacheKey] = shuffle(results);
+            }
+            document.getElementById('currentCategoryTitle').innerText = `Поиск: "${params.query}" (${viewCache[cacheKey].length})`;
+            renderProducts(viewCache[cacheKey],'catalogProductGrid');
         }
-        cells += `
-          <div class="apt-square ${statusClass}" data-block="${block}" data-number="${obj.number}">
-            ${houseSvg}
-            <span class="apt-sq-number">${obj.number}</span>
-            <div class="apt-tooltip">${tooltipText}</div>
-          </div>
-        `;
-      } else {
-        cells += `<div class="h-[44px] sm:h-[52px]"></div>`;
-      }
     }
-    rows += `
-      <div class="flex items-center gap-1 sm:gap-2 mb-1">
-        <div class="w-4 sm:w-7 text-[9px] sm:text-[10px] text-slate-500 text-right">${floor}</div>
-        <div class="grid flex-1 gap-1 sm:gap-1.5" style="grid-template-columns: repeat(${maxUnits}, minmax(0,1fr));">${cells}</div>
-      </div>
-    `;
-  });
-
-  const k = calcKpi(objects);
-  return `
-    <div class="bg-[#0f1624] border border-slate-800 rounded-xl sm:rounded-2xl p-2 sm:p-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2 sm:mb-4 gap-2">
-        <h3 class="font-semibold text-sm sm:text-lg">${t('blockWord')} ${block}</h3>
-        <div class="text-[10px] sm:text-[11px] font-medium text-slate-400 flex gap-2 sm:gap-3 bg-[#080c14]/60 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-slate-800 justify-center sm:justify-start">
-          <span class="text-emerald-400">${t('stSold')}: ${k.sold}</span>
-          <span class="text-amber-400">${t('stInst')}: ${k.inst}</span>
-          <span class="text-sky-400">${t('stFree')}: ${k.free}</span>
-        </div>
-      </div>
-      <div class="space-y-1 sm:space-y-1.5 overflow-x-auto pb-2 scrollbar-hide">${rows}</div>
-    </div>
-  `;
+    else if(viewId==='product-details'){
+        if(params && params.productId) renderProductDetails(params.productId);
+    }
+    else if(viewId==='profile'){ loadProfile(); }
+    else if(viewId==='delivery'){ loadDeliveryForm(); }
 }
 
-function renderChessboards() {
-  const el = document.getElementById('chessboards');
-  const blocks = state.block === 'ALL' ? BLOCKS : [state.block];
-  el.innerHTML = blocks.map(b => renderChessboard(b)).join('');
-  el.querySelectorAll('.apt-square').forEach(square => {
-    square.onclick = () => {
-      const obj = ALL_OBJECTS.find(o => o.block === square.dataset.block && o.number === square.dataset.number);
-      openModal(obj);
-    };
-  });
-}
+function navigateTo(viewId, options={}){
+    if(!options.fromPopstate && history.state){
+        history.replaceState({ ...history.state, scrollY: window.scrollY }, '');
+    }
 
-function statusBadge(status) {
-  if (status === 'sold') return `<span class="px-1.5 py-0.5 sm:px-2 rounded text-[9px] sm:text-[10px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${t('stSold')}</span>`;
-  if (status === 'installment') return `<span class="px-1.5 py-0.5 sm:px-2 rounded text-[9px] sm:text-[10px] bg-amber-500/15 text-amber-300 border border-amber-500/30">${t('stInst')}</span>`;
-  return `<span class="px-1.5 py-0.5 sm:px-2 rounded text-[9px] sm:text-[10px] bg-slate-700/40 text-slate-400 border border-slate-600/40">${t('stFree')}</span>`;
-}
+    document.querySelectorAll('.app-view').forEach(el=>el.classList.add('hidden'));
+    const targetView = document.getElementById(`view-${viewId}`);
+    if(targetView) targetView.classList.remove('hidden');
 
-function renderTable() {
-  const objects = filteredObjects();
-  const wrap = document.getElementById('tableWrap');
-  document.getElementById('filteredCount').textContent = `${objects.length} ${t('pcs')}`;
-  if (!objects.length) {
-    wrap.innerHTML = `<div class="p-4 text-center text-xs text-slate-500">${t('notFound')}</div>`;
-    return;
-  }
-  wrap.innerHTML = `
-    <table class="w-full text-[10px] sm:text-xs">
-      <thead class="bg-[#0f1624] sticky top-0">
-        <tr class="text-left text-slate-400">
-          <th class="px-2 py-1.5 sm:px-3 sm:py-2 font-medium">${t('thNum')}</th>
-          <th class="px-2 py-1.5 sm:px-3 sm:py-2 font-medium">${t('thBuyer')}</th>
-          <th class="px-2 py-1.5 sm:px-3 sm:py-2 font-medium">${t('thStatus')}</th>
-          <th class="px-2 py-1.5 sm:px-3 sm:py-2 font-medium text-right">${t('thPaid')}</th>
-          <th class="px-2 py-1.5 sm:px-3 sm:py-2 font-medium text-right">${t('thBaqiya')}</th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-slate-800">
-        ${objects.map(o => `
-          <tr class="hover:bg-slate-800/40 cursor-pointer" data-block="${o.block}" data-number="${o.number}">
-            <td class="px-2 py-1.5 sm:px-3 sm:py-2 whitespace-nowrap font-medium">${o.block}-${o.number}</td>
-            <td class="px-2 py-1.5 sm:px-3 sm:py-2 truncate max-w-[100px] sm:max-w-[140px]">${o.name || '—'}</td>
-            <td class="px-2 py-1.5 sm:px-3 sm:py-2">${statusBadge(o.status)}</td>
-            <td class="px-2 py-1.5 sm:px-3 sm:py-2 text-right whitespace-nowrap">${o.paid ? money(o.paid) : '—'}</td>
-            <td class="px-2 py-1.5 sm:px-3 sm:py-2 text-right whitespace-nowrap">${o.baqiya ? money(o.baqiya) : (o.baqiya === 0 ? '0 с.' : '—')}</td>
-          </tr>
-        `).join('')}
-      </tbody>
-    </table>
-  `;
-  wrap.querySelectorAll('tr[data-number]').forEach(tr => {
-    tr.onclick = () => {
-      const obj = ALL_OBJECTS.find(o => o.block === tr.dataset.block && o.number === tr.dataset.number);
-      openModal(obj);
-    };
-  });
-}
-
-function renderAll() {
-  renderKpi();
-  renderTabs();
-  renderStatusFilter();
-  renderChessboards();
-  renderTable();
-}
-
-function showSheet(modal, content) {
-  modal.classList.remove('hidden');
-  if (window.innerWidth <= 640) setTimeout(() => content.classList.add('open'), 10);
-}
-
-function hideSheet(modal, content) {
-  if (window.innerWidth <= 640) {
-    content.classList.remove('open');
-    setTimeout(() => modal.classList.add('hidden'), 250);
-  } else modal.classList.add('hidden');
-}
-
-/* === Хелперы для кнопок связи === */
-function extractClientName(fullName) {
-  if (!fullName) return '';
-  let name = fullName.replace(/^№\s*\d+\s*/i, '').trim();
-  name = name.replace(/^\d+\s*/, '').trim();
-  const parts = name.split(/\s+/).filter(Boolean);
-  return parts.slice(0, 2).join(' ');
-}
-
-function formatDateShort(d) {
-  const dd = String(d.getDate()).padStart(2, '0');
-  const mm = String(d.getMonth() + 1).padStart(2, '0');
-  const yy = String(d.getFullYear()).slice(-2);
-  return `${dd}.${mm}.${yy}`;
-}
-
-function openModal(obj) {
-  const modal = document.getElementById('modal');
-  const content = document.getElementById('modalContent');
-  document.getElementById('modalTitle').textContent = `${t('blockWord')} ${obj.block} · ${obj.number}`;
-
-  /* === Кнопки Звонок / Сообщение === */
-  const hasBuyer = !!obj.name;
-  const clientName = extractClientName(obj.name) || 'клиент';
-  const todayStr = formatDateShort(new Date());
-  const messageText = `Салом ${clientName}, Хотиррасон менамоем, ки имрӯз, ${todayStr}, муҳлати пардохти моҳонаи манзили шумо фаро расидааст. Лутфан, пардохти моҳонаро сари вақт анҷом диҳед.
-Ташаккур барои эътимод ва таваҷҷӯҳ!
-Бо эҳтиром,
-Хисрав Сохтмон`;
-  
-  const clientPhone = obj.phone || '+992'; 
-  const telHref = `tel:${clientPhone}`;
-  const smsHref = `sms:${clientPhone}?body=` + encodeURIComponent(messageText);
-
-  const contactBlock = hasBuyer ? `
-    <div class="flex gap-2 justify-end pt-3 mt-1 border-t border-slate-800/50">
-      <a href="${telHref}"
-         class="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 rounded-lg text-[11px] font-medium transition border border-emerald-500/30">
-        <span>📞</span><span>${t('callBtn')}</span>
-      </a>
-      <a href="${smsHref}"
-         class="flex items-center gap-1.5 px-3 py-1.5 bg-brand-500/10 text-brand-500 hover:bg-brand-500/20 rounded-lg text-[11px] font-medium transition border border-brand-500/30">
-        <span>💬</span><span>${t('messageBtn')}</span>
-      </a>
-    </div>` : '';
-
-  const historyRows = obj.history && obj.history.length
-    ? obj.history.map(h => {
-        const [year, month] = h.m.split('-');
-        const monthNames = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
-        const displayMonth = `${monthNames[parseInt(month) - 1]} ${year}`;
-        return `
-        <tr class="border-b border-slate-800/60 text-xs sm:text-sm">
-          <td class="py-1.5 sm:py-2 text-slate-400">${displayMonth}</td>
-          <td class="py-1.5 sm:py-2 text-right font-medium">${money(h.v)}</td>
-        </tr>`;
-      }).join('')
-    : `<tr><td colspan="2" class="py-4 text-center text-xs text-slate-500">${t('noHistory')}</td></tr>`;
-
-  document.getElementById('modalBody').innerHTML = `
-    <div class="space-y-3 sm:space-y-4">
-      <div class="grid grid-cols-2 gap-2 sm:gap-3">
-        <div class="bg-[#080c14]/60 border border-slate-800 rounded-xl p-2 sm:p-3">
-          <div class="text-[9px] sm:text-[10px] text-slate-500 uppercase">${t('buyerLabel')}</div>
-          <div class="text-xs sm:text-sm font-medium mt-0.5 sm:mt-1">${obj.name || t('freeWord')}</div>
-        </div>
-        <div class="bg-[#080c14]/60 border border-slate-800 rounded-xl p-2 sm:p-3">
-          <div class="text-[9px] sm:text-[10px] text-slate-500 uppercase">${t('statusLabel')}</div>
-          <div class="mt-0.5 sm:mt-1">${statusBadge(obj.status)}</div>
-        </div>
-        <div class="bg-[#080c14]/60 border border-slate-800 rounded-xl p-2 sm:p-3">
-          <div class="text-[9px] sm:text-[10px] text-slate-500 uppercase">${t('areaLabel')}</div>
-          <div class="text-xs sm:text-sm font-medium mt-0.5 sm:mt-1">${obj.area ? obj.area + ' м²' : '—'}</div>
-        </div>
-        <div class="bg-[#080c14]/60 border border-slate-800 rounded-xl p-2 sm:p-3">
-          <div class="text-[9px] sm:text-[10px] text-slate-500 uppercase">${t('costLabel')}</div>
-          <div class="text-xs sm:text-sm font-medium mt-0.5 sm:mt-1">${obj.roomAmount ? money(obj.roomAmount) : '—'}</div>
-        </div>
-        <div class="bg-[#080c14]/60 border border-slate-800 rounded-xl p-2 sm:p-3">
-          <div class="text-[9px] sm:text-[10px] text-slate-500 uppercase">${t('paidLabel')}</div>
-          <div class="text-xs sm:text-sm font-semibold text-emerald-300 mt-0.5 sm:mt-1">${money(obj.paid)}</div>
-        </div>
-        <div class="bg-[#080c14]/60 border border-slate-800 rounded-xl p-2 sm:p-3">
-          <div class="text-[9px] sm:text-[10px] text-slate-500 uppercase">${t('baqiyaLabel')}</div>
-          <div class="text-xs sm:text-sm font-semibold text-rose-300 mt-0.5 sm:mt-1">${obj.baqiya !== null ? money(obj.baqiya) : '—'}</div>
-        </div>
-      </div>
-      <div>
-        <h4 class="text-[10px] sm:text-xs uppercase tracking-wide text-slate-500 mb-1.5 sm:mb-2">${t('historyTitle')}</h4>
-        <div class="bg-[#080c14]/60 border border-slate-800 rounded-xl overflow-hidden max-h-[250px] sm:max-h-[300px] overflow-y-auto">
-          <table class="w-full"><tbody>${historyRows}</tbody></table>
-        </div>
-      </div>
-      ${contactBlock}
-    </div>`;
-  showSheet(modal, content);
-}
-
-function closeModal() {
-  hideSheet(document.getElementById('modal'), document.getElementById('modalContent'));
-}
-
-/* =========================================================
-   РАЗДЕЛ ОПЛАТЫ
-   ========================================================= */
-const generateMonths = () => {
-  const months = [];
-  const monthNames = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
-  let d = new Date(2025, 7, 1);
-  const end = new Date(2028, 11, 31);
-  while (d <= end) {
-    months.push({
-      id: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`,
-      label: `${monthNames[d.getMonth()]} ${String(d.getFullYear()).slice(2)}`
+    ['home','catalog','profile'].forEach(k=>{
+        const btn = document.getElementById(`nav-btn-${k}`);
+        if(btn) btn.className = "flex flex-col items-center text-gray-400 w-14 transition-colors";
     });
-    d.setMonth(d.getMonth() + 1);
-  }
-  return months;
-};
+    if(viewId==='home'){ document.getElementById('nav-btn-home').className = "flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors"; }
+    else if(viewId.includes('catalog')){ document.getElementById('nav-btn-catalog').className = "flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors"; }
+    else if(['profile','delivery','locations','partners'].includes(viewId)){ document.getElementById('nav-btn-profile').className = "flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors"; }
 
-const PAYMENT_MONTHS = generateMonths();
-let PAYMENTS_DB = {};
+    renderViewContent(viewId, options.params);
 
-const payState = {
-  viewMode: 'matrix',
-  selectedMonth: '2026-01'
-};
-
-function syncPaymentsFromHistory() {
-  PAYMENTS_DB = {};
-  ALL_OBJECTS.forEach(obj => {
-    if (!obj.history || obj.history.length === 0) return;
-    const key = `${obj.block}-${obj.number}`;
-    if (!PAYMENTS_DB[key]) PAYMENTS_DB[key] = {};
-    obj.history.forEach(h => {
-      if (h.m) {
-        PAYMENTS_DB[key][h.m] = (PAYMENTS_DB[key][h.m] || 0) + h.v;
-      }
-    });
-  });
-  savePaymentsDB();
-}
-
-function savePaymentsDB() {
-  localStorage.setItem('paymentsDB', JSON.stringify(PAYMENTS_DB));
-}
-
-function initMonthSelector() {
-  const sel = document.getElementById('payFilterMonth');
-  sel.innerHTML = PAYMENT_MONTHS.map(m => `<option value="${m.id}">${m.label}</option>`).join('');
-  sel.value = payState.selectedMonth;
-  sel.onchange = (e) => {
-    payState.selectedMonth = e.target.value;
-    renderPaymentsTable();
-  };
-}
-
-document.getElementById('btnViewMatrix').onclick = () => {
-  payState.viewMode = 'matrix';
-  document.getElementById('btnViewMatrix').className = 'flex-1 sm:flex-none px-2 py-1 sm:px-3 sm:py-1.5 rounded-md text-[10px] sm:text-xs font-medium transition bg-slate-700 text-white';
-  document.getElementById('btnViewSingle').className = 'flex-1 sm:flex-none px-2 py-1 sm:px-3 sm:py-1.5 rounded-md text-[10px] sm:text-xs font-medium transition text-slate-400 hover:text-slate-200';
-  document.getElementById('monthSelectorWrap').classList.add('hidden');
-  document.getElementById('monthSelectorWrap').classList.remove('flex');
-  document.getElementById('payFilterPayment').classList.add('hidden');
-  renderPaymentsTable();
-};
-
-document.getElementById('btnViewSingle').onclick = () => {
-  payState.viewMode = 'single';
-  document.getElementById('btnViewSingle').className = 'flex-1 sm:flex-none px-2 py-1 sm:px-3 sm:py-1.5 rounded-md text-[10px] sm:text-xs font-medium transition bg-slate-700 text-white';
-  document.getElementById('btnViewMatrix').className = 'flex-1 sm:flex-none px-2 py-1 sm:px-3 sm:py-1.5 rounded-md text-[10px] sm:text-xs font-medium transition text-slate-400 hover:text-slate-200';
-  document.getElementById('monthSelectorWrap').classList.remove('hidden');
-  document.getElementById('monthSelectorWrap').classList.add('flex');
-  document.getElementById('payFilterPayment').classList.remove('hidden');
-  renderPaymentsTable();
-};
-
-function renderPaymentsTable() {
-  const wrap = document.getElementById('paymentsTableWrap');
-  const filterBlock = document.getElementById('payFilterBlock').value;
-  const filterStatus = document.getElementById('payFilterStatus').value;
-
-  let objects = ALL_OBJECTS.filter(o => o.status !== 'free');
-  if (filterBlock !== 'ALL') objects = objects.filter(o => o.block === filterBlock);
-  if (filterStatus !== 'all') objects = objects.filter(o => o.status === filterStatus);
-
-  if (payState.viewMode === 'single') {
-    const filterPayment = document.getElementById('payFilterPayment').value;
-    if (filterPayment !== 'all') {
-      objects = objects.filter(obj => {
-        const key = `${obj.block}-${obj.number}`;
-        const val = (PAYMENTS_DB[key] && PAYMENTS_DB[key][payState.selectedMonth]) || 0;
-        if (filterPayment === 'paid') return val > 0;
-        if (filterPayment === 'unpaid') return val === 0;
-        return true;
-      });
+    if(options.fromPopstate){
+        currentView = viewId;
+        setTimeout(() => {
+            window.scrollTo({ top: options.scrollY || 0, behavior: 'instant' });
+        }, 15);
+        return;
     }
-  }
 
-  if (!objects.length) {
-    wrap.innerHTML = `<div class="p-8 text-center text-slate-500 text-xs sm:text-sm">Нет объектов по выбранным фильтрам</div>`;
-    wrap.scrollTop = 0;
-    return;
-  }
-
-  const now = new Date();
-  const currentMonthId = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-
-  /* === РЕЖИМ 1: СПИСОК ЗА КОНКРЕТНЫЙ МЕСЯЦ === */
-  if (payState.viewMode === 'single') {
-    const month = payState.selectedMonth;
-    const monthLabel = PAYMENT_MONTHS.find(m => m.id === month)?.label || month;
-    let totalReceived = 0;
-    let debtorsCount = 0;
-    let desktopRows = '';
-    let mobileCards = '';
-
-    objects.forEach((obj, index) => {
-      const key = `${obj.block}-${obj.number}`;
-      const val = (PAYMENTS_DB[key] && PAYMENTS_DB[key][month]) || 0;
-      const isPaid = val > 0;
-      if (isPaid) totalReceived += val;
-      else debtorsCount++;
-
-      desktopRows += `
-        <tr class="border-b border-slate-800 hover:bg-slate-800/30 transition">
-          <td class="px-4 py-3 text-xs text-slate-500 whitespace-nowrap">${index + 1}</td>
-          <td class="px-4 py-3 text-xs font-medium whitespace-nowrap">${key}</td>
-          <td class="px-4 py-3 text-xs text-slate-300">${obj.name}</td>
-          <td class="px-4 py-3">
-            ${isPaid
-              ? `<span class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">Оплачено</span>`
-              : `<span class="px-2 py-1 rounded bg-rose-500/20 text-rose-400 text-[10px] font-bold">Не оплачено</span>`
-            }
-          </td>
-          <td class="px-4 py-3 text-right text-xs font-bold ${isPaid ? 'text-emerald-300' : 'text-slate-500'}">
-            ${isPaid ? money(val) : '—'}
-          </td>
-          <td class="px-4 py-3 text-center">
-            <button onclick="togglePayment('${key}', '${month}', ${month > currentMonthId})"
-              class="px-3 py-1.5 rounded-lg text-[10px] font-medium transition whitespace-nowrap
-              ${isPaid
-                ? 'bg-rose-500/10 text-rose-300 border border-rose-500/30 hover:bg-rose-500/20'
-                : 'bg-brand-500 text-slate-950 hover:bg-brand-600'}">
-              ${isPaid ? 'Отменить' : '➕ Внести'}
-            </button>
-          </td>
-        </tr>
-      `;
-
-      mobileCards += `
-        <div class="bg-[#0f1624] border border-slate-800 p-3 rounded-xl flex flex-col gap-2">
-          <div class="flex justify-between items-center">
-            <span class="font-bold text-brand-500 text-sm">${key}</span>
-            ${isPaid
-              ? `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">Оплачено</span>`
-              : `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 text-[10px] font-bold">Не оплачено</span>`
-            }
-          </div>
-          <div class="text-xs text-slate-300">${obj.name}</div>
-          <div class="flex justify-between items-center mt-1 border-t border-slate-800 pt-2">
-            <span class="text-[10px] text-slate-500 uppercase">Сумма:</span>
-            <span class="text-sm font-bold ${isPaid ? 'text-emerald-300' : 'text-slate-500'}">
-              ${isPaid ? money(val) : '—'}
-            </span>
-          </div>
-          <button onclick="togglePayment('${key}', '${month}', ${month > currentMonthId})"
-            class="w-full mt-1 px-3 py-2 rounded-lg text-xs font-medium transition
-            ${isPaid
-              ? 'bg-rose-500/10 text-rose-300 border border-rose-500/30 hover:bg-rose-500/20'
-              : 'bg-brand-500 text-slate-950 hover:bg-brand-600'}">
-            ${isPaid ? 'Отменить оплату' : '➕ Внести оплату'}
-          </button>
-        </div>
-      `;
-    });
-
-    document.getElementById('payTotalReceived').textContent = money(totalReceived);
-    document.getElementById('payTotalDebtors').textContent = debtorsCount;
-
-    wrap.innerHTML = `
-      <div class="bg-[#080c14]/80 px-3 py-2 sm:px-4 sm:py-2 border-b border-slate-700 text-xs sm:text-sm font-semibold text-brand-500 flex justify-between items-center sticky top-0 z-20 backdrop-blur">
-        <span>Оплаты за: ${monthLabel}</span>
-      </div>
-      <div class="md:hidden block p-3 space-y-2">${mobileCards}</div>
-      <div class="hidden md:block overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-          <thead class="bg-[#0f1624] shadow-sm border-b border-slate-800">
-            <tr class="text-slate-400 text-[10px] uppercase tracking-wider">
-              <th class="px-4 py-2 font-medium border-b border-slate-800 w-10">№</th>
-              <th class="px-4 py-2 font-medium border-b border-slate-800">Квартира</th>
-              <th class="px-4 py-2 font-medium border-b border-slate-800">Покупатель</th>
-              <th class="px-4 py-2 font-medium border-b border-slate-800">Статус</th>
-              <th class="px-4 py-2 font-medium text-right border-b border-slate-800">Сумма</th>
-              <th class="px-4 py-2 font-medium text-center border-b border-slate-800">Действие</th>
-            </tr>
-          </thead>
-          <tbody>${desktopRows}</tbody>
-        </table>
-      </div>
-    `;
-    wrap.scrollTop = 0;
-    return;
-  }
-
-  /* === РЕЖИМ 2: МАТРИЦА === */
-  let totalReceived = 0;
-  let debtorsCount = 0;
-
-  let thead = `<tr>
-    <th class="hide-on-mobile sticky left-0 top-0 z-30 bg-[#0f1624] px-2 py-2 sm:px-3 sm:py-3 text-center text-[10px] sm:text-xs font-semibold text-slate-300 border-b border-r border-slate-700 w-[30px] min-w-[30px]">№</th>
-    <th class="matrix-sticky-apt sticky left-0 sm:left-[30px] top-0 z-30 bg-[#0f1624] px-2 py-2 sm:px-3 sm:py-3 text-left text-[10px] sm:text-xs font-semibold text-slate-300 border-b border-r border-slate-700 min-w-[60px] sm:min-w-[90px]">Кв.</th>
-    <th class="matrix-sticky-buyer sticky left-[60px] sm:left-[120px] top-0 z-30 bg-[#0f1624] px-2 py-2 sm:px-3 sm:py-3 text-left text-[10px] sm:text-xs font-semibold text-slate-300 border-b border-r border-slate-700 min-w-[100px] sm:min-w-[150px]">Покупатель</th>`;
-
-  PAYMENT_MONTHS.forEach(m => {
-    thead += `<th class="sticky top-0 z-20 bg-[#0f1624] px-1 py-2 sm:px-2 sm:py-3 text-center text-[9px] sm:text-[10px] font-medium text-slate-400 border-b border-r border-slate-800 min-w-[60px] sm:min-w-[70px]">${m.label}</th>`;
-  });
-  thead += `</tr>`;
-
-  let tbody = '';
-  objects.forEach((obj, index) => {
-    const key = `${obj.block}-${obj.number}`;
-    const objPayments = PAYMENTS_DB[key] || {};
-    let row = `<tr class="hover:bg-slate-800/30 transition">
-      <td class="hide-on-mobile sticky left-0 z-10 bg-[#0f1624] px-2 py-2 sm:px-3 text-center text-[10px] sm:text-xs text-slate-500 border-b border-r border-slate-800">${index + 1}</td>
-      <td class="matrix-sticky-apt sticky left-0 sm:left-[30px] z-10 bg-[#0f1624] px-2 py-2 sm:px-3 text-[10px] sm:text-xs font-medium border-b border-r border-slate-800 whitespace-nowrap">${key}</td>
-      <td class="matrix-sticky-buyer sticky left-[60px] sm:left-[120px] z-10 bg-[#0f1624] px-2 py-2 sm:px-3 text-[10px] sm:text-xs text-slate-300 border-b border-r border-slate-800 truncate max-w-[100px] sm:max-w-[150px]" title="${obj.name}">${obj.name || '—'}</td>`;
-
-    PAYMENT_MONTHS.forEach(m => {
-      const val = objPayments[m.id] || 0;
-      const isPaid = val > 0;
-      const isFuture = m.id > currentMonthId;
-      let cellClass = "text-center border-b border-r border-slate-800 p-1 cursor-pointer transition";
-      let content = '';
-      if (isFuture) {
-        cellClass += " bg-[#080c14]/30";
-        content = `<span class="text-[9px] sm:text-[10px] text-slate-600">—</span>`;
-      } else if (isPaid) {
-        cellClass += " bg-emerald-500/20 hover:bg-emerald-500/30";
-        content = `<span class="text-[9px] sm:text-[10px] text-emerald-300 font-bold">${money(val)}</span>`;
-        totalReceived += val;
-      } else {
-        cellClass += " bg-rose-500/10 hover:bg-rose-500/20";
-        content = `<span class="text-[9px] sm:text-[10px] text-rose-400/80 font-medium">Не опл.</span>`;
-        debtorsCount++;
-      }
-      row += `<td class="${cellClass}" onclick="togglePayment('${key}', '${m.id}', ${isFuture})">${content}</td>`;
-    });
-    row += `</tr>`;
-    tbody += row;
-  });
-
-  document.getElementById('payTotalReceived').textContent = money(totalReceived);
-  document.getElementById('payTotalDebtors').textContent = debtorsCount;
-
-  wrap.innerHTML = `
-    <table class="w-full text-left border-collapse">
-      <thead>${thead}</thead>
-      <tbody>${tbody}</tbody>
-    </table>
-  `;
-  wrap.scrollTop = 0;
-}
-
-window.togglePayment = function(objKey, monthId, isFuture) {
-  if (isFuture) return;
-  if (!PAYMENTS_DB[objKey]) PAYMENTS_DB[objKey] = {};
-  if (PAYMENTS_DB[objKey][monthId] > 0) {
-    if (confirm(`Отменить оплату для ${objKey} за ${monthId}?`)) {
-      delete PAYMENTS_DB[objKey][monthId];
+    if(viewId==='home' && depth>0){
+        history.go(-depth);
+        depth = 0;
+        return;
     }
-  } else {
-    const obj = ALL_OBJECTS.find(o => `${o.block}-${o.number}` === objKey);
-    const defaultAmount = obj.roomAmount ? Math.round((obj.roomAmount / 12) / 100) * 100 : 5000;
-    const input = prompt(`Введите сумму оплаты для ${objKey} за ${monthId}:`, defaultAmount);
-    if (input !== null) {
-      const amount = parseFloat(input.replace(/\s/g, '').replace(',', '.'));
-      if (!isNaN(amount) && amount > 0) {
-        PAYMENTS_DB[objKey][monthId] = amount;
-      }
-    }
-  }
-  savePaymentsDB();
-  renderPaymentsTable();
-};
 
-document.getElementById('paymentsBtn').onclick = () => {
-  document.getElementById('paymentsModal').classList.remove('hidden');
-  if (!document.getElementById('payFilterMonth').options.length) {
-    initMonthSelector();
-  }
-  renderPaymentsTable();
-};
-
-document.querySelectorAll('#paymentsClose, #paymentsCloseDesk').forEach(btn => {
-  if (btn) btn.onclick = () => {
-    document.getElementById('paymentsModal').classList.add('hidden');
-  };
-});
-document.getElementById('paymentsBackdrop').onclick = () => {
-  document.getElementById('paymentsModal').classList.add('hidden');
-};
-document.getElementById('payFilterBlock').onchange = renderPaymentsTable;
-document.getElementById('payFilterStatus').onchange = renderPaymentsTable;
-document.getElementById('payFilterPayment').onchange = renderPaymentsTable;
-
-/* =========================================================
-   ОТЧЁТЫ (Firebase)
-   ========================================================= */
-const IMGBB_KEYS = [
-  '4b7f7e2d31a3612f63e8f09ae45cb516',
-  '044c84fb33e068293052ead694715174',
-  'ae79450043550a3062e2c2d40308a877'
-];
-
-const FIREBASE_PROJECT_ID = 'control-dom-509c9';
-const FIREBASE_API_KEY = 'AIzaSyCO93lwu3eW46nxJJM3BhG2qkMobp89CYE';
-const FIRESTORE_ROOT = 'https://firestore.googleapis.com/v1/projects/' + FIREBASE_PROJECT_ID + '/databases/(default)/documents';
-const REPORTS_COLLECTION = FIRESTORE_ROOT + '/reports';
-
-const REPORT_TTL = 10 * 24 * 60 * 60 * 1000;
-const DAILY_LIMIT = 10;
-
-const REPORT_IDS = ['abdulloh', 'faridun', 'firdas', 'hisrav', 'gumruk'];
-const REPORT_NAMES = {
-  abdulloh: { ru: 'ОТЧЕТ АБДУЛЛОХ', tj: 'ҲИСОБОТ АБДУЛЛОҲ' },
-  faridun:  { ru: 'ОТЧЕТ ФАРИДУН',  tj: 'ҲИСОБОТ ФАРИДУН'  },
-  firdas:   { ru: 'ОТЧЕТ ФИРДАС',   tj: 'ҲИСОБОТ ФИРДАС'   },
-  hisrav:   { ru: 'ОТЧЕТ ХИСРАВ',   tj: 'ҲИСОБОТ ХИСРАВ'   },
-  gumruk:   { ru: 'ВОРИДОТ ГУМРУК', tj: 'ВОРИДОТ ГУМРУК'   }
-};
-
-function reportName(id) {
-  const n = REPORT_NAMES[id];
-  if (!n) return id;
-  return n[lang] || n.ru;
+    history.pushState({ view: viewId, params: options.params || null, depth: depth + 1 }, '');
+    depth++;
+    currentView = viewId;
+    window.scrollTo(0, 0); 
 }
 
-function toFsValue(v) {
-  if (v === null || v === undefined) return { nullValue: null };
-  if (typeof v === 'string') return { stringValue: v };
-  if (typeof v === 'boolean') return { booleanValue: v };
-  if (typeof v === 'number') return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
-  return { stringValue: String(v) };
-}
-
-function fromFsValue(v) {
-  if (!v || typeof v !== 'object') return null;
-  if ('stringValue' in v) return v.stringValue;
-  if ('integerValue' in v) return Number(v.integerValue);
-  if ('doubleValue' in v) return Number(v.doubleValue);
-  if ('booleanValue' in v) return !!v.booleanValue;
-  if ('nullValue' in v) return null;
-  if ('timestampValue' in v) return v.timestampValue;
-  return null;
-}
-
-function fsDocToReport(doc) {
-  const f = doc.fields || {};
-  return {
-    id: (doc.name || '').split('/').pop(),
-    reportType: fromFsValue(f.reportType),
-    imageUrl: fromFsValue(f.imageUrl),
-    dateUploaded: fromFsValue(f.dateUploaded),
-    deleteAfter: fromFsValue(f.deleteAfter),
-    customDate: fromFsValue(f.customDate),
-    note: fromFsValue(f.note)
-  };
-}
-
-let reportsCache = {};
-let reportsState = 'idle';
-let reportsError = '';
-REPORT_IDS.forEach(id => { reportsCache[id] = []; });
-
-function reportsFor(id) { return reportsCache[id] || []; }
-
-async function deleteReportDoc(docId) {
-  const url = REPORTS_COLLECTION + '/' + encodeURIComponent(docId) + '?key=' + encodeURIComponent(FIREBASE_API_KEY);
-  const res = await fetch(url, { method: 'DELETE' });
-  if (!res.ok && res.status !== 404) {
-    let txt = '';
-    try { txt = await res.text(); } catch (e) {}
-    throw new Error('HTTP ' + res.status + ' ' + String(txt).slice(0, 200));
-  }
-}
-
-async function addReportDoc(item) {
-  const body = { fields: {
-    reportType:   toFsValue(item.reportType),
-    imageUrl:     toFsValue(item.imageUrl),
-    dateUploaded: toFsValue(item.dateUploaded),
-    deleteAfter:  toFsValue(item.deleteAfter),
-    customDate:   toFsValue(item.customDate || ''),
-    note:         toFsValue(item.note || '')
-  }};
-  const url = REPORTS_COLLECTION
-    + '?key=' + encodeURIComponent(FIREBASE_API_KEY)
-    + '&documentId=' + encodeURIComponent(item.id);
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body)
-  });
-  if (!res.ok) {
-    let txt = '';
-    try { txt = await res.text(); } catch (e) {}
-    throw new Error('HTTP ' + res.status + ' ' + String(txt).slice(0, 200));
-  }
-  return res.json();
-}
-
-async function loadReportsFromServer() {
-  const fresh = {};
-  REPORT_IDS.forEach(id => { fresh[id] = []; });
-  const now = Date.now();
-  const expiredIds = [];
-  const collected = [];
-  let pageToken = '';
-  let guard = 0;
-  do {
-    guard++;
-    if (guard > 20) break;
-    let url = REPORTS_COLLECTION
-      + '?key=' + encodeURIComponent(FIREBASE_API_KEY)
-      + '&pageSize=300';
-    if (pageToken) url += '&pageToken=' + encodeURIComponent(pageToken);
-    const res = await fetch(url, { method: 'GET' });
-    if (!res.ok) {
-      let txt = '';
-      try { txt = await res.text(); } catch (e) {}
-      throw new Error('HTTP ' + res.status + ' ' + String(txt).slice(0, 200));
-    }
-    const data = await res.json();
-    const docs = Array.isArray(data.documents) ? data.documents : [];
-    docs.forEach(d => collected.push(d));
-    pageToken = data.nextPageToken || '';
-  } while (pageToken);
-
-  collected.forEach(d => {
-    const r = fsDocToReport(d);
-    if (r.deleteAfter && Number(r.deleteAfter) < now) {
-      expiredIds.push(r.id);
+function menuNavigate(viewId, params){
+    if(isMenuOpen()){
+        pendingNavigation = { viewId, params };
+        history.back();
     } else {
-      if (fresh[r.reportType]) fresh[r.reportType].push(r);
+        navigateTo(viewId, { params });
     }
-  });
-
-  for (const id of expiredIds) {
-    try { await deleteReportDoc(id); } catch (e) {}
-  }
-
-  reportsCache = fresh;
-  reportsState = 'ready';
+}
+function menuNavigateCart(){
+    if(isMenuOpen()){
+        closeMenuVisually();
+        document.getElementById('cartSidebar').classList.add('cart-open');
+        document.getElementById('overlay').classList.add('overlay-open');
+        document.body.style.overflow='hidden';
+        history.replaceState({ overlay:'cart' }, '');
+    } else {
+        toggleCart(true);
+    }
 }
 
-function renderReports() {
-  const wrap = document.getElementById('reportsBody');
-  if (reportsState === 'loading' || reportsState === 'idle') {
-    wrap.innerHTML = `<div class="text-center text-xs text-slate-500 py-4">${t('loadingReports')}</div>`;
-    if (reportsState === 'idle') {
-      reportsState = 'loading';
-      loadReportsFromServer().then(renderReports).catch(err => {
-        reportsState = 'error';
-        reportsError = err.message;
-        renderReports();
-      });
+function openSideMenu(){
+    if(isMenuOpen()) return;
+    document.getElementById('sideMenu').classList.add('open');
+    document.getElementById('overlay').classList.add('overlay-open');
+    document.body.style.overflow='hidden';
+    history.pushState({ overlay:'menu' }, '');
+}
+function closeSideMenu(){
+    if(!isMenuOpen()) return;
+    history.back();
+}
+function toggleCart(show){
+    if(show){
+        if(isCartOpen()) return;
+        document.getElementById('cartSidebar').classList.add('cart-open');
+        document.getElementById('overlay').classList.add('overlay-open');
+        document.body.style.overflow='hidden';
+        updateCartUI();
+        history.pushState({ overlay:'cart' }, '');
+    } else {
+        if(!isCartOpen()) return;
+        history.back();
     }
-    return;
-  }
-  
-  if (reportsState === 'error') {
-    wrap.innerHTML = `
-      <div class="text-center text-xs text-rose-400 py-4">
-        ${t('firebaseErr')} ${reportsError}
-        <br><button onclick="loadReportsFromServer().then(renderReports)" class="mt-2 px-3 py-1 bg-slate-800 rounded">${t('retry')}</button>
-        <div class="mt-2 text-[10px] text-slate-500">${t('rulesHint')}</div>
-      </div>
-    `;
-    return;
-  }
+}
 
-  wrap.innerHTML = REPORT_IDS.map(id => {
-    const list = reportsFor(id);
-    return `
-      <div class="mb-4">
-        <h4 class="font-semibold text-sm mb-2">${reportName(id)}</h4>
-        ${list.length === 0 ? `<div class="text-xs text-slate-500">${t('noReports')}</div>` : `
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            ${list.map(r => `
-              <div class="relative group bg-[#080c14] border border-slate-800 rounded-lg overflow-hidden">
-                <img src="${r.imageUrl}" class="w-full h-24 object-cover cursor-pointer" onclick="window.open('${r.imageUrl}', '_blank')" />
-                <div class="p-1.5 text-[10px]">
-                  <div class="text-slate-400">${r.customDate || r.dateUploaded.split('T')[0]}</div>
-                  <div class="text-slate-300 truncate">${r.note || t('reportNoteEmpty')}</div>
+// ========== ПОПСТЕЙТ ==========
+window.addEventListener('popstate', (e) => {
+    if(isMenuOpen()){
+        closeMenuVisually();
+        if(pendingNavigation){
+            const nav = pendingNavigation;
+            pendingNavigation = null;
+            navigateTo(nav.viewId, { params: nav.params });
+        }
+        return;
+    }
+    if(isCartOpen()){
+        closeCartVisually();
+        return;
+    }
+    const state = e.state;
+    if(state && state.view){
+        depth = state.depth || 0;
+        currentView = state.view;
+        navigateTo(state.view, { fromPopstate:true, params: state.params, scrollY: state.scrollY });
+        return;
+    }
+    depth = 0;
+    currentView = 'home';
+});
+
+// ========== РЕНДЕР ==========
+function renderCategories(){
+    document.getElementById('categoryGrid').innerHTML = categoriesData.map(cat=>`
+        <div onclick="openCategory('${cat.id}')" class="relative h-32 sm:h-48 rounded-2xl overflow-hidden cursor-pointer group shadow-premium">
+            <img src="${cat.img}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+            <div class="absolute bottom-3 left-3 right-3 flex items-center gap-2">
+                <div class="w-8 h-8 bg-brand-gold rounded-full flex items-center justify-center text-brand-green text-xs"><i class="fa-solid ${cat.icon}"></i></div>
+                <h4 class="text-white font-black text-sm sm:text-base">${translations[currentLang][cat.key]}</h4>
+            </div>
+        </div>
+    `).join('');
+}
+
+function openCategory(categoryId){
+    delete viewCache[`cat_${categoryId}`]; 
+    navigateTo('catalog-products', { params:{ type:'category', id: categoryId } });
+}
+
+function renderProducts(items, containerId){
+    const grid = document.getElementById(containerId);
+    if(!grid) return;
+    grid.innerHTML = items.map(product=>{
+        const imgUrl = getProductImages(product)[0];
+        return `<div onclick="openProductDetails(${product.id})" class="bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-md transition-all border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col cursor-pointer group">
+            <div class="relative aspect-square w-full bg-gray-50 dark:bg-gray-900 overflow-hidden">
+                <img src="${imgUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://via.placeholder.com/400x400?text=Фото'">
+            </div>
+            <div class="p-2.5 flex flex-col flex-1">
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-white line-clamp-2 mb-1.5 leading-tight">${product.name}</h4>
+                <div class="mt-auto flex justify-between items-center">
+                    <p class="text-sm sm:text-base font-black text-brand-green dark:text-brand-gold">${product.price} c.</p>
+                    <button onclick="event.stopPropagation(); addToCart(${product.id})" class="bg-brand-green hover:bg-brand-lightgreen text-white h-7 w-7 sm:h-8 sm:w-8 rounded-lg flex items-center justify-center transition-colors active:scale-90"><i class="fa-solid fa-cart-plus text-[10px] sm:text-xs"></i></button>
                 </div>
-                <button onclick="deleteReport('${r.id}')" class="absolute top-1 right-1 bg-black/60 hover:bg-rose-500 text-white w-5 h-5 rounded flex items-center justify-center text-[10px] opacity-0 group-hover:opacity-100 transition">✕</button>
-              </div>
-            `).join('')}
-          </div>
-        `}
-      </div>
-    `;
-  }).join('');
+            </div>
+        </div>`;
+    }).join('');
 }
 
-window.deleteReport = async function(id) {
-  if (!confirm(t('confirmDelete'))) return;
-  try {
-    await deleteReportDoc(id);
-    for (const key in reportsCache) {
-      reportsCache[key] = reportsCache[key].filter(r => r.id !== id);
+function openProductDetails(id){
+    navigateTo('product-details', { params:{ productId:id } });
+}
+
+function renderProductDetails(id){
+    const product = products.find(p=>p.id===id);
+    if(!product) return;
+    currentDetailProductId = id;
+    detailImgIndex = 0;
+    document.getElementById('detailTitle').innerText = product.name;
+    document.getElementById('detailPrice').innerText = product.price + ' c.';
+    document.getElementById('detailCategory').innerText = translations[currentLang][getCategoryKey(product)];
+    document.getElementById('detailDesc').innerText = product.description || 'Описание отсутствует.';
+    buildDetailThumbs();
+    updateDetailImage();
+    const similar = shuffle(products.filter(p=>(p.category===product.category || p.sub===product.sub) && p.id!==product.id)).slice(0,4);
+    const similarGrid = document.getElementById('similarProductsGrid');
+    if(similar.length===0){
+        similarGrid.innerHTML = '<p class="text-gray-500 text-xs col-span-4">Нет товаров</p>';
+    } else {
+        similarGrid.innerHTML = similar.map(prod=>{
+            const im = getProductImages(prod)[0];
+            return `<div onclick="openProductDetails(${prod.id})" class="bg-white dark:bg-gray-800 rounded-lg p-2 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md cursor-pointer flex flex-col items-center text-center">
+                <img src="${im}" class="w-full h-20 sm:h-24 rounded object-cover mb-2" onerror="this.src='https://via.placeholder.com/200?text=Фото'">
+                <h4 class="text-[10px] font-bold text-gray-900 dark:text-white line-clamp-2 leading-tight">${prod.name}</h4>
+                <p class="text-brand-green dark:text-brand-gold font-black text-xs mt-1">${prod.price} c.</p>
+            </div>`;
+        }).join('');
     }
-    renderReports();
-  } catch (e) {
-    alert(t('deleteErr') + e.message);
-  }
-};
+    document.getElementById('detailAddToCartBtn').onclick = () => addToCart(product.id);
+}
 
-document.getElementById('reportsBtn').onclick = () => {
-  document.getElementById('reportsModal').classList.remove('hidden');
-  renderReports();
-};
-document.getElementById('reportsClose').onclick = () => document.getElementById('reportsModal').classList.add('hidden');
-document.getElementById('reportsBackdrop').onclick = () => document.getElementById('reportsModal').classList.add('hidden');
+function buildDetailThumbs(){
+    const product = products.find(p=>p.id===currentDetailProductId);
+    if(!product) return;
+    const imgs = getProductImages(product);
+    document.getElementById('detailThumbs').innerHTML = imgs.map((im,i)=>`
+        <img src="${im}" onclick="detailImgIndex=${i}; updateDetailImage()" class="w-14 h-14 rounded-lg object-cover cursor-pointer border-2 ${i===detailImgIndex?'border-brand-gold':'border-transparent'} transition-all" onerror="this.src='https://via.placeholder.com/100'">
+    `).join('');
+}
 
-/* =========================================================
-   ИНИЦИАЛИЗАЦИЯ
-   ========================================================= */
-document.addEventListener('DOMContentLoaded', () => {
-  applyLanguage(lang);
-  applyTheme(localStorage.getItem('theme') || 'dark');
-  syncPaymentsFromHistory();
-  renderAll();
-  
-  // Погода
-  updateWeatherBtn();
-  initParticles();
-  document.getElementById('weatherBtn')?.addEventListener('click', toggleWeather);
-  document.getElementById('weatherBtnMob')?.addEventListener('click', toggleWeather);
-
-  // Обработчики поиска
-  const searchInput = document.getElementById('search');
-  if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-      state.search = e.target.value;
-      renderTable();
+function updateDetailImage(){
+    const product = products.find(p=>p.id===currentDetailProductId);
+    if(!product) return;
+    const imgs = getProductImages(product);
+    if(detailImgIndex<0) detailImgIndex = imgs.length-1;
+    if(detailImgIndex>=imgs.length) detailImgIndex = 0;
+    const imgEl = document.getElementById('detailImg');
+    imgEl.src = imgs[detailImgIndex];
+    imgEl.onerror = function(){ this.src='https://via.placeholder.com/600?text=Фото'; };
+    imgEl.classList.remove('fade-in-img'); void imgEl.offsetWidth; imgEl.classList.add('fade-in-img');
+    const dotsContainer = document.getElementById('detailDots');
+    dotsContainer.innerHTML = '';
+    if(imgs.length>1){
+        imgs.forEach((_,i)=>{
+            const dot = document.createElement('div');
+            dot.className = `dot h-1.5 rounded-full cursor-pointer ${i===detailImgIndex?'w-4 bg-brand-gold':'w-1.5 bg-white/60'}`;
+            dot.onclick = ()=>{ detailImgIndex=i; updateDetailImage(); };
+            dotsContainer.appendChild(dot);
+        });
+    }
+    document.querySelectorAll('#detailThumbs img').forEach((el,i)=>{
+        el.className = `w-14 h-14 rounded-lg object-cover cursor-pointer border-2 ${i===detailImgIndex?'border-brand-gold':'border-transparent'} transition-all`;
     });
-  }
-  
-  // Закрытие модалки
-  const modalClose = document.getElementById('modalClose');
-  const modalBackdrop = document.getElementById('modalBackdrop');
-  if (modalClose) modalClose.onclick = closeModal;
-  if (modalBackdrop) modalBackdrop.onclick = closeModal;
-  
-  // Переключатели темы и языка
-  const themeBtn = document.getElementById('themeBtn');
-  const themeBtnMob = document.getElementById('themeBtnMob');
-  if (themeBtn) themeBtn.onclick = () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
-  if (themeBtnMob) themeBtnMob.onclick = () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+}
+function changeDetailImage(dir){
+    const product = products.find(p=>p.id===currentDetailProductId);
+    if(!product) return;
+    if(getProductImages(product).length<=1) return;
+    detailImgIndex += dir;
+    updateDetailImage();
+}
+let detailTouchStartX = 0;
+function handleDetailsTouchStart(evt){ detailTouchStartX = evt.changedTouches[0].screenX; }
+function handleDetailsTouchEnd(evt){
+    const touchEndX = evt.changedTouches[0].screenX;
+    if(touchEndX < detailTouchStartX - 40) changeDetailImage(1);
+    if(touchEndX > detailTouchStartX + 40) changeDetailImage(-1);
+}
+function getCategoryKey(product){
+    if(product.category==='mebel') return 'mebel';
+    if(product.sub==='tv') return 'tv';
+    if(product.sub==='fridge') return 'fridge';
+    if(product.sub==='stove') return 'stove';
+    return 'tehnika';
+}
 
-  const langBtn = document.getElementById('langBtn');
-  const langBtnMob = document.getElementById('langBtnMob');
-  if (langBtn) langBtn.onclick = () => applyLanguage(lang === 'ru' ? 'tj' : 'ru');
-  if (langBtnMob) langBtnMob.onclick = () => applyLanguage(lang === 'ru' ? 'tj' : 'ru');
+// ========== ПОИСК ==========
+function performSearch(query){
+    const q = query.trim();
+    if(!q){ navigateTo('home'); return; }
+    delete viewCache[`search_${q.toLowerCase()}`]; 
+    navigateTo('catalog-products', { params:{ type:'search', query: q } });
+}
+function bindSearch(){
+    const s1 = document.getElementById('searchInput');
+    const s2 = document.getElementById('mobileSearchInput');
+    [s1,s2].forEach(inp=>{
+        if(!inp) return;
+        inp.addEventListener('input', (e)=>{
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(()=>performSearch(e.target.value), 350);
+        });
+        inp.addEventListener('keydown', (e)=>{
+            if(e.key==='Enter'){ clearTimeout(searchTimeout); performSearch(e.target.value); }
+        });
+    });
+}
+
+// ========== КОРЗИНА ==========
+function addToCart(id){
+    const product = products.find(p=>p.id===id);
+    const existing = cart.find(item=>item.id===id);
+    if(existing) existing.qty += 1;
+    else cart.push({ ...product, image: getProductImages(product)[0], qty: 1 });
+    saveCart();
+    updateCartUI();
+    showToast(translations[currentLang].add_to_cart);
+}
+function removeFromCart(id){ cart = cart.filter(item=>item.id!==id); saveCart(); updateCartUI(); }
+function saveCart(){ localStorage.setItem('cart_data', JSON.stringify(cart)); }
+function changeQty(id, delta){
+    const item = cart.find(x=>x.id===id);
+    if(!item) return;
+    item.qty += delta;
+    if(item.qty<=0) removeFromCart(id);
+    else { saveCart(); updateCartUI(); }
+}
+function updateCartUI(){
+    const totalItems = cart.reduce((sum,item)=>sum+item.qty,0);
+    document.getElementById('cartCount').innerText = totalItems;
+    const mobileCount = document.querySelector('.mobile-cart-count');
+    if(mobileCount) mobileCount.innerText = totalItems;
+    const cartItemsContainer = document.getElementById('cartItems');
+    let totalPrice = 0;
+    if(cart.length===0){
+        cartItemsContainer.innerHTML = `<div class="text-center text-gray-500 mt-10 text-sm">${translations[currentLang].empty_cart}</div>`;
+    } else {
+        cartItemsContainer.innerHTML = cart.map(item=>{
+            totalPrice += item.price * item.qty;
+            return `<div class="flex gap-3 bg-white dark:bg-gray-800 p-3 rounded-xl border border-gray-100 dark:border-gray-700 relative">
+                <img src="${item.image}" class="w-14 h-14 rounded-lg object-cover" onerror="this.src='https://via.placeholder.com/100'">
+                <div class="flex-1">
+                    <h4 class="text-xs font-bold text-gray-900 dark:text-white line-clamp-1 pr-6">${item.name}</h4>
+                    <p class="text-brand-green dark:text-brand-gold font-black mt-1 text-sm">${item.price} c. <span class="text-gray-400 text-[10px]">x${item.qty}</span></p>
+                    <div class="flex items-center gap-2 mt-1">
+                        <button onclick="changeQty(${item.id},-1)" class="w-5 h-5 rounded bg-gray-200 dark:bg-gray-700 text-xs font-black">−</button>
+                        <span class="text-xs font-bold">${item.qty}</span>
+                        <button onclick="changeQty(${item.id},1)" class="w-5 h-5 rounded bg-gray-200 dark:bg-gray-700 text-xs font-black">+</button>
+                    </div>
+                </div>
+                <button onclick="removeFromCart(${item.id})" class="absolute top-2 right-2 text-gray-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash-can text-xs"></i></button>
+            </div>`;
+        }).join('');
+    }
+    document.getElementById('cartTotal').innerText = totalPrice + ' c.';
+
+    const cName = localStorage.getItem('profile_name') || '';
+    const cPhone = localStorage.getItem('profile_phone') || '';
+    const cAddr = localStorage.getItem('delivery_address') || '';
+    
+    document.getElementById('checkoutClientName').innerText = cName || 'Не указан';
+    document.getElementById('checkoutClientPhone').innerText = cPhone || 'Не указан';
+    document.getElementById('checkoutAddressLabel').innerText = cAddr || 'Не выбран';
+}
+
+// ========== ОФОРМЛЕНИЕ В WHATSAPP ==========
+function checkoutWhatsApp(){
+    if(cart.length===0) return showToast(translations[currentLang].empty_cart,'error');
+    
+    const name = localStorage.getItem('profile_name') || '';
+    const phone = localStorage.getItem('profile_phone') || '';
+    const address = localStorage.getItem('delivery_address') || '';
+
+    if(!name || !phone) {
+        showToast('Пожалуйста, укажите Имя и Телефон в профиле!', 'error');
+        return;
+    }
+
+    let text = '*🛒 НОВЫЙ ЗАКАЗ | БАХОР МЕБЕЛ*\n━━━━━━━━━━━━━━━━━\n*📦 СОСТАВ ЗАКАЗА:*\n\n';
+    let total = 0;
+    cart.forEach((item,i)=>{
+        const sum = item.price * item.qty;
+        total += sum;
+        text += `${i+1}. *${item.name}*\n   Количество: ${item.qty} × ${item.price} с.\n   Сумма: ${sum} с.\n\n`;
+    });
+    text += `━━━━━━━━━━━━━━━━━\n*💰 ИТОГО: ${total} с.*\n\n`;
+    text += `👤 Имя клиента: ${name}\n`;
+    text += `📞 Телефон: ${phone}\n`;
+    if(address) text += `📍 Адрес доставки: ${address}\n`;
+    
+    text += '\n✅ заказ подтвержден.';
+    window.open(`https://wa.me/992939275555?text=${encodeURIComponent(text)}`, '_blank');
+    showToast('Заказ сформирован! Открываем WhatsApp...');
+}
+
+// ========== ПОДЕЛИТЬСЯ ТОВАРОМ (С КАРТИНКАМИ) ==========
+function openShareModal() {
+    if(!currentDetailProductId) return;
+    document.getElementById('shareModal').classList.add('modal-open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('modal-open');
+    document.body.style.overflow = '';
+}
+
+async function shareProduct(platform) {
+    const product = products.find(p => p.id === currentDetailProductId);
+    if(!product) return;
+
+    const baseUrl = window.location.origin + window.location.pathname;
+    const productUrl = `${baseUrl}?product=${product.id}`;
+    
+    // Красивый текст для сообщения
+    const textMessage = `✨ *${product.name}*\n\n💰 Цена: *${product.price} c.*\n📝 ${product.description || 'Отличный выбор!'}\n\n🛒 Купить в BAHOR MEBEL:\n${productUrl}`;
+
+    // Пытаемся использовать Web Share API (отправка реальных картинок на телефоне)
+    if (navigator.share && navigator.canShare) {
+        try {
+            const filesArray = [];
+            const imgs = getProductImages(product).slice(0, 3); // Берем до 3 картинок
+
+            for (let imgPath of imgs) {
+                try {
+                    const response = await fetch(imgPath);
+                    const blob = await response.blob();
+                    const file = new File([blob], imgPath.split('/').pop(), { type: blob.type });
+                    filesArray.push(file);
+                } catch (e) {
+                    console.warn("Не удалось загрузить картинку для отправки:", imgPath);
+                }
+            }
+
+            if (filesArray.length > 0 && navigator.canShare({ files: filesArray })) {
+                await navigator.share({
+                    files: filesArray,
+                    title: product.name,
+                    text: textMessage,
+                });
+                closeShareModal();
+                return; // Успешно поделились с картинками
+            }
+        } catch (error) {
+            console.log('Ошибка Web Share, переключаемся на fallback (ссылки)', error);
+        }
+    }
+
+    // Fallback для ПК (отправка текста и прямых ссылок на фото)
+    // Так как мессенджеры не поддерживают прикрепление файлов через URL, 
+    // мы добавим ссылки на картинки в текст сообщения.
+    const imgLinks = getProductImages(product).slice(0, 3).map((img, i) => {
+         // Делаем ссылку абсолютной, чтобы она открывалась у получателя
+         const absoluteImgUrl = img.startsWith('http') ? img : `${window.location.origin}/${img}`;
+         return `Фото ${i+1}: ${absoluteImgUrl}`;
+    }).join('\n');
+
+    const fallbackText = `✨ *${product.name}*\n\n💰 Цена: *${product.price} c.*\n📝 ${product.description || 'Отличный выбор!'}\n\n🖼 Смотреть фото:\n${imgLinks}\n\n🛒 Купить в BAHOR MEBEL:\n${productUrl}`;
+
+    if (platform === 'wa') {
+        window.open(`https://wa.me/?text=${encodeURIComponent(fallbackText)}`, '_blank');
+    } else if (platform === 'tg') {
+        const tgUrl = `https://t.me/share/url?url=${encodeURIComponent(productUrl)}&text=${encodeURIComponent(`✨ *${product.name}*\n💰 Цена: ${product.price} c.\n📝 ${product.description || ''}\n\n🖼 Фото:\n${imgLinks}`)}`;
+        window.open(tgUrl, '_blank');
+    }
+    
+    closeShareModal();
+}
+
+function copyShareLink() {
+    const product = products.find(p => p.id === currentDetailProductId);
+    if(!product) return;
+    const productUrl = `${window.location.origin + window.location.pathname}?product=${product.id}`;
+    navigator.clipboard.writeText(productUrl).then(() => {
+        showToast('Ссылка скопирована!');
+        closeShareModal();
+    }).catch(() => {
+        showToast('Ошибка при копировании', 'error');
+    });
+}
+
+// ========== ТЕМА И ЯЗЫК ==========
+const html = document.documentElement;
+if(localStorage.getItem('theme')==='dark') html.classList.add('dark');
+else { html.classList.remove('dark'); if(!localStorage.getItem('theme')) localStorage.setItem('theme','light'); }
+
+document.getElementById('profileThemeToggle').addEventListener('click', ()=>{
+    if(html.classList.contains('dark')){ html.classList.remove('dark'); localStorage.setItem('theme','light'); }
+    else { html.classList.add('dark'); localStorage.setItem('theme','dark'); }
+});
+document.getElementById('profileLangSelect').addEventListener('change', (e)=>applyLanguage(e.target.value));
+
+function applyLanguage(lang){
+    currentLang = lang;
+    localStorage.setItem('site_lang', lang);
+    const sel = document.getElementById('profileLangSelect');
+    if(sel) sel.value = lang;
+    if(!document.getElementById('view-catalog-categories').classList.contains('hidden')) renderCategories();
+    if(!document.getElementById('view-home').classList.contains('hidden')) renderProducts(shuffle(products),'homeProductGrid');
+}
+
+// ========== ПРОФИЛЬ ==========
+function loadProfile(){
+    const name = localStorage.getItem('profile_name') || '';
+    const avatar = localStorage.getItem('profile_avatar') || '';
+    const phone = localStorage.getItem('profile_phone') || '';
+    
+    document.getElementById('profileName').value = name;
+    document.getElementById('profilePhoneInput').value = phone; 
+    document.getElementById('profileAvatar').src = avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(name||'Б')}&background=064e3b&color=fbbf24&size=200&bold=true`;
+    
+    const addr = localStorage.getItem('delivery_address') || '';
+    document.getElementById('deliveryPreview').innerText = addr || 'Не выбран';
+}
+function saveProfile(){
+    const name = document.getElementById('profileName').value.trim();
+    const phone = document.getElementById('profilePhoneInput').value.trim(); 
+    
+    localStorage.setItem('profile_name', name);
+    localStorage.setItem('profile_phone', phone);
+    
+    if(name || phone) showToast('Данные профиля сохранены!');
+    updateCartUI(); 
+}
+function handleAvatarChange(event){
+    const file = event.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = (e)=>{
+        document.getElementById('profileAvatar').src = e.target.result;
+        localStorage.setItem('profile_avatar', e.target.result);
+        showToast('Аватар обновлён!');
+    };
+    reader.readAsDataURL(file);
+}
+document.getElementById('profileName').addEventListener('blur', saveProfile);
+document.getElementById('profilePhoneInput').addEventListener('blur', saveProfile);
+
+// ========== ДОСТАВКА ==========
+function loadDeliveryForm(){
+    document.getElementById('addrCity').value = localStorage.getItem('addr_city') || '';
+    document.getElementById('addrStreet').value = localStorage.getItem('addr_street') || '';
+    const addr = localStorage.getItem('delivery_address') || '';
+    document.getElementById('savedAddressLabel').innerText = addr ? `Текущий адрес: ${addr}` : '';
+}
+function saveDelivery(){
+    const city = document.getElementById('addrCity').value.trim();
+    const street = document.getElementById('addrStreet').value.trim();
+    if(!city || !street){ showToast('Заполните город и улицу','error'); return; }
+    localStorage.setItem('addr_city', city);
+    localStorage.setItem('addr_street', street);
+    localStorage.setItem('delivery_address', `${city}, ${street}`);
+    
+    document.getElementById('savedAddressLabel').innerText = `Текущий адрес: ${city}, ${street}`;
+    document.getElementById('deliveryPreview').innerText = `${city}, ${street}`;
+    updateCartUI(); 
+    showToast('Адрес доставки сохранён!');
+}
+
+// ========== HERO-СЛАЙДЕР ==========
+function buildHeroDots(){
+    const dots = document.getElementById('heroDots');
+    dots.innerHTML = '';
+    for(let i=0;i<3;i++){
+        const d = document.createElement('button');
+        d.className = 'dot h-1.5 rounded-full ' + (i===0?'active':'bg-white/50 w-1.5');
+        d.onclick = ()=>{ heroIndex=i; updateHero(); };
+        dots.appendChild(d);
+    }
+}
+function updateHero(){
+    document.querySelectorAll('.hero-slide').forEach((s,i)=>s.classList.toggle('active', i===heroIndex));
+    document.querySelectorAll('#heroDots .dot').forEach((d,i)=>{
+        d.className = 'dot h-1.5 rounded-full ' + (i===heroIndex?'active bg-brand-gold w-4':'bg-white/50 w-1.5');
+    });
+}
+function changeHeroSlide(dir){
+    heroIndex = (heroIndex + dir + 3) % 3;
+    updateHero();
+    restartHeroInterval();
+}
+function restartHeroInterval(){
+    if(heroInterval) clearInterval(heroInterval);
+    heroInterval = setInterval(()=>{ heroIndex = (heroIndex + 1) % 3; updateHero(); }, 5000);
+}
+
+// ========== СТАРТ ==========
+window.addEventListener('DOMContentLoaded', ()=>{
+    history.replaceState({ view:'home', depth:0, scrollY:0 }, '');
+
+    applyLanguage(currentLang);
+    buildHeroDots();
+    restartHeroInterval();
+
+    const splash = document.getElementById('splashScreen');
+    const progress = document.getElementById('splashProgress');
+    setTimeout(()=>{ progress.style.width='100%'; }, 100);
+    setTimeout(()=>{ splash.style.opacity='0'; setTimeout(()=>splash.style.display='none',500); }, 2800);
+
+    bindSearch();
+    loadProfile();
+
+    document.getElementById('view-home').classList.remove('hidden');
+    renderViewContent('home');
+    updateCartUI();
+
+    // Проверка прямых ссылок (Deep Link) при загрузке
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('product');
+    if(productId && products.find(p => p.id == productId)) {
+        setTimeout(() => {
+            openProductDetails(parseInt(productId));
+        }, 500); 
+    }
 });
 </script>
 </body>
