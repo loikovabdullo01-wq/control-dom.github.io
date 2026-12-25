@@ -1,1882 +1,1325 @@
 <!DOCTYPE html>
-<html lang="ru" class="dark">
+<html lang="tg">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Хисрав Сохтмон</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1f9d55">
+<title>JAIHUN MARKET</title>
+<link rel="icon" href="oo.png" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="oo.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JAIHUN MARKET">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1f9d55;--primary-light:#27b365;--bg-body:#F3F6F3;--bg-card:#fff;--text-main:#12201a;--text-muted:#6B7280;--border:#E2EAE4;--danger:#e5484d;--danger-bg:#FEE2E2;--shadow:0 4px 6px -1px rgba(18,50,30,.05),0 2px 4px -1px rgba(18,50,30,.03);--radius:20px;--radius-sm:12px;--nav-height:68px;--header-height:122px}
+[data-theme=dark]{--bg-body:#0f1712;--bg-card:#1a241e;--text-main:#e2eae4;--text-muted:#8d9c93;--border:#2a3b30;--danger-bg:#7F1D1D;--shadow:0 4px 6px -1px rgba(0,0,0,.3)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:'Manrope',sans-serif}
+body{background:var(--bg-body);color:var(--text-main);overflow:hidden;transition:background .3s,color .3s}
+button{font-family:inherit}
+#app{max-width:480px;margin:0 auto;height:100vh;height:100dvh;background:var(--bg-body);position:relative;display:flex;flex-direction:column;box-shadow:0 0 20px rgba(0,0,0,.1);overflow:hidden}
+header{background:var(--bg-card);padding:10px 16px 12px;position:fixed;top:0;width:100%;max-width:480px;z-index:100;border-bottom:1px solid var(--border)}
+.header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.logo-container{display:flex;align-items:center;gap:7px;cursor:pointer}
+.logo-img{width:32px;height:32px;border-radius:9px;object-fit:cover;box-shadow:0 2px 6px rgba(31,157,85,.25)}
+.logo-text{font-family:'Sora','Manrope',sans-serif;font-weight:800;font-size:13px;letter-spacing:-.02em;line-height:1;text-transform:uppercase;background:linear-gradient(90deg,#0d5e33,#27b365);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.logo-text span{display:block;font-family:'Manrope',sans-serif;font-size:7px;font-weight:800;letter-spacing:.16em;margin-top:4px;-webkit-text-fill-color:var(--text-muted);color:var(--text-muted)}
+[data-theme=dark] .logo-text{background:linear-gradient(90deg,#3ddc84,#9af0c0);-webkit-background-clip:text;background-clip:text}
+.header-actions{display:flex;gap:6px;align-items:center}
+.icon-btn{background:none;border:none;color:var(--text-main);cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;transition:background .2s,transform .15s}
+.icon-btn:active{background:var(--border);transform:scale(.95)}
+.icon-btn svg{width:20px;height:20px}
+.lang-btn{background:var(--bg-body);border:1px solid var(--border);color:var(--primary);font-size:11px;font-weight:800;padding:5px 8px;border-radius:8px;cursor:pointer}
+.badge{position:absolute;top:-2px;right:-2px;background:var(--danger);color:#fff;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:none;align-items:center;justify-content:center;border:2px solid var(--bg-card);padding:0 3px}
+.search-bar{display:flex;align-items:center;background:var(--bg-body);border-radius:var(--radius-sm);padding:8px 12px;gap:8px;border:1px solid var(--border)}
+.search-bar input{border:none;background:transparent;flex:1;color:var(--text-main);font-size:14px;outline:none;min-width:0}
+.search-bar>svg{color:var(--text-muted);width:20px;height:20px}
+#s-clear{display:none;border:0;background:var(--border);color:var(--text-muted);width:20px;height:20px;border-radius:50%;font-size:14px;line-height:1;cursor:pointer}
+main{flex:1;overflow-y:auto;padding-top:var(--header-height);padding-bottom:calc(var(--nav-height) + 84px);scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.page{display:none;padding:16px;animation:fadeIn .3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}
+.section-title h2{font-size:18px;font-weight:800}
+.section-title a{font-size:13px;color:var(--primary);font-weight:700;cursor:pointer;text-decoration:none}
 
-<link rel="apple-touch-icon" sizes="180x180" href="logo.jpg">
-<link rel="icon" type="image/png" sizes="192x192" href="logo.jpg">
-<link rel="icon" type="image/png" sizes="512x512" href="logo.jpg">
-<link rel="icon" type="image/png" sizes="32x32" href="logo.jpg">
-<link rel="icon" type="image/png" sizes="16x16" href="logo.jpg">
-<link rel="shortcut icon" href="logo.jpg">
+/* БАННЕР */
+.banner-slider{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 6px;margin:0 -2px}
+.banner-slider::-webkit-scrollbar{display:none}
+.banner{min-width:100%;scroll-snap-align:start;overflow:hidden;position:relative;border-radius:22px;background:var(--bg-card);box-shadow:0 10px 25px -5px rgba(18,50,30,.12),0 4px 10px -4px rgba(18,50,30,.06);border:1px solid var(--border);cursor:pointer;padding:0;height:172px;display:block}
+.banner img{width:100%;height:100%;display:block;border-radius:22px;object-fit:cover;object-position:center;user-select:none;pointer-events:none}
+.banner:active{transform:scale(.985)}
+.dots{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px}
+.dots i{width:7px;height:7px;border-radius:10px;background:var(--border);transition:all .3s ease}
+.dots i.on{width:24px;background:linear-gradient(90deg,var(--primary),var(--primary-light))}
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: { 500: '#38bdf8', 600: '#0ea5e9' },
-            base: { bg: '#080c14', card: '#0f1624' }
-          }
-        }
-      }
-    }
-  </script>
+/* КАТЕГОРИИ (Главная) */
+.categories-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px;margin-top:12px}
+.category-item{display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;padding:4px 2px;border-radius:14px;transition:transform .15s}
+.category-item:active{transform:scale(.94)}
+.category-icon{
+  width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 30% 18%, rgba(255,255,255,.98), rgba(255,255,255,0) 42%),
+    linear-gradient(145deg,#F7FFF9 0%,#E3F8EC 48%,#C9EFD9 100%);
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.96),
+    inset 0 -3px 6px rgba(20,110,60,.08),
+    0 9px 18px -7px rgba(20,110,60,.32),
+    0 2px 6px rgba(20,110,60,.10);
+  transition:transform .2s,box-shadow .2s;
+}
+.category-icon:before{content:"";position:absolute;inset:1px;border-radius:17px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,0) 46%);pointer-events:none;z-index:0}
+.category-item:active .category-icon{transform:scale(.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 10px -4px rgba(20,110,60,.28)}
+.category-icon svg{width:38px;height:38px;display:block;position:relative;z-index:1;filter:drop-shadow(0 3px 4px rgba(20,90,50,.18))}
+.category-item span{font-size:11px;text-align:center;font-weight:700;line-height:1.25;color:var(--text-main);min-height:26px}
+.cat-b1,.cat-b2,.cat-g1,.cat-mk,.cat-sw,.cat-ch{
+  background:
+    radial-gradient(circle at 30% 18%, rgba(255,255,255,.98), rgba(255,255,255,0) 42%),
+    linear-gradient(145deg,#F7FFF9 0%,#E3F8EC 48%,#C9EFD9 100%);
+}
+[data-theme=dark] .category-icon{
+  background:
+    radial-gradient(circle at 30% 18%, rgba(88,190,130,.32), rgba(88,190,130,0) 46%),
+    linear-gradient(145deg,#1C3B2A 0%,#143023 55%,#0F251A 100%);
+  border-color:rgba(255,255,255,.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.10),
+    inset 0 -3px 8px rgba(0,0,0,.22),
+    0 8px 18px -7px rgba(0,0,0,.55);
+}
+[data-theme=dark] .cat-b1,[data-theme=dark] .cat-b2,[data-theme=dark] .cat-g1,[data-theme=dark] .cat-mk,[data-theme=dark] .cat-sw,[data-theme=dark] .cat-ch{
+  background:
+    radial-gradient(circle at 30% 18%, rgba(88,190,130,.32), rgba(88,190,130,0) 46%),
+    linear-gradient(145deg,#1C3B2A 0%,#143023 55%,#0F251A 100%);
+}
 
-  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+/* ===== КРУТОЙ КАТАЛОГ (только категории с иконками) ===== */
+.catalog-hero-title{font-size:20px;font-weight:800;margin:2px 0 4px}
+.catalog-hero-sub{font-size:13px;color:var(--text-muted);font-weight:600;margin-bottom:14px}
+.catalog-cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cat-card{
+  background:var(--bg-card);
+  border-radius:18px;
+  padding:14px;
+  box-shadow:var(--shadow);
+  border:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.cat-card:active{transform:scale(.97)}
+.cat-card:before{
+  content:"";position:absolute;top:-24px;right:-24px;width:86px;height:86px;border-radius:50%;
+  background:radial-gradient(circle,rgba(31,157,85,.13),rgba(31,157,85,0) 70%);
+  pointer-events:none;
+}
+.cat-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.cat-card-icon{
+  width:64px;height:64px;border-radius:19px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;flex-shrink:0;
+  background:
+    radial-gradient(circle at 30% 18%, rgba(255,255,255,.98), rgba(255,255,255,0) 42%),
+    linear-gradient(145deg,#F7FFF9 0%,#E3F8EC 48%,#C9EFD9 100%);
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.96),
+    inset 0 -3px 6px rgba(20,110,60,.08),
+    0 9px 18px -7px rgba(20,110,60,.32);
+}
+.cat-card-icon svg{width:44px;height:44px;display:block;position:relative;z-index:1;filter:drop-shadow(0 3px 4px rgba(20,90,50,.18))}
+[data-theme=dark] .cat-card-icon{
+  background:
+    radial-gradient(circle at 30% 18%, rgba(88,190,130,.32), rgba(88,190,130,0) 46%),
+    linear-gradient(145deg,#1C3B2A 0%,#143023 55%,#0F251A 100%);
+  border-color:rgba(255,255,255,.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 18px -7px rgba(0,0,0,.55);
+}
+.cat-card-arrow{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--bg-body);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--primary);font-size:15px;font-weight:800;
+  flex-shrink:0;
+}
+.cat-card-name{font-size:14px;font-weight:800;line-height:1.25;color:var(--text-main)}
+.cat-card-count{font-size:11px;font-weight:700;color:var(--text-muted);margin-top:2px}
+.cat-card-all{
+  grid-column:span 2;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  background:linear-gradient(135deg,#14783f 0%,#1f9d55 55%,#27b365 100%);
+  color:#fff;
+  border:none;
+}
+.cat-card-all .cat-card-icon{
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.32);
+  box-shadow:none;
+  width:56px;height:56px;border-radius:16px;
+}
+.cat-card-all .cat-card-icon svg{width:36px;height:36px;color:#fff;filter:none}
+.cat-card-all .cat-card-name{color:#fff;font-size:16px}
+.cat-card-all .cat-card-count{color:rgba(255,255,255,.82)}
+.cat-card-all .cat-card-arrow{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3);color:#fff}
+.cat-card-all-wrap{display:flex;align-items:center;gap:12px}
 
-  <script>
-    (function () {
-      try {
-        var th = localStorage.getItem('theme') || 'dark';
-        document.documentElement.classList.toggle('dark', th === 'dark');
-        var lg = localStorage.getItem('language') || 'ru';
-        document.documentElement.setAttribute('lang', lg === 'tj' ? 'tg' : 'ru');
-      } catch (e) {}
-    })();
-  </script>
+/* ===== СТРАНИЦА КАТЕГОРИИ ===== */
+.cat-page-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.back-btn{background:var(--bg-card);border:1px solid var(--border);width:40px;height:40px;border-radius:12px;flex-shrink:0}
+.cat-page-ico{
+  width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  background:
+    radial-gradient(circle at 30% 18%, rgba(255,255,255,.98), rgba(255,255,255,0) 42%),
+    linear-gradient(145deg,#F7FFF9 0%,#E3F8EC 48%,#C9EFD9 100%);
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:0 6px 14px -6px rgba(20,110,60,.28);
+}
+.cat-page-ico svg{width:34px;height:34px}
+[data-theme=dark] .cat-page-ico{
+  background:
+    radial-gradient(circle at 30% 18%, rgba(88,190,130,.32), rgba(88,190,130,0) 46%),
+    linear-gradient(145deg,#1C3B2A 0%,#143023 55%,#0F251A 100%);
+  border-color:rgba(255,255,255,.08);
+}
+.cat-page-head-info{flex:1;min-width:0}
+.cat-page-head-info h2{font-size:18px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-page-head-info span{font-size:12px;font-weight:700;color:var(--text-muted)}
 
-  <style>
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #080c14; }
-    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 8px; }
-    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+/* КАРТОЧКИ ТОВАРОВ */
+.product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.product-card{background:var(--bg-card);border-radius:18px;padding:10px;box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column;cursor:pointer;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.product-card:active{transform:scale(.98)}
+.product-img-container{
+  width:100%;
+  aspect-ratio:1/1.06;
+  border-radius:14px;
+  background:#f2f2f2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:10px;
+  overflow:hidden;
+  padding:0;
+  border:1px solid var(--border);
+  position:relative;
+}
+[data-theme=dark] .product-img-container{background:#f2f2f2}
+.product-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  transform:scale(1.12);
+  display:block;
+}
+.product-img.emoji{font-size:64px;display:flex;align-items:center;justify-content:center;transform:none;background:#f7faf8}
+.fav-btn{position:absolute;top:16px;right:16px;background:var(--bg-card);border:none;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);color:var(--text-muted);z-index:2}
+.fav-btn.active{color:var(--danger)}
+.fav-btn svg{width:16px;height:16px}
+.disc-badge{position:absolute;top:14px;left:14px;background:var(--danger);color:#fff;font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px;z-index:2}
+.product-price{font-weight:800;font-size:15px;color:var(--primary);margin-top:4px}
+.product-price s{font-size:12px;color:var(--text-muted);margin-left:4px;font-weight:600}
+.product-name{font-size:13px;font-weight:700;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:36px;line-height:1.3}
+.product-dosage{font-size:11px;color:var(--text-muted);margin-bottom:8px;font-weight:600}
+.card-act{margin-top:auto}
+.add-btn{background:var(--primary);color:#fff;border:none;border-radius:var(--radius-sm);padding:9px;font-size:13px;font-weight:700;cursor:pointer;width:100%}
+.add-btn:active{background:var(--primary-light);transform:scale(.96)}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:var(--primary);color:#fff;border-radius:var(--radius-sm);padding:3px}
+.stepper button{width:34px;height:30px;border:0;border-radius:9px;background:rgba(255,255,255,.2);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+.stepper b{font-size:14px}
 
-    .apt-square {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 52px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      background: #1e293b;
-      gap: 2px;
-    }
-    .status-free.apt-square { border-color: #475569; background: rgba(30, 41, 59, 0.5); color: #94a3b8; }
-    .status-free.apt-square:hover { background: rgba(51, 65, 85, 0.7); border-color: #64748b; color: #cbd5e1; }
-    .status-inst.apt-square { border-color: #f59e0b; background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
-    .status-inst.apt-square:hover { background: rgba(245, 158, 11, 0.25); border-color: #fbbf24; }
-    .status-sold.apt-square { border-color: #10b981; background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
-    .status-sold.apt-square:hover { background: rgba(16, 185, 129, 0.25); border-color: #34d399; }
+.catalog-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.catalog-tabs::-webkit-scrollbar{display:none}
+.tab-btn{white-space:nowrap;background:var(--bg-card);border:1px solid var(--border);color:var(--text-main);padding:8px 16px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.filter-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;font-weight:600;color:var(--text-muted)}
+#sort-sel{border:1px solid var(--border);background:var(--bg-card);color:var(--text-main);border-radius:10px;padding:6px 8px;font-size:12px;font-weight:700;outline:none}
+.empty-msg{grid-column:span 2;text-align:center;color:var(--text-muted);padding:30px;font-weight:700}
 
-    .apt-square:hover {
-      transform: translateY(-2px) scale(1.05);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-      z-index: 10;
-    }
-    .apt-sq-svg { width: 18px; height: 18px; }
-    .apt-sq-number { font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: -0.5px; }
+.detail-img{
+  width:100%;
+  height:340px;
+  object-fit:cover;
+  object-position:center;
+  background:#f2f2f2;
+  border-radius:var(--radius);
+  margin-bottom:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:100px;
+  padding:0;
+  border:1px solid var(--border);
+  overflow:hidden;
+}
+img.detail-img{object-fit:cover}
+[data-theme=dark] .detail-img{background:#f2f2f2}
+.detail-title{font-size:22px;font-weight:800;margin-bottom:4px}
+.detail-sub{font-size:13px;color:var(--text-muted);margin-bottom:12px;font-weight:600}
+.detail-price-row{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.detail-price{font-size:24px;font-weight:800;color:var(--primary)}
+.detail-price-row s{font-size:16px;color:var(--text-muted);font-weight:600}
+.stock-info{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--primary);margin-bottom:18px;font-weight:700}
+.detail-actions{display:flex;gap:10px;margin-bottom:8px}
+.detail-actions .card-act{flex:1}
+.detail-actions .add-btn,.detail-actions .stepper{height:48px;font-size:15px}
+.detail-actions .stepper button{height:40px}
+.detail-actions .icon-btn{width:48px;height:48px;border-radius:14px;background:var(--bg-card);border:1px solid var(--border)}
+.dfav.active{color:var(--danger)}
 
-    .apt-tooltip {
-      position: absolute;
-      bottom: 115%;
-      left: 50%;
-      transform: translateX(-50%) translateY(10px);
-      background: #0f1624;
-      border: 1px solid #334155;
-      color: #e2e8f0;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 11px;
-      white-space: nowrap;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.2s ease;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-      pointer-events: none;
-      z-index: 50;
-    }
-    .apt-square:hover .apt-tooltip { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.cart-item{display:flex;gap:12px;background:var(--bg-card);padding:12px;border-radius:var(--radius);margin-bottom:12px;box-shadow:var(--shadow)}
+.cart-item-img{width:64px;height:64px;object-fit:cover;object-position:center;transform:scale(1.04);border-radius:var(--radius-sm);background:#f2f2f2;padding:0;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0;overflow:hidden}
+[data-theme=dark] .cart-item-img{background:#f2f2f2}
+.cart-item-info{flex:1}
+.cart-item-title{font-size:14px;font-weight:700;margin-bottom:4px}
+.cart-item-price{font-size:15px;font-weight:800;color:var(--primary)}
+.cart-item-actions{display:flex;align-items:center;gap:12px;margin-top:8px}
+.qty-control{display:flex;align-items:center;background:var(--bg-body);border-radius:20px;padding:2px}
+.qty-btn{width:28px;height:28px;border-radius:50%;border:none;background:var(--bg-card);color:var(--text-main);font-size:18px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.qty-val{width:30px;text-align:center;font-size:14px;font-weight:700}
+.remove-btn{background:none;border:none;color:var(--danger);cursor:pointer;margin-left:auto}
+.remove-btn svg{width:18px;height:18px}
+#free-bar{background:var(--bg-card);border-radius:var(--radius-sm);padding:12px;margin-bottom:12px;box-shadow:var(--shadow)}
+.fb-t{font-size:13px;font-weight:700;margin-bottom:8px}.fb-t.ok{color:var(--primary)}
+.fb-track{height:6px;background:var(--border);border-radius:6px;overflow:hidden}
+.fb-track i{display:block;height:100%;background:var(--primary);border-radius:6px;transition:width .4s}
+.cart-summary{background:var(--bg-card);padding:16px;border-radius:var(--radius);margin-top:16px;box-shadow:var(--shadow)}
+.summary-row{display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px;font-weight:600;color:var(--text-muted)}
+.summary-row.total{font-size:18px;font-weight:800;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);color:var(--primary)}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:12px;color:var(--text-muted);margin-bottom:4px;font-weight:700}
+.form-group input{width:100%;padding:12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-card);color:var(--text-main);font-size:14px;font-weight:600;outline:none}
+.form-group input:focus{border-color:var(--primary)}
+.checkout-buttons{display:flex;gap:10px;margin-top:16px}
+.btn-checkout{flex:1;padding:14px;border-radius:var(--radius-sm);font-size:15px;font-weight:800;color:#fff;border:none;cursor:pointer}
+.btn-wa{background:#25D366}.btn-tg{background:#0088cc}
+.empty-state{display:flex;flex-direction:column;align-items:center;padding:40px 20px;text-align:center}
+.empty-state .big{font-size:64px;margin-bottom:12px}
+.empty-state h3{font-size:18px;margin-bottom:8px;font-weight:800}
+.empty-state p{font-size:14px;color:var(--text-muted);margin-bottom:20px;font-weight:600}
+.empty-state button{background:var(--primary);color:#fff;border:none;padding:10px 24px;border-radius:20px;font-weight:700;cursor:pointer}
+.profile-header{display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-top:10px}
+.avatar-container{position:relative;cursor:pointer}
+.avatar{width:70px;height:70px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;font-weight:800;box-shadow:0 4px 10px rgba(31,157,85,.3);overflow:hidden;border:2px solid var(--bg-card)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.edit-avatar-icon{position:absolute;bottom:0;right:0;background:var(--bg-card);border:1px solid var(--border);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px}
+.profile-info{flex:1;cursor:pointer}
+.profile-info h3{font-size:18px;margin-bottom:4px;font-weight:800}
+.profile-info p{font-size:13px;color:var(--text-muted);font-weight:600}
+.menu-list{background:var(--bg-card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:16px}
+.menu-item{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid var(--border);cursor:pointer}
+.menu-item:last-child{border-bottom:none}
+.menu-item:active{background:var(--bg-body)}
+.menu-icon{width:36px;height:36px;border-radius:10px;background:var(--bg-body);display:flex;align-items:center;justify-content:center;margin-right:14px;font-size:18px}
+.menu-text{flex:1;font-size:15px;font-weight:700}
+.menu-arrow{color:var(--text-muted);font-weight:800}
+.switch{position:relative;display:inline-block;width:44px;height:24px}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;inset:0;background:#ccc;transition:.4s;border-radius:24px}
+.slider:before{position:absolute;content:"";height:18px;width:18px;left:3px;bottom:3px;background:#fff;transition:.4s;border-radius:50%}
+input:checked+.slider{background:var(--primary)}
+input:checked+.slider:before{transform:translateX(20px)}
+nav.bottom-nav{position:fixed;bottom:0;width:100%;max-width:480px;height:calc(var(--nav-height) + env(safe-area-inset-bottom));background:var(--bg-card);border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;z-index:100;padding-bottom:env(safe-area-inset-bottom)}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text-muted);font-size:10px;font-weight:700;cursor:pointer;width:20%;position:relative}
+.nav-item svg{width:24px;height:24px}
+.nav-item.active{color:var(--primary)}
+.nav-badge{position:absolute;top:-4px;right:22%;background:var(--danger);color:#fff;font-size:9px;font-weight:800;min-width:16px;height:16px;border-radius:8px;display:none;align-items:center;justify-content:center;padding:0 4px}
+#cart-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-height) + 10px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:456px;background:linear-gradient(90deg,#14783f,#1f9d55);color:#fff;border-radius:16px;padding:12px 16px;display:none;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;z-index:90;box-shadow:0 8px 20px rgba(31,157,85,.35);cursor:pointer}
+#to-top{position:fixed;right:14px;bottom:calc(var(--nav-height) + 80px);width:40px;height:40px;border-radius:50%;border:0;background:var(--bg-card);color:var(--primary);box-shadow:0 4px 12px rgba(0,0,0,.18);font-size:18px;font-weight:800;display:none;z-index:90;cursor:pointer}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:2000;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal-content{background:var(--bg-card);width:90%;max-width:340px;border-radius:var(--radius);padding:24px;text-align:center;transform:scale(.9);transition:transform .3s}
+.modal-overlay.active .modal-content{transform:scale(1)}
+.modal-title{font-size:18px;font-weight:800;margin-bottom:12px}
+.modal-text{font-size:14px;color:var(--text-muted);margin-bottom:20px;line-height:1.5;max-height:50vh;overflow-y:auto}
+.modal-input{width:100%;padding:12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-body);color:var(--text-main);font-size:15px;font-weight:600;margin-bottom:16px;outline:none}
+.modal-actions{display:flex;gap:10px}
+.modal-btn{flex:1;padding:12px;border-radius:var(--radius-sm);font-size:14px;font-weight:700;cursor:pointer;border:none}
+.modal-btn.primary{background:var(--primary);color:#fff}
+.modal-btn.secondary{background:var(--bg-body);color:var(--text-main)}
+.order-row{text-align:left;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--text-main)}
+.order-row b{color:var(--primary)}
+.toast{z-index:6000!important;position:fixed;bottom:150px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text-main);color:var(--bg-body);padding:10px 20px;border-radius:20px;font-size:13px;font-weight:700;opacity:0;transition:all .3s;z-index:2500;pointer-events:none;max-width:90%;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.skeleton{background:linear-gradient(90deg,var(--border) 25%,var(--bg-card) 50%,var(--border) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;height:220px;border-radius:var(--radius)}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.hidden{display:none!important}
+#splash{position:fixed;inset:0;z-index:5000;background:linear-gradient(160deg,#0d5e33,#1f9d55 60%,#27b365);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .5s,visibility .5s}
+#splash.hide{opacity:0;visibility:hidden}
+.sp-logo{width:92px;height:92px;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.25);animation:pop .8s ease both}
+.sp-logo img{width:100%;height:100%;object-fit:cover}
+.sp-name{font-family:'Sora','Manrope',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;margin-top:22px;animation:fadeIn .8s .2s ease both}
+.sp-sub{font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;opacity:.75;margin-top:8px;animation:fadeIn .8s .3s ease both}
+.sp-bar{width:140px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);margin-top:34px;overflow:hidden}
+.sp-bar i{display:block;height:100%;width:0;background:#fff;border-radius:4px;animation:load 1.7s ease-in-out forwards}
+@keyframes load{to{width:100%}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+#welcome{position:fixed;inset:0;z-index:4000;background:var(--bg-body);display:none;overflow-y:auto}
+#welcome.show{display:block;animation:fadeIn .4s ease}
+.w-wrap{max-width:480px;margin:0 auto;min-height:100%;padding:28px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center}
+.w-top{display:flex;justify-content:flex-end;margin-bottom:10px}
+.w-ico{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--primary),var(--primary-light));display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:16px;box-shadow:0 8px 20px rgba(31,157,85,.3)}
+.w-wrap h1{font-size:24px;font-weight:800;margin-bottom:6px}
+.w-wrap>p{font-size:14px;color:var(--text-muted);font-weight:600;margin-bottom:22px;line-height:1.4}
+#w-err{min-height:18px;color:var(--danger);font-size:13px;font-weight:700;margin:2px 0 10px}
+.w-btn{width:100%;padding:15px;border:0;border-radius:var(--radius-sm);background:var(--primary);color:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(31,157,85,.3)}
+.w-btn:active{transform:scale(.98)}
 
-    #paymentsTableWrap::-webkit-scrollbar { width: 6px; height: 6px; }
-    #paymentsTableWrap::-webkit-scrollbar-track { background: #0f1624; }
-    #paymentsTableWrap::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
-
-    /* === ФИКС: первая строка матрицы оплат не прячется под шапкой === */
-    #paymentsTableWrap table {
-      border-collapse: separate;
-      border-spacing: 0;
-    }
-    #paymentsTableWrap thead th {
-      background-clip: padding-box;
-    }
-    #paymentsTableWrap tbody tr:first-child td {
-      border-top: 1px solid transparent;
-    }
-
-    @media (max-width: 640px) {
-      .modal-content {
-        position: fixed; left: 0; right: 0; bottom: 0; top: auto;
-        border-radius: 1.5rem 1.5rem 0 0; max-height: 92vh;
-        transform: translateY(100%); transition: transform .25s ease;
-      }
-      .modal-content.open { transform: translateY(0); }
-      .apt-square { height: 44px; border-radius: 6px; }
-      .apt-sq-svg { width: 14px; height: 14px; }
-      .apt-sq-number { font-size: 9px; }
-      .hide-on-mobile { display: none !important; }
-      .matrix-sticky-apt { left: 0 !important; min-width: 70px !important; }
-      .matrix-sticky-buyer { left: 70px !important; min-width: 110px !important; }
-    }
-
-    #loginScreen { transition: opacity .35s ease, visibility .35s ease; }
-    #loginScreen.hidden-login { opacity: 0; visibility: hidden; pointer-events: none; }
-
-    @keyframes shake {
-      0%,100% { transform: translateX(0); }
-      20% { transform: translateX(-6px); }
-      40% { transform: translateX(6px); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
-    }
-    .shake { animation: shake .4s ease; }
-
-    html:not(.dark) body { background-color: #eef2f7; color: #0f172a; }
-    html:not(.dark) [class*="bg-[#080c14]"] { background-color: #eef2f7 !important; }
-    html:not(.dark) [class*="bg-[#0f1624]"] { background-color: #ffffff !important; }
-    html:not(.dark) [class*="bg-[#080c14]/"] { background-color: #f1f5f9 !important; }
-    html:not(.dark) [class*="bg-[#0f1624]/"] { background-color: #f8fafc !important; }
-    html:not(.dark) [class*="border-slate-800"] { border-color: #dbe3ee !important; }
-    html:not(.dark) [class*="border-slate-700"] { border-color: #cbd5e1 !important; }
-    html:not(.dark) [class*="border-slate-600"] { border-color: #94a3b8 !important; }
-    html:not(.dark) [class*="divide-slate-800"] > * + * { border-color: #dbe3ee !important; }
-    html:not(.dark) [class*="text-slate-100"] { color: #0f172a !important; }
-    html:not(.dark) [class*="text-slate-200"] { color: #1e293b !important; }
-    html:not(.dark) [class*="text-slate-300"] { color: #334155 !important; }
-    html:not(.dark) [class*="text-slate-400"] { color: #475569 !important; }
-    html:not(.dark) [class*="text-slate-500"] { color: #64748b !important; }
-    html:not(.dark) [class*="text-slate-600"] { color: #94a3b8 !important; }
-    html:not(.dark) [class*="text-emerald-300"] { color: #047857 !important; }
-    html:not(.dark) [class*="text-emerald-400"] { color: #059669 !important; }
-    html:not(.dark) [class*="text-amber-300"] { color: #b45309 !important; }
-    html:not(.dark) [class*="text-amber-400"] { color: #d97706 !important; }
-    html:not(.dark) [class*="text-rose-300"] { color: #be123c !important; }
-    html:not(.dark) [class*="hover:text-rose-400"]:hover { color: #e11d48 !important; }
-    html:not(.dark) [class*="hover:bg-slate-800"]:hover { background-color: #e2e8f0 !important; }
-    html:not(.dark) [class*="hover:bg-slate-800/40"]:hover { background-color: rgba(148,163,184,.18) !important; }
-    html:not(.dark) [class*="bg-slate-100"] { background-color: #0f172a !important; }
-    html:not(.dark) [class*="text-slate-900"] { color: #f8fafc !important; }
-    html:not(.dark) [class*="border-slate-100"] { border-color: #0f172a !important; }
-    html:not(.dark) [class*="bg-slate-700/40"] { background-color: rgba(100,116,139,.15) !important; }
-    html:not(.dark) [class*="bg-slate-800/40"] { background-color: rgba(148,163,184,.15) !important; }
-
-    html:not(.dark) .status-free.apt-square { border-color: #cbd5e1; background: #f8fafc; color: #64748b; }
-    html:not(.dark) .status-free.apt-square:hover { background: #f1f5f9; border-color: #94a3b8; color: #475569; }
-    html:not(.dark) .status-inst.apt-square { border-color: #d97706; background: rgba(253, 230, 138, 0.5); color: #b45309; }
-    html:not(.dark) .status-inst.apt-square:hover { background: rgba(253, 230, 138, 0.8); border-color: #f59e0b; }
-    html:not(.dark) .status-sold.apt-square { border-color: #059669; background: rgba(167, 243, 208, 0.5); color: #047857; }
-    html:not(.dark) .status-sold.apt-square:hover { background: rgba(167, 243, 208, 0.8); border-color: #10b981; }
-    html:not(.dark) .apt-tooltip { background: #ffffff; border-color: #cbd5e1; color: #0f172a; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-
-    html:not(.dark) ::-webkit-scrollbar-track { background: #e2e8f0; }
-    html:not(.dark) ::-webkit-scrollbar-thumb { background: #cbd5e1; }
-    html:not(.dark) ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-    html:not(.dark) input[type="date"],
-    html:not(.dark) input[type="text"].report-input { color-scheme: light; }
-    
-    /* Погода: Canvas поверх всего, но клики проходят сквозь него */
-    #weatherCanvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 9999; 
-    }
-  </style>
+/* ПОГОДА (СНЕГ / ДОЖДЬ) */
+#weather-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1500;display:none}
+#weather-canvas.show{display:block}
+</style>
 </head>
-<body class="bg-[#080c14] text-slate-200 min-h-screen relative overflow-x-hidden">
-
-  <!-- Канвас для погоды -->
-  <canvas id="weatherCanvas"></canvas>
-
-  <div id="loginScreen" class="fixed inset-0 z-[100] flex items-center justify-center bg-[#080c14]">
-    <div class="absolute inset-0 overflow-hidden pointer-events-none">
-      <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-brand-500/10 blur-3xl"></div>
-      <div class="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl"></div>
+<body>
+<div id="splash">
+  <div class="sp-logo"><img src="oo.png" alt="" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><rect width=\'100\' height=\'100\' fill=\'%231f9d55\'/><text x=\'50\' y=\'70\' font-size=\'62\' font-weight=\'bold\' fill=\'white\' text-anchor=\'middle\' font-family=\'sans-serif\'>J</text></svg>'"></div>
+  <div class="sp-name">JAIHUN MARKET</div>
+  <div class="sp-sub">Чайхун маркет</div>
+  <div class="sp-bar"><i></i></div>
+</div>
+<div id="app">
+<header>
+  <div class="header-top">
+    <div class="logo-container" onclick="go('home')">
+      <img src="oo.png" alt="Logo" class="logo-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><rect width=\'100\' height=\'100\' rx=\'20\' fill=\'%231f9d55\'/><text x=\'50\' y=\'68\' font-size=\'60\' font-weight=\'bold\' fill=\'white\' text-anchor=\'middle\' font-family=\'sans-serif\'>J</text></svg>'">
+      <div class="logo-text">JAIHUN MARKET<span>Чайхун маркет</span></div>
     </div>
+    <div class="header-actions">
+      <button class="lang-btn" id="lang-btn" onclick="cycleLang()">TJ</button>
+      <button class="icon-btn" onclick="cycleWeather()" id="weather-btn" title="Погода">🌦️</button>
+      <button class="icon-btn" onclick="toggleTheme()" id="theme-btn">🌙</button>
+      <button class="icon-btn" onclick="go('cart')">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span class="badge" id="cart-badge">0</span>
+      </button>
+    </div>
+  </div>
+  <div class="search-bar">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+    <input type="text" id="search-input" data-p="search" oninput="onSearch(this.value)">
+    <button id="s-clear" onclick="clearSearch()">×</button>
+  </div>
+</header>
 
-    <form id="loginForm" class="relative w-full max-w-sm mx-4 bg-[#0f1624]/95 border border-slate-800 rounded-2xl shadow-2xl p-6 sm:p-8 backdrop-blur">
-      <div class="flex flex-col items-center text-center mb-6">
-        <div class="w-14 h-14 rounded-2xl bg-[#0284c7] border border-sky-400/40 flex items-center justify-center text-white font-bold text-lg mb-3 shadow-lg">ЖК</div>
-        <h1 class="text-lg font-semibold tracking-tight" data-i18n="loginTitle">директор</h1>
-        <p class="text-xs text-slate-400 mt-1" data-i18n="loginSubtitle">ул. К. Худжанди · Блоки А, Б, В</p>
-      </div>
-
-      <label for="password" class="block text-xs uppercase tracking-wide text-slate-400 mb-2" data-i18n="loginLabel">Пароль управляющего</label>
-      <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" data-i18n-ph="loginPlaceholder"
-        class="w-full bg-[#080c14] border border-slate-700 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-brand-500 placeholder:text-slate-600 mb-3" />
-
-      <div id="loginError" class="hidden text-xs text-rose-400 mb-3" data-i18n="loginError">Отказ в доступе. Неверный пароль.</div>
-
-      <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 transition text-slate-950 font-semibold rounded-xl py-2.5 text-sm" data-i18n="loginBtn">Войти</button>
-      <p class="text-[10px] text-slate-600 text-center mt-4" data-i18n="loginNote">Доступ только для сотрудников</p>
-    </form>
+<main>
+  <div id="page-home" class="page active">
+    <div class="banner-slider" id="banner-slider"></div>
+    <div class="dots" id="banner-dots"></div>
+    <div class="section-title"><h2 data-t="cats"></h2></div>
+    <div class="categories-grid" id="home-categories"></div>
+    <div class="section-title"><h2 data-t="products"></h2></div>
+    <div class="product-grid" id="home-feed"></div>
+    <div id="home-sentinel" style="height:1px"></div>
   </div>
 
-  <header class="sticky top-0 z-40 bg-[#080c14]/95 backdrop-blur border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-3 py-2 sm:px-4 sm:py-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-      <div class="flex items-center justify-between w-full sm:w-auto">
-        <div class="flex items-center gap-2 sm:gap-3">
-          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#0284c7] border border-sky-400/40 flex items-center justify-center text-white font-bold text-xs">ЖК</div>
-          <div>
-            <h1 class="text-base sm:text-lg font-semibold tracking-tight leading-tight" data-i18n="appTitle">директор</h1>
-            <p class="text-[10px] sm:text-xs text-slate-400" data-i18n="appSubtitle">ул. К. Худжанди · Блоки А, Б, В · 228 объектов</p>
-          </div>
-        </div>
-        <div class="flex sm:hidden items-center gap-1">
-          <button id="weatherBtnMob" class="w-8 h-8 rounded-lg bg-[#0f1624] border border-slate-700 text-slate-300 text-xs">🌤️</button>
-          <button id="themeBtnMob" class="w-8 h-8 rounded-lg bg-[#0f1624] border border-slate-700 text-slate-300 text-xs">☀️</button>
-          <button id="langBtnMob" class="w-8 h-8 rounded-lg bg-[#0f1624] border border-slate-700 text-slate-300 text-[10px] font-semibold">RU</button>
-          <button id="logoutBtnMob" class="w-8 h-8 rounded-lg bg-[#0f1624] border border-slate-700 text-slate-400 text-xs">⎋</button>
-        </div>
-      </div>
+  <!-- КАТАЛОГ: ТОЛЬКО КАТЕГОРИИ С ИКОНКАМИ -->
+  <div id="page-catalog" class="page">
+    <div class="catalog-hero-title" data-t="catTitle"></div>
+    <div class="catalog-hero-sub" data-t="catSub"></div>
+    <div class="catalog-cat-grid" id="catalog-categories"></div>
+  </div>
 
-      <div class="sm:ml-auto w-full sm:w-auto flex flex-wrap items-center gap-2">
-        <input id="search" type="text" placeholder="Поиск: ФИО или № квартиры…" data-i18n-ph="searchPlaceholder"
-          class="flex-1 min-w-[120px] sm:w-72 bg-[#0f1624] border border-slate-700 rounded-lg px-3 py-1.5 text-xs sm:text-sm outline-none focus:border-brand-500 placeholder:text-slate-500" />
-
-        <div class="flex gap-1.5 sm:gap-2 w-full sm:w-auto">
-          <button id="paymentsBtn" title="Оплаты" data-i18n-title="paymentsBtn"
-            class="flex-1 sm:flex-none justify-center px-3 py-1.5 h-9 rounded-lg bg-[#0f1624] border border-slate-700 hover:border-brand-500 text-slate-300 text-[11px] font-medium transition flex items-center gap-1.5 whitespace-nowrap">
-            <span>💳</span><span data-i18n="paymentsBtn">Оплаты</span>
-          </button>
-
-          <button id="reportsBtn" title="Отчёты" data-i18n-title="reportsBtn"
-            class="flex-1 sm:flex-none justify-center px-3 py-1.5 h-9 rounded-lg bg-[#0f1624] border border-slate-700 hover:border-brand-500 text-slate-300 text-[11px] font-medium transition flex items-center gap-1.5 whitespace-nowrap">
-            <span>📊</span><span data-i18n="reportsBtn">Отчёты</span>
-          </button>
-
-          <div class="hidden sm:flex gap-2">
-            <button id="weatherBtn" title="Погода" class="w-9 h-9 rounded-lg bg-[#0f1624] border border-slate-700 hover:border-brand-500 text-slate-300 text-sm transition">🌤️</button>
-            <button id="themeBtn" title="Тема" data-i18n-title="themeTitle"
-              class="w-9 h-9 rounded-lg bg-[#0f1624] border border-slate-700 hover:border-brand-500 text-slate-300 text-sm transition">☀️</button>
-            <button id="langBtn" title="Язык" data-i18n-title="langTitle"
-              class="w-9 h-9 rounded-lg bg-[#0f1624] border border-slate-700 hover:border-brand-500 text-slate-300 text-[10px] font-semibold transition">RU</button>
-            <button id="logoutBtn" title="Выйти" data-i18n-title="logoutTitle"
-              class="w-9 h-9 rounded-lg bg-[#0f1624] border border-slate-700 hover:border-rose-500/60 hover:text-rose-400 text-slate-400 text-sm transition">⎋</button>
-          </div>
-        </div>
+  <!-- СТРАНИЦА КАТЕГОРИИ / ПОИСКА: ТОВАРЫ -->
+  <div id="page-category" class="page">
+    <div class="cat-page-head">
+      <button class="icon-btn back-btn" onclick="history.back()" aria-label="Back">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="cat-page-ico" id="cat-page-ico"></div>
+      <div class="cat-page-head-info">
+        <h2 id="cat-page-title"></h2>
+        <span id="cat-page-sub"></span>
       </div>
     </div>
-  </header>
-
-  <section class="sticky top-[95px] sm:top-[57px] z-30 bg-[#080c14]/95 backdrop-blur border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-2 py-2 sm:px-4 sm:py-3">
-      <div id="kpi" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2 sm:gap-3"></div>
+    <div class="catalog-tabs" id="catalog-tabs"></div>
+    <div class="filter-bar">
+      <span id="catalog-count"></span>
+      <select id="sort-sel" onchange="sortBy=this.value;renderCategory()"></select>
     </div>
-  </section>
+    <div class="product-grid" id="category-products"></div>
+  </div>
 
-  <main class="relative z-10 max-w-7xl mx-auto px-2 py-3 sm:px-4 sm:py-5 space-y-3 sm:space-y-5">
-    <div class="flex flex-col lg:flex-row lg:items-center gap-2 sm:gap-3">
-      <div id="tabs" class="flex gap-1.5 overflow-x-auto pb-1 scrollbar-hide"></div>
-      <div id="statusFilter" class="flex gap-1.5 overflow-x-auto pb-1 lg:ml-auto scrollbar-hide"></div>
-    </div>
+  <div id="page-product" class="page">
+    <button class="icon-btn" style="margin-bottom:12px;background:var(--bg-card)" onclick="history.back()">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+    </button>
+    <div id="product-detail-content"></div>
+  </div>
 
-    <div class="grid lg:grid-cols-3 gap-4 sm:gap-6">
-      <div class="lg:col-span-2 space-y-4 sm:space-y-6">
-        <div id="chessboards" class="space-y-4 sm:space-y-6"></div>
+  <div id="page-favorites" class="page">
+    <div class="section-title"><h2 data-t="fav"></h2></div>
+    <div id="favorites-list" class="product-grid"></div>
+    <div id="favorites-empty" class="empty-state hidden"><div class="big">❤️</div><h3 data-t="favEmpty"></h3><p data-t="favEmptyD"></p><button onclick="go('catalog')" data-t="toCat"></button></div>
+  </div>
+
+  <div id="page-cart" class="page">
+    <div class="section-title"><h2 data-t="cart"></h2><a href="#" onclick="clearCart();return false" style="color:var(--danger)" data-t="clear"></a></div>
+    <div id="free-bar"></div>
+    <div id="cart-items"></div>
+    <div id="cart-empty" class="empty-state hidden"><div class="big">🛒</div><h3 data-t="cartEmpty"></h3><p data-t="cartEmptyD"></p><button onclick="go('catalog')" data-t="toCat"></button></div>
+    <div id="checkout-section" class="hidden">
+      <div class="section-title"><h2 data-t="checkout"></h2></div>
+      <div class="form-group"><label data-t="name"></label><input type="text" id="name-input"></div>
+      <div class="form-group"><label data-t="phone"></label><input type="tel" id="phone-input" placeholder="+992 __ ___ __ __" inputmode="tel"></div>
+      <div class="form-group"><label data-t="address"></label><input type="text" id="address-input"></div>
+      <div class="cart-summary">
+        <div class="summary-row"><span data-t="items"></span><span id="sum-sub"></span></div>
+        <div class="summary-row"><span data-t="delivery"></span><span id="sum-del"></span></div>
+        <div class="summary-row total"><span data-t="total"></span><span id="sum-total"></span></div>
       </div>
-
-      <aside class="bg-[#0f1624] border border-slate-800 rounded-2xl overflow-hidden">
-        <div class="px-3 py-2 sm:px-4 sm:py-3 border-b border-slate-800 flex items-center justify-between">
-          <h2 class="font-semibold text-xs sm:text-sm" data-i18n="objectsTitle">Объекты</h2>
-          <span id="filteredCount" class="text-[10px] sm:text-xs text-slate-400"></span>
-        </div>
-        <div id="tableWrap" class="overflow-auto max-h-[60vh] sm:max-h-[70vh]"></div>
-      </aside>
-    </div>
-  </main>
-
-  <div id="modal" class="fixed inset-0 z-50 hidden">
-    <div id="modalBackdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
-    <div id="modalContent" class="modal-content sm:relative sm:mx-auto sm:my-10 sm:max-w-lg sm:rounded-2xl bg-[#0f1624] border border-slate-700 shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
-        <h3 id="modalTitle" class="font-semibold text-sm sm:text-base"></h3>
-        <button id="modalClose" class="w-8 h-8 rounded-lg hover:bg-slate-800 text-slate-400">✕</button>
+      <div class="checkout-buttons">
+        <button class="btn-checkout btn-wa" onclick="checkout('wa')">WhatsApp</button>
+        <button class="btn-checkout btn-tg" onclick="checkout('tg')">Telegram</button>
       </div>
-      <div id="modalBody" class="p-3 sm:p-4 overflow-auto max-h-[75vh]"></div>
     </div>
   </div>
 
-  <div id="reportsModal" class="fixed inset-0 z-[60] hidden">
-    <div id="reportsBackdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
-    <div id="reportsContent" class="modal-content sm:relative sm:mx-auto sm:my-10 sm:max-w-2xl sm:rounded-2xl bg-[#0f1624] border border-slate-700 shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
-        <h3 id="reportsModalTitle" class="font-semibold text-sm sm:text-base" data-i18n="reportsTitle">Отчёты</h3>
-        <button id="reportsClose" class="w-8 h-8 rounded-lg hover:bg-slate-800 text-slate-400">✕</button>
+  <div id="page-profile" class="page">
+    <div class="profile-header">
+      <div class="avatar-container" onclick="$('avatar-upload').click()">
+        <div class="avatar"><span id="avatar-letter">J</span><img id="avatar-img" alt="" style="display:none"></div>
+        <div class="edit-avatar-icon">📷</div>
       </div>
-      <div id="reportsBody" class="p-3 sm:p-4 overflow-auto max-h-[75vh]"></div>
+      <input type="file" id="avatar-upload" accept="image/*" style="display:none" onchange="uploadAvatar(event)">
+      <div class="profile-info" onclick="editField('name')"><h3 id="prof-name"></h3><p id="prof-phone"></p></div>
+    </div>
+    <div class="menu-list">
+      <div class="menu-item" onclick="openModal('orders')"><div class="menu-icon">📋</div><div class="menu-text" data-t="myOrders"></div><div class="menu-arrow">›</div></div>
+      <div class="menu-item" onclick="editField('address')"><div class="menu-icon">📍</div><div class="menu-text" data-t="addr"></div><div class="menu-arrow">›</div></div>
+    </div>
+    <div class="menu-list">
+      <div class="menu-item" onclick="toggleTheme()"><div class="menu-icon">🌙</div><div class="menu-text" data-t="theme"></div><label class="switch" onclick="event.stopPropagation()"><input type="checkbox" id="theme-switch" onchange="toggleTheme()"><span class="slider"></span></label></div>
+      <div class="menu-item" onclick="cycleLang()"><div class="menu-icon">🌐</div><div class="menu-text" data-t="langName"></div><div class="menu-arrow">›</div></div>
+    </div>
+    <div class="menu-list">
+      <div class="menu-item" onclick="openModal('support')"><div class="menu-icon">📞</div><div class="menu-text" data-t="support"></div><div class="menu-arrow">›</div></div>
+      <div class="menu-item" onclick="openModal('about')"><div class="menu-icon">ℹ️</div><div class="menu-text" data-t="about"></div><div class="menu-arrow">›</div></div>
+      <div class="menu-item" style="color:var(--danger)" onclick="clearData()"><div class="menu-icon" style="background:var(--danger-bg)">🗑️</div><div class="menu-text" data-t="clearData"></div></div>
     </div>
   </div>
+</main>
 
-  <div id="paymentsModal" class="fixed inset-0 z-[70] hidden">
-    <div id="paymentsBackdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
-    <div id="paymentsContent" class="modal-content sm:relative sm:mx-auto sm:my-6 sm:max-w-[95vw] sm:rounded-2xl bg-[#0f1624] border border-slate-700 shadow-2xl overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[90vh]">
+<div id="cart-bar" onclick="go('cart')"></div>
+<button id="to-top" onclick="document.querySelector('main').scrollTo({top:0,behavior:'smooth'})">↑</button>
 
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between px-3 py-3 sm:px-5 sm:py-4 border-b border-slate-800 bg-[#0f1624] shrink-0 gap-2">
-        <div class="flex items-center justify-between w-full sm:w-auto">
-          <h3 class="font-semibold text-sm sm:text-lg" data-i18n="paymentsBtn">Оплаты</h3>
-          <button id="paymentsClose" class="sm:hidden w-7 h-7 rounded-lg hover:bg-slate-800 text-slate-400 transition">✕</button>
-        </div>
-        <div class="flex items-center gap-2 w-full sm:w-auto">
-          <div class="flex flex-1 sm:flex-none bg-[#080c14] rounded-lg p-0.5 sm:p-1 border border-slate-700">
-            <button id="btnViewMatrix" class="flex-1 sm:flex-none px-2 py-1 sm:px-3 sm:py-1.5 rounded-md text-[10px] sm:text-xs font-medium transition bg-slate-700 text-white">Матрица</button>
-            <button id="btnViewSingle" class="flex-1 sm:flex-none px-2 py-1 sm:px-3 sm:py-1.5 rounded-md text-[10px] sm:text-xs font-medium transition text-slate-400 hover:text-slate-200">По месяцам</button>
-          </div>
-          <button id="paymentsCloseDesk" class="hidden sm:block w-8 h-8 rounded-lg hover:bg-slate-800 text-slate-400 transition">✕</button>
-        </div>
-      </div>
+<nav class="bottom-nav">
+  <div class="nav-item active" onclick="go('home')" data-page="home"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg><span data-t="home"></span></div>
+  <div class="nav-item" onclick="go('catalog')" data-page="catalog"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg><span data-t="cat"></span></div>
+  <div class="nav-item" onclick="go('favorites')" data-page="favorites"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg><span data-t="fav"></span></div>
+  <div class="nav-item" onclick="go('cart')" data-page="cart"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg><span data-t="cart"></span><span class="nav-badge" id="nav-badge">0</span></div>
+  <div class="nav-item" onclick="go('profile')" data-page="profile"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg><span data-t="profile"></span></div>
+</nav>
+</div>
 
-      <div class="px-3 py-2 sm:px-5 sm:py-3 border-b border-slate-800 bg-[#080c14]/50 flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3 items-start sm:items-center shrink-0">
-        <div class="flex flex-wrap gap-1.5 w-full sm:w-auto">
-          <select id="payFilterBlock" class="flex-1 sm:flex-none bg-[#0f1624] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] sm:text-xs text-slate-200 outline-none focus:border-brand-500">
-            <option value="ALL">Все блоки</option>
-            <option value="А">Блок А</option>
-            <option value="Б">Блок Б</option>
-            <option value="В">Блок В</option>
-          </select>
-          <select id="payFilterStatus" class="flex-1 sm:flex-none bg-[#0f1624] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] sm:text-xs text-slate-200 outline-none focus:border-brand-500">
-            <option value="all">Все статусы</option>
-            <option value="installment">В рассрочке</option>
-            <option value="sold">Продано</option>
-          </select>
+<canvas id="weather-canvas"></canvas>
 
-          <div id="monthSelectorWrap" class="hidden w-full sm:w-auto items-center gap-1 mt-1 sm:mt-0">
-            <span class="text-[10px] sm:text-xs text-slate-400">Месяц:</span>
-            <select id="payFilterMonth" class="flex-1 sm:flex-none bg-[#0f1624] border border-brand-500/50 rounded-lg px-2 py-1.5 text-[11px] sm:text-xs text-brand-500 font-bold outline-none focus:border-brand-500"></select>
-          </div>
-
-          <select id="payFilterPayment" class="hidden flex-1 sm:flex-none bg-[#0f1624] border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] sm:text-xs text-slate-200 outline-none focus:border-brand-500 mt-1 sm:mt-0">
-            <option value="all">Все оплаты</option>
-            <option value="paid">Только оплаченные</option>
-            <option value="unpaid">Только должники</option>
-          </select>
-        </div>
-
-        <div class="flex items-center gap-3 sm:gap-4 text-[10px] sm:text-xs bg-[#0f1624] px-2 sm:px-3 py-1.5 rounded-lg border border-slate-700 w-full sm:w-auto sm:ml-auto mt-1 sm:mt-0 justify-center sm:justify-start">
-          <div class="text-emerald-400">Получено: <span id="payTotalReceived" class="font-bold text-xs sm:text-sm">0 с.</span></div>
-          <div class="text-rose-400">Должников: <span id="payTotalDebtors" class="font-bold text-xs sm:text-sm">0</span></div>
-        </div>
-      </div>
-
-      <div class="overflow-auto flex-1 p-0 relative" id="paymentsTableWrap"></div>
+<div class="modal-overlay" id="custom-modal" onclick="closeModal()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-text" id="modal-text"></div>
+    <input type="text" class="modal-input" id="modal-input" style="display:none">
+    <div class="modal-actions">
+      <button class="modal-btn secondary" id="modal-cancel" onclick="closeModal()"></button>
+      <button class="modal-btn primary" id="modal-ok"></button>
     </div>
   </div>
+</div>
+<div id="welcome">
+  <div class="w-wrap">
+    <div class="w-top"><button class="lang-btn" id="w-lang" onclick="cycleLang()">TJ</button></div>
+    <div class="w-ico">👋</div>
+    <h1 data-t="welcome"></h1>
+    <p data-t="welcomeD"></p>
+    <div class="form-group"><label data-t="name"></label><input type="text" id="w-name" autocomplete="name"></div>
+    <div class="form-group"><label data-t="phone"></label><input type="tel" id="w-phone" placeholder="+992 __ ___ __ __" inputmode="tel" autocomplete="tel"></div>
+    <div class="form-group"><label data-t="address"></label><input type="text" id="w-addr" autocomplete="street-address"></div>
+    <div id="w-err"></div>
+    <button class="w-btn" onclick="submitWelcome()" data-t="cont"></button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
-/* =========================================================
-   ПОГОДА (Снег / Дождь / Ясно)
-   ========================================================= */
-const canvas = document.getElementById('weatherCanvas');
-const ctx = canvas.getContext('2d');
-let width, height;
-let particles = [];
+const CUR='с.',FREE=200,FEE=15,WA_PHONE='992971220800',SUPPORT='+992971220800';
+const LS={lang:'jm_lang',cart:'jm_cart',favs:'jm_favs',theme:'jm_theme',profile:'jm_profile',orders:'jm_orders',onb:'jm_onb',weather:'jm_weather'};
+const START=Date.now();
 
-// Состояния: 'none', 'rain', 'snow'
-let weatherMode = localStorage.getItem('weatherMode') || 'none'; 
-let lightningAlpha = 0;
-let lastLightning = 0;
+const BANNERS=[
+ {img:'350.png',link:'catalog'},
+ {img:'351.png',link:''}
+];
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 
-function resize() {
-  width = canvas.width = window.innerWidth;
-  height = canvas.height = window.innerHeight;
-}
-window.addEventListener('resize', resize);
-resize();
+const I18N={
+tg:{search:'Ҷустуҷӯи маҳсулот...',cats:'Категорияҳо',products:'Маҳсулот',all:'Ҳама',cat:'Каталог',catTitle:'Каталог',catSub:'Категорияро интихоб кунед',catFound:'мол',allProducts:'Ҳама маҳсулот',searchRes:'Натиҷаҳои ҷустуҷӯ',found:'мол',added:'ба сабад илова шуд',cart:'Сабад',clear:'Тоза кардан',cartEmpty:'Сабад холӣ аст',cartEmptyD:'Маҳсулотро аз каталог илова кунед',toCat:'Ба каталог',checkout:'Бақайдгирии фармоиш',name:'Номи шумо',phone:'Телефон',address:'Суроғаи интиқол',items:'Молҳо',delivery:'Интиқол',free:'Ройгон',total:'Ҳамагӣ',fav:'Дӯстдошта',favEmpty:'Дар дӯстдошта холӣ аст',favEmptyD:'Маҳсулотро илова кунед, то гум накунед',home:'Асосӣ',profile:'Профил',guest:'Меҳмон',noPhone:'Телефон нишон дода нашудааст',theme:'Мавзӯи торик',langName:'Забон: Тоҷикӣ',clearData:'Тоза кардани маълумот',myOrders:'Фармоишҳои ман',addr:'Суроғаҳои интиқол',support:'Хадамоти дастгирӣ',about:'Дар бораи барнома',inStock:'Дар анбор ҳаст',orderMsg:'Барои тасдиқи фармоиш ба менеҷер нависед.',newName:'Номи нав',newAddr:'Суроғаи нав',save:'Сабт кардан',cancel:'Бекор кардан',noOrders:'Шумо ҳоло фармоиш надоред.',aboutText:'JAIHUN MARKET - мағозаи интернетии маҳсулоти озуқаворӣ. Версияи 2.0',call:'Занг задан',sortDef:'Одатӣ',asc:'Арзонтар',desc:'Гаронтар',az:'Аз рӯи ном',similar:'Маҳсулоти монанд',none:'Чизе ёфт нашуд',left:'То интиқоли ройгон: {n}',freeOk:'Интиқол ройгон аст!',badPhone:'Рақами телефонро ворид кунед',sent:'Фармоиш фиристода шуд',copied:'Истинод нусха шуд',saved:'Сабт шуд',confirm:'Тоза кардани ҳамаи маълумот?',pcs:'дона',welcome:'Хуш омадед!',welcomeD:'Барои интиқоли зуд маълумоти худро ворид кунед. Онро як бор пур мекунед.',cont:'Идома додан',reqName:'Номро ворид кунед',reqAddr:'Суроғаро ворид кунед'},
+ru:{search:'Поиск товаров...',cats:'Категории',products:'Товары',all:'Все',cat:'Каталог',catTitle:'Каталог',catSub:'Выберите категорию',catFound:'товаров',allProducts:'Все товары',searchRes:'Результаты поиска',found:'товаров',added:'добавлен в корзину',cart:'Корзина',clear:'Очистить',cartEmpty:'Корзина пуста',cartEmptyD:'Добавьте товары из каталога',toCat:'В каталог',checkout:'Оформление заказа',name:'Ваше имя',phone:'Телефон',address:'Адрес доставки',items:'Товары',delivery:'Доставка',free:'Бесплатно',total:'Итого',fav:'Избранное',favEmpty:'В избранном пусто',favEmptyD:'Добавляйте товары, чтобы не потерять их',home:'Главная',profile:'Профиль',guest:'Гость',noPhone:'Телефон не указан',theme:'Тёмная тема',langName:'Язык: Русский',clearData:'Очистить данные',myOrders:'Мои заказы',addr:'Адрес доставки',support:'Служба поддержки',about:'О приложении',inStock:'В наличии',orderMsg:'Напишите менеджеру для подтверждения заказа.',newName:'Новое имя',newAddr:'Новый адрес',save:'Сохранить',cancel:'Отмена',noOrders:'У вас пока нет заказов.',aboutText:'JAIHUN MARKET - продуктовый интернет-магазин. Версия 2.0',call:'Позвонить',sortDef:'По умолчанию',asc:'Дешевле',desc:'Дороже',az:'По названию',similar:'Похожие товары',none:'Ничего не найдено',left:'До бесплатной доставки: {n}',freeOk:'Доставка бесплатная!',badPhone:'Введите номер телефона',sent:'Заказ отправлен',copied:'Ссылка скопирована',saved:'Сохранено',confirm:'Очистить все данные?',pcs:'шт',welcome:'Добро пожаловать!',welcomeD:'Укажите свои данные для быстрой доставки. Это нужно сделать один раз.',cont:'Продолжить',reqName:'Введите имя',reqAddr:'Введите адрес доставки'},
+en:{search:'Search products...',cats:'Categories',products:'Products',all:'All',cat:'Catalog',catTitle:'Catalog',catSub:'Choose a category',catFound:'items',allProducts:'All products',searchRes:'Search results',found:'items',added:'added to cart',cart:'Cart',clear:'Clear',cartEmpty:'Cart is empty',cartEmptyD:'Add products from catalog',toCat:'To Catalog',checkout:'Checkout',name:'Your Name',phone:'Phone',address:'Delivery Address',items:'Items',delivery:'Delivery',free:'Free',total:'Total',fav:'Favorites',favEmpty:'Favorites is empty',favEmptyD:'Add products to save them',home:'Home',profile:'Profile',guest:'Guest',noPhone:'Phone not specified',theme:'Dark Theme',langName:'Language: English',clearData:'Clear Data',myOrders:'My Orders',addr:'Delivery Address',support:'Support',about:'About App',inStock:'In Stock',orderMsg:'Message the manager to confirm the order.',newName:'New Name',newAddr:'New Address',save:'Save',cancel:'Cancel',noOrders:'You have no orders yet.',aboutText:'JAIHUN MARKET - grocery online store. Version 2.0',call:'Call',sortDef:'Default',asc:'Cheapest',desc:'Most expensive',az:'By name',similar:'Similar products',none:'Nothing found',left:'Free delivery in: {n}',freeOk:'Delivery is free!',badPhone:'Enter your phone number',sent:'Order sent',copied:'Link copied',saved:'Saved',confirm:'Clear all data?',pcs:'pcs',welcome:'Welcome!',welcomeD:'Enter your details for fast delivery. You only need to do this once.',cont:'Continue',reqName:'Enter your name',reqAddr:'Enter your delivery address'}
+};
+const CATS = [
+    { id:'all', emoji:'🛍️', tg:'Ҳама', ru:'Все', en:'All' },
+    { id:'b1',  emoji:'🌾', tg:'Бакалея 1', ru:'Бакалея 1', en:'Grocery 1' },
+    { id:'b2',  emoji:'🛢️', tg:'Равған ва Соусҳо', ru:'Масла и Соусы', en:'Oils & Sauces' },
+    { id:'g1',  emoji:'🥫', tg:'Гастрономия', ru:'Гастрономия', en:'Deli' },
+    { id:'mk',  emoji:'🥛', tg:'Ширӣ', ru:'Молочные', en:'Dairy' },
+    { id:'sw',  emoji:'🍫', tg:'Шириниҳо', ru:'Сладости', en:'Sweets' },
+    { id:'ch',  emoji:'🧴', tg:'Химияи маишӣ', ru:'Бытовая химия', en:'Household' }
+];
 
-function initParticles() {
-  particles = [];
-  if (weatherMode === 'none') return;
-  
-  const count = weatherMode === 'snow' ? 150 : 200;
-  for (let i = 0; i < count; i++) {
-    particles.push({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      // Для снега
-      r: Math.random() * 2.5 + 1, 
-      speed: weatherMode === 'snow' ? Math.random() * 0.8 + 0.4 : Math.random() * 12 + 8,
-      drift: Math.random() * 0.6 - 0.3,
-      // Для дождя
-      length: Math.random() * 20 + 10,
-      opacity: Math.random() * 0.5 + 0.5
-    });
-  }
-}
-
-function updateWeatherBtn() {
-  const icons = {
-    'none': '🌤️',
-    'rain': '🌧️',
-    'snow': '❄️'
-  };
-  const titles = {
-    'none': 'Погода: Ясно (нажми для дождя)',
-    'rain': 'Погода: Дождь (нажми для снега)',
-    'snow': 'Погода: Снег (нажми для отключения)'
-  };
-  
-  document.querySelectorAll('#weatherBtn, #weatherBtnMob').forEach(btn => {
-    if (btn) {
-      btn.textContent = icons[weatherMode];
-      btn.title = titles[weatherMode];
-    }
-  });
-}
-
-function drawWeather() {
-  ctx.clearRect(0, 0, width, height);
-
-  // Молния (только в режиме дождя)
-  if (weatherMode === 'rain') {
-    if (Date.now() - lastLightning > 3000 && Math.random() < 0.01) {
-      lightningAlpha = 0.8;
-      lastLightning = Date.now();
-    }
-    if (lightningAlpha > 0) {
-      ctx.fillStyle = `rgba(255, 255, 255, ${lightningAlpha})`;
-      ctx.fillRect(0, 0, width, height);
-      lightningAlpha -= 0.05;
-      if (lightningAlpha < 0) lightningAlpha = 0;
-    }
-  }
-
-  if (weatherMode === 'snow') {
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-    particles.forEach(p => {
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fill();
-      
-      p.y += p.speed;
-      p.x += p.drift + Math.sin(p.y * 0.02) * 0.5; // Легкое покачивание
-
-      if (p.y > height) { p.y = -10; p.x = Math.random() * width; }
-      if (p.x > width) p.x = 0;
-      if (p.x < 0) p.x = width;
-    });
-  } else if (weatherMode === 'rain') {
-    ctx.strokeStyle = 'rgba(150, 200, 255, 0.6)';
-    ctx.lineWidth = 1.5;
-    ctx.lineCap = 'round';
-
-    particles.forEach(p => {
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-      ctx.lineTo(p.x + p.drift * 10, p.y + p.length); // Наклон дождя
-      ctx.stroke();
-
-      p.y += p.speed;
-      p.x += p.drift;
-
-      if (p.y > height) { 
-        p.y = -20; 
-        p.x = Math.random() * width; 
-      }
-      if (p.x > width) p.x = 0;
-      if (p.x < 0) p.x = width;
-    });
-  }
-
-  requestAnimationFrame(drawWeather);
-}
-
-function toggleWeather() {
-  if (weatherMode === 'none') weatherMode = 'rain';
-  else if (weatherMode === 'rain') weatherMode = 'snow';
-  else weatherMode = 'none';
-  
-  localStorage.setItem('weatherMode', weatherMode);
-  updateWeatherBtn();
-  initParticles();
-}
-drawWeather();
-
-/* =========================================================
-   МУЛЬТИЯЗЫЧНОСТЬ (RU / TJ)
-   ========================================================= */
-const I18N = {
-  ru: {
-    appTitle: 'директор', appSubtitle: 'ул. К. Худжанди · Блоки А, Б, В · 228 объектов',
-    loginTitle: 'директор', loginSubtitle: 'ул. К. Худжанди · Блоки А, Б, В',
-    loginLabel: 'Пароль управляющего', loginPlaceholder: '••••••••',
-    loginError: 'Отказ в доступе. Неверный пароль.', loginBtn: 'Войти',
-    loginNote: 'Доступ только для сотрудников',
-    searchPlaceholder: 'Поиск: ФИО или № квартиры…', logoutTitle: 'Выйти',
-    reportsBtn: 'Отчёты', themeTitle: 'Тема: тёмная / светлая',
-    langTitle: 'Язык: русский / таджикский',
-    kpiTotal: 'Всего объектов', kpiSold: 'Продано', kpiInst: 'В рассрочке',
-    kpiFree: 'Свободно', kpiPaid: 'Итого получено', kpiBaqiya: 'Остаток к получению',
-    tabAll: 'Все блоки', tabA: 'Блок А', tabB: 'Блок Б', tabV: 'Блок В',
-    stAll: 'Все статусы', stSold: 'Продано', stInst: 'Рассрочка', stFree: 'Свободно',
-    objectsTitle: 'Объекты', pcs: 'шт.', notFound: 'Ничего не найдено',
-    thNum: '№', thBuyer: 'Покупатель', thStatus: 'Статус', thPaid: 'Оплачено', thBaqiya: 'Остаток',
-    blockWord: 'Блок', freeWord: 'Свободно',
-    buyerLabel: 'Покупатель', statusLabel: 'Статус', areaLabel: 'Площадь',
-    costLabel: 'Стоимость', paidLabel: 'Оплачено', baqiyaLabel: 'Остаток',
-    historyTitle: 'История выплат по месяцам', noHistory: 'Нет помесячной детализации',
-    reportsTitle: 'Отчёты', back: '← Назад',
-    uploadBtn: 'Загрузить отчёт', uploading: 'Загрузка…',
-    selectImages: 'Выберите изображения или скриншоты Excel',
-    noReports: 'Пока нет загруженных отчётов',
-    delete: 'Удалить', uploadedAt: 'Загружено', expiresAt: 'Удалится',
-    uploadOk: 'Успешно загружено: ', uploadErr: 'Ошибка загрузки: ',
-    confirmDelete: 'Удалить этот отчёт?',
-    reportDateLabel: 'Дата отчёта', reportNoteLabel: 'Комментарий',
-    reportNotePlaceholder: 'Например: оплата за сентябрь', reportNoteEmpty: '—',
-    loadingReports: 'Загрузка отчётов с сервера…',
-    firebaseErr: 'Ошибка Firebase: ', retry: 'Повторить',
-    deleteErr: 'Не удалось удалить: ',
-    dailyUploadedToday: 'Загружено сегодня',
-    dailyLimitReached: 'Достигнут дневной лимит: не более 10 изображений в день для одного отчёта.',
-    dailyLimitPartial: 'Часть файлов не загружена — дневной лимит 10 шт.',
-    rulesHint: 'Если видите ошибку 403 — откройте Firebase Console → Firestore → Rules и разрешите чтение/запись для коллекции reports.',
-    paymentsBtn: 'Оплаты',
-    callBtn: 'Звонок',
-    messageBtn: 'Сообщение'
-  },
-  tj: {
-    appTitle: 'Директор', appSubtitle: 'кӯч. К. Хуҷандӣ · Блокҳои А, Б, В · 228 объект',
-    loginTitle: 'Директор', loginSubtitle: 'кӯч. К. Хуҷандӣ · Блокҳои А, Б, В',
-    loginLabel: 'Рамзи идоракунанда', loginPlaceholder: '••••••••',
-    loginError: 'Дастрасӣ рад шуд. Рамз нодуруст аст.', loginBtn: 'Даромадан',
-    loginNote: 'Дастрасӣ танҳо барои кормандон',
-    searchPlaceholder: 'Ҷустуҷӯ: Ном ё № хона…', logoutTitle: 'Баромадан',
-    reportsBtn: 'Ҳисоботҳо', themeTitle: 'Мавзӯъ: торик / равшан',
-    langTitle: 'Забон: русӣ / тоҷикӣ',
-    kpiTotal: 'Ҳамагӣ объектҳо', kpiSold: 'Фурӯхта шуд', kpiInst: 'Дар қисмҳо',
-    kpiFree: 'Озод', kpiPaid: 'Ҳамагӣ гирифта шуд', kpiBaqiya: 'Боқимонда барои гирифтан',
-    tabAll: 'Ҳамаи блокҳо', tabA: 'Блоки А', tabB: 'Блоки Б', tabV: 'Блоки В',
-    stAll: 'Ҳамаи ҳолатҳо', stSold: 'Фурӯхта', stInst: 'Қисмҳо', stFree: 'Озод',
-    objectsTitle: 'Объектҳо', pcs: 'дона', notFound: 'Чизе ёфт нашуд',
-    thNum: '№', thBuyer: 'Харидор', thStatus: 'Ҳолат', thPaid: 'Пардохт', thBaqiya: 'Боқимонда',
-    blockWord: 'Блок', freeWord: 'Озод',
-    buyerLabel: 'Харидор', statusLabel: 'Ҳолат', areaLabel: 'Масоҳат',
-    costLabel: 'Арзиш', paidLabel: 'Пардохтшуда', baqiyaLabel: 'Боқимонда',
-    historyTitle: 'Таърихи пардохтҳо аз рӯи моҳҳо', noHistory: 'Тафсилоти моҳона нест',
-    reportsTitle: 'Ҳисоботҳо', back: '← Бозгашт',
-    uploadBtn: 'Боргузории ҳисобот', uploading: 'Боргузорӣ…',
-    selectImages: 'Тасвирҳо ё скриншотҳои Excel-ро интихоб кунед',
-    noReports: 'Ҳанӯз ҳисоботи боргузорӣшуда нест',
-    delete: 'Нест кардан', uploadedAt: 'Боргузорӣ шуд', expiresAt: 'Нест мешавад',
-    uploadOk: 'Бомуваффақият боргузорӣ шуд: ', uploadErr: 'Хатои боргузорӣ: ',
-    confirmDelete: 'Ин ҳисобот нест карда шавад?',
-    reportDateLabel: 'Санаи ҳисобот', reportNoteLabel: 'Шарҳ',
-    reportNotePlaceholder: 'Масалан: пардохти сентябр', reportNoteEmpty: '—',
-    loadingReports: 'Боргузории ҳисоботҳо аз сервер…',
-    firebaseErr: 'Хатои Firebase: ', retry: 'Такрор',
-    deleteErr: 'Нест кардан муяссар нашуд: ',
-    dailyUploadedToday: 'Имрӯз боргузорӣ шуд',
-    dailyLimitReached: 'Лимити рӯзона расид: на бештар аз 10 тасвир дар як рӯз барои як ҳисобот.',
-    dailyLimitPartial: 'Қисми файлҳо боргузорӣ нашуданд — лимити рӯзона 10 дона.',
-    rulesHint: 'Агар хатои 403 бинед — Firebase Console → Firestore → Rules кушоед ва барои коллексияи reports иҷозат диҳед.',
-    paymentsBtn: 'Пардохтҳо',
-    callBtn: 'Занг',
-    messageBtn: 'Паём'
-  }
+const CAT_ICONS = {
+  b1:`<svg viewBox="0 0 48 48" fill="none">
+    <defs>
+      <linearGradient id="b1Body" x1="15" y1="12" x2="33" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EAF8EF"/><stop offset="1" stop-color="#C9EFD8"/></linearGradient>
+      <linearGradient id="b1Band" x1="14" y1="23" x2="34" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#35C477"/><stop offset="1" stop-color="#14783F"/></linearGradient>
+    </defs>
+    <ellipse cx="24" cy="41.5" rx="12" ry="3" fill="#1F9D55" opacity=".16"/>
+    <path d="M15.5 19c.8-4.3 4.1-7 8.5-7s7.7 2.7 8.5 7l1.7 15.5c.3 2.8-2.7 5.5-10.2 5.5s-10.5-2.7-10.2-5.5L15.5 19z" fill="url(#b1Body)" stroke="#1F9D55" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M19.5 12.5h9l-1.2 5.2h-6.6l-1.2-5.2z" fill="#F8FFF9" stroke="#1F9D55" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M15.5 23.5h17l1 6.8h-19l1-6.8z" fill="url(#b1Band)"/>
+    <path d="M20 27c1.5 1.4 3 1.4 4 0M25 27c1.5 1.4 3 1.4 4 0" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity=".9"/>
+    <path d="M18 36c3.5 1.5 8.5 1.5 12 0" stroke="#1F9D55" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+    <circle cx="20" cy="33" r="1" fill="#1F9D55" opacity=".55"/><circle cx="24" cy="34.5" r="1" fill="#1F9D55" opacity=".45"/><circle cx="28" cy="33" r="1" fill="#1F9D55" opacity=".55"/>
+  </svg>`,
+  b2:`<svg viewBox="0 0 48 48" fill="none">
+    <defs>
+      <linearGradient id="b2Body" x1="19" y1="9" x2="30" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F4FBE8"/><stop offset="1" stop-color="#DDF0B8"/></linearGradient>
+      <linearGradient id="b2Cap" x1="20" y1="7" x2="28" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#38C97A"/><stop offset="1" stop-color="#14783F"/></linearGradient>
+      <linearGradient id="b2Label" x1="17" y1="25" x2="31" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#2FBF6F"/><stop offset="1" stop-color="#14783F"/></linearGradient>
+    </defs>
+    <ellipse cx="24" cy="42" rx="11" ry="3" fill="#1F9D55" opacity=".16"/>
+    <path d="M20 9h8v6l4 6.5V39c0 2.2-1.8 4-4 4h-8c-2.2 0-4-1.8-4-4V21.5L20 15V9z" fill="url(#b2Body)" stroke="#1F9D55" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="20" y="6.5" width="8" height="4.5" rx="2" fill="url(#b2Cap)" stroke="#14783F" stroke-width="1.4"/>
+    <rect x="16.5" y="25" width="15" height="10" rx="3" fill="url(#b2Label)"/>
+    <path d="M24 27.5c1.4 1.4 1.4 3.1 0 4.5-1.4-1.4-1.4-3.1 0-4.5z" fill="#FFFFFF"/>
+    <path d="M20 18.5c1.5 1 2.5 2.4 2.5 4" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+  </svg>`,
+  g1:`<svg viewBox="0 0 48 48" fill="none">
+    <defs>
+      <linearGradient id="g1Body" x1="12" y1="15" x2="36" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EEFBF2"/><stop offset="1" stop-color="#D2F1DE"/></linearGradient>
+      <linearGradient id="g1Lid" x1="11" y1="11" x2="37" y2="17" gradientUnits="userSpaceOnUse"><stop stop-color="#35C477"/><stop offset="1" stop-color="#14783F"/></linearGradient>
+      <linearGradient id="g1Label" x1="16" y1="24" x2="32" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#F8FFF9"/><stop offset="1" stop-color="#DDF6E7"/></linearGradient>
+    </defs>
+    <ellipse cx="24" cy="42" rx="12" ry="3" fill="#1F9D55" opacity=".16"/>
+    <rect x="12" y="15" width="24" height="26" rx="5" fill="url(#g1Body)" stroke="#1F9D55" stroke-width="1.8"/>
+    <rect x="10.5" y="11" width="27" height="6" rx="3" fill="url(#g1Lid)" stroke="#14783F" stroke-width="1.6"/>
+    <rect x="15" y="23" width="18" height="11" rx="2.5" fill="url(#g1Label)" stroke="#1F9D55" stroke-width="1.2"/>
+    <circle cx="24" cy="28.5" r="3.2" fill="#27B365"/>
+    <path d="M24 25.5c1.6 1 2.5 2.3 2.5 4" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
+    <path d="M17 37c4.5 1.2 9.5 1.2 14 0" stroke="#1F9D55" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>
+  </svg>`,
+  mk:`<svg viewBox="0 0 48 48" fill="none">
+    <defs>
+      <linearGradient id="mkBody" x1="17" y1="10" x2="31" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F1FBF5"/><stop offset="1" stop-color="#D4F1E0"/></linearGradient>
+      <linearGradient id="mkCap" x1="19" y1="7" x2="29" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#38C97A"/><stop offset="1" stop-color="#14783F"/></linearGradient>
+      <linearGradient id="mkLabel" x1="16" y1="24" x2="32" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#2FBF6F"/><stop offset="1" stop-color="#14783F"/></linearGradient>
+    </defs>
+    <ellipse cx="24" cy="42" rx="11" ry="3" fill="#1F9D55" opacity=".16"/>
+    <path d="M19 10h10v5l3 5v19c0 2.2-1.8 4-4 4h-8c-2.2 0-4-1.8-4-4V20l3-5v-5z" fill="url(#mkBody)" stroke="#1F9D55" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="19" y="7" width="10" height="4.5" rx="2" fill="url(#mkCap)" stroke="#14783F" stroke-width="1.4"/>
+    <rect x="16.5" y="24" width="15" height="11" rx="3" fill="url(#mkLabel)"/>
+    <path d="M24 26.5c2 1.7 3 3.4 3 5.1 0 2.1-1.4 3.4-3 3.4s-3-1.3-3-3.4c0-1.7 1-3.4 3-5.1z" fill="#FFFFFF"/>
+    <path d="M20 18.5c1.5 1 2.5 2.4 2.5 4" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+  </svg>`,
+  sw:`<svg viewBox="0 0 48 48" fill="none">
+    <defs>
+      <linearGradient id="swWrap" x1="12" y1="14" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#35C477"/><stop offset="1" stop-color="#14783F"/></linearGradient>
+      <linearGradient id="swBar" x1="17" y1="17" x2="31" y2="33" gradientUnits="userSpaceOnUse"><stop stop-color="#A86B45"/><stop offset="1" stop-color="#6F4228"/></linearGradient>
+    </defs>
+    <ellipse cx="24" cy="41.5" rx="12" ry="3" fill="#1F9D55" opacity=".16"/>
+    <rect x="12" y="14" width="24" height="22" rx="5" fill="url(#swWrap)" stroke="#14783F" stroke-width="1.8"/>
+    <path d="M12 20h24M12 30h24" stroke="#FFFFFF" stroke-width="1.5" opacity=".55"/>
+    <rect x="17" y="17.5" width="14" height="15" rx="2" fill="url(#swBar)" stroke="#5B3A24" stroke-width="1.2"/>
+    <path d="M22 17.5v15M27 17.5v15M17 22.5h14M17 27.5h14" stroke="#5B3A24" stroke-width="1" opacity=".5"/>
+    <path d="M15 17.5c1.5.8 3 .8 4.5 0" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+  </svg>`,
+  ch:`<svg viewBox="0 0 48 48" fill="none">
+    <defs>
+      <linearGradient id="chBody" x1="18" y1="11" x2="30" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EEFBF4"/><stop offset="1" stop-color="#CFEFE0"/></linearGradient>
+      <linearGradient id="chCap" x1="18" y1="11" x2="30" y2="16" gradientUnits="userSpaceOnUse"><stop stop-color="#38C97A"/><stop offset="1" stop-color="#14783F"/></linearGradient>
+      <linearGradient id="chLabel" x1="16" y1="26" x2="32" y2="39" gradientUnits="userSpaceOnUse"><stop stop-color="#2FBF6F"/><stop offset="1" stop-color="#14783F"/></linearGradient>
+    </defs>
+    <ellipse cx="24" cy="42" rx="11" ry="3" fill="#1F9D55" opacity=".16"/>
+    <path d="M18 15h12v5l3 6v14c0 2.2-1.8 4-4 4H19c-2.2 0-4-1.8-4-4V26l3-6v-5z" fill="url(#chBody)" stroke="#1F9D55" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="18" y="11" width="12" height="4.5" rx="2" fill="url(#chCap)" stroke="#14783F" stroke-width="1.4"/>
+    <path d="M16.5 27h15v9c0 1.8-1.2 3-3 3h-9c-1.8 0-3-1.2-3-3v-9z" fill="url(#chLabel)"/>
+    <circle cx="21" cy="31" r="2" fill="#FFFFFF" opacity=".9"/><circle cx="27" cy="30" r="1.4" fill="#FFFFFF" opacity=".9"/><circle cx="25" cy="34" r="1.6" fill="#FFFFFF" opacity=".8"/>
+    <circle cx="34" cy="18" r="2.2" fill="#FFFFFF" stroke="#1F9D55" stroke-width="1.1" opacity=".9"/>
+    <circle cx="37" cy="24" r="1.4" fill="#FFFFFF" stroke="#1F9D55" stroke-width="1" opacity=".8"/>
+  </svg>`,
+  all:`<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="2" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="2" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="2" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="2" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.8"/></svg>`
 };
 
-let lang = (function () {
-  try { return localStorage.getItem('language') || 'ru'; } catch (e) { return 'ru'; }
-})();
+const PRODUCTS = [
+  { id:'p40', cat:'ch', emoji:'🧼', img:'40.jpg', tg:'Собуни Fa Yoghurt', ru:'Мыло Fa Yoghurt', en:'Fa Yoghurt Soap', w:'1 дона', price:8, oldPrice:0, desc:'Собуни хушбӯй бо йогурт ва бодом.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+  { id:'p41', cat:'ch', emoji:'🧴', img:'41.jpg', tg:'Спрей Secret Family', ru:'Спрей Secret Family', en:'Secret Family Spray', w:'500 мл', price:18, oldPrice:0, desc:'Воситаи тозакунии шиша ва сатҳҳо.', comp:'Сурфактантҳо.', indic:'Барои тоза кардани шиша.' },
+  { id:'p42', cat:'ch', emoji:'🧻', img:'42.jpg', tg:'Салфеткаҳои MIX Classic', ru:'Салфетки MIX Classic', en:'MIX Classic Wipes', w:'1 дона', price:10, oldPrice:0, desc:'Салфеткаҳои намнок.', comp:'Матоъ, об.', indic:'Барои тоза кардан.' },
+  { id:'p43', cat:'ch', emoji:'🧻', img:'43.jpg', tg:'Салфеткаҳои Season (Клубника)', ru:'Салфетки Season (Клубника)', en:'Season Wipes Strawberry', w:'1 дона', price:10, oldPrice:0, desc:'Салфеткаҳои намнок бе спирт.', comp:'Матоъ, об.', indic:'Барои тоза кардан.' },
+  { id:'p44', cat:'ch', emoji:'🧻', img:'44.jpg', tg:'Салфеткаҳои Do IT', ru:'Салфетки Do IT', en:'Do IT Wipes', w:'120 дона', price:12, oldPrice:0, desc:'Салфеткаҳои намнок Alcohol Free.', comp:'Матоъ, об.', indic:'Барои тоза кардан.' },
+  { id:'p45', cat:'ch', emoji:'🧻', img:'45.jpg', tg:'Салфеткаҳои Season (Арбуз)', ru:'Салфетки Season (Арбуз)', en:'Season Wipes Watermelon', w:'1 дона', price:10, oldPrice:0, desc:'Салфеткаҳои намнок бе спирт.', comp:'Матоъ, об.', indic:'Барои тоза кардан.' },
+  { id:'p46', cat:'ch', emoji:'🧴', img:'46.jpg', tg:'Моеъи зарфшӯӣ Ramis (зард)', ru:'Средство для посуды Ramis (жёлтое)', en:'Ramis Dishwashing Liquid Yellow', w:'1000 мл', price:18, oldPrice:0, desc:'Моеъи зарфшӯӣ бо глицерин.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
+  { id:'p47', cat:'ch', emoji:'🧴', img:'47.jpg', tg:'Моеъи зарфшӯӣ Fayz (сафед)', ru:'Средство для посуды Fayz (белое)', en:'Fayz Dishwashing Liquid White', w:'1 кг', price:16, oldPrice:0, desc:'Моеъи зарфшӯӣ.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
+  { id:'p48', cat:'ch', emoji:'🧴', img:'48.jpg', tg:'Моеъи зарфшӯӣ Ramis (сабз)', ru:'Средство для посуды Ramis (зелёное)', en:'Ramis Dishwashing Liquid Green', w:'1000 мл', price:18, oldPrice:0, desc:'Моеъи зарфшӯӣ бо глицерин.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
+  { id:'p49', cat:'ch', emoji:'🧴', img:'49.jpg', tg:'Моеъи зарфшӯӣ Fayz (зард)', ru:'Средство для посуды Fayz (жёлтое)', en:'Fayz Dishwashing Liquid Yellow', w:'1 кг', price:16, oldPrice:0, desc:'Моеъи зарфшӯӣ.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
+  { id:'p50', cat:'ch', emoji:'🧴', img:'50.jpg', tg:'Моеъи зарфшӯӣ Fayz (сафед)', ru:'Средство для посуды Fayz (белое)', en:'Fayz Dishwashing Liquid White', w:'1 кг', price:16, oldPrice:0, desc:'Моеъи зарфшӯӣ.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
+  { id:'p51', cat:'ch', emoji:'🧴', img:'51.jpg', tg:'Моеъи зарфшӯӣ Ramis (гулобӣ)', ru:'Средство для посуды Ramis (розовое)', en:'Ramis Dishwashing Liquid Pink', w:'1000 мл', price:18, oldPrice:0, desc:'Моеъи зарфшӯӣ бо глицерин.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
+  { id:'p52', cat:'ch', emoji:'🧴', img:'52.jpg', tg:'Моеъи зарфшӯӣ AVE', ru:'Средство для посуды AVE', en:'AVE Dishwashing Liquid', w:'500 мл', price:15, oldPrice:0, desc:'Моеъи зарфшӯӣ бо бӯи себ.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
+  { id:'p53', cat:'ch', emoji:'🧴', img:'53.jpg', tg:'Моеъи зарфшӯӣ Romi\'s', ru:'Средство для посуды Romi\'s', en:'Romi\'s Dishwashing Liquid', w:'1 кг', price:17, oldPrice:0, desc:'Моеъи зарфшӯӣ.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
+  { id:'p54', cat:'ch', emoji:'🧴', img:'54.jpg', tg:'Моеъи зарфшӯӣ Ramis (гулобӣ)', ru:'Средство для посуды Ramis (розовое)', en:'Ramis Dishwashing Liquid Pink', w:'1000 мл', price:18, oldPrice:0, desc:'Моеъи зарфшӯӣ бо глицерин.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
+  { id:'p55', cat:'ch', emoji:'🧼', img:'55.jpg', tg:'Собуни бебе Chance', ru:'Мыло bebe Chance', en:'bebe Chance Baby Soap', w:'70 г', price:8, oldPrice:0, desc:'Собуни намноккунанда барои кӯдакон.', comp:'Равғанҳои табиӣ.', indic:'Барои шустани кӯдакон.' },
+  { id:'p56', cat:'ch', emoji:'🧴', img:'56.jpg', tg:'Моеъи зарфшӯӣ Home Plus (сурх)', ru:'Средство для посуды Home Plus (красное)', en:'Home Plus Dishwashing Red', w:'1 л', price:20, oldPrice:0, desc:'Моеъи зарфшӯӣ Diamond.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
+  { id:'p57', cat:'ch', emoji:'🧴', img:'57.jpg', tg:'Моеъи зарфшӯӣ Home Plus (бунафш)', ru:'Средство для посуды Home Plus (фиолетовое)', en:'Home Plus Dishwashing Purple', w:'1 л', price:20, oldPrice:0, desc:'Моеъи зарфшӯӣ Diamond Grape.', comp:'Сурфактантҳо.', indic:'Барои зарфҳо.' },
+  { id:'p58', cat:'ch', emoji:'🧼', img:'58.jpg', tg:'Собуни бебе Chance (3 дона)', ru:'Мыло bebe Chance (3 шт)', en:'bebe Chance Baby Soap 3pcs', w:'3 дона', price:22, oldPrice:0, desc:'Собуни намноккунанда барои кӯдакон.', comp:'Равғанҳои табиӣ.', indic:'Барои шустани кӯдакон.' },
+  { id:'p59', cat:'ch', emoji:'🧼', img:'59.jpg', tg:'Собуни Dazhou (3 дона)', ru:'Мыло Dazhou (3 шт)', en:'Dazhou Beauty Soap 3pcs', w:'3 дона', price:15, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+  { id:'p60', cat:'ch', emoji:'🧼', img:'60.jpg', tg:'Собуни PEZHMAN (3 дона)', ru:'Мыло PEZHMAN (3 шт)', en:'PEZHMAN Soap 3pcs', w:'3 дона', price:15, oldPrice:0, desc:'Собуни гигиеникӣ.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+  { id:'p61', cat:'ch', emoji:'🧴', img:'61.jpg', tg:'Кондиционери Ramis', ru:'Кондиционер Ramis', en:'Ramis Fabric Softener', w:'1 л', price:18, oldPrice:0, desc:'Кондиционери либос.', comp:'Сурфактантҳо.', indic:'Барои либос.' },
+  { id:'p62', cat:'ch', emoji:'🧴', img:'62.jpg', tg:'Гели шустушӯӣ Ramis', ru:'Гель для стирки Ramis', en:'Ramis Laundry Gel', w:'1 л', price:25, oldPrice:0, desc:'Гели шустушӯӣ универсалӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+  { id:'p63', cat:'ch', emoji:'🧼', img:'63.jpg', tg:'Собуни Dazhou (3 дона)', ru:'Мыло Dazhou (3 шт)', en:'Dazhou Beauty Soap 3pcs', w:'3 дона', price:15, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+  { id:'p64', cat:'ch', emoji:'🧺', img:'64.jpg', tg:'Парашоки Ariel', ru:'Порошок Ariel', en:'Ariel Powder', w:'3 кг', price:65, oldPrice:0, desc:'Парашоки шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+  { id:'p65', cat:'ch', emoji:'🧺', img:'65.jpg', tg:'Парашоки Home Plus', ru:'Порошок Home Plus', en:'Home Plus Powder', w:'3 кг', price:55, oldPrice:0, desc:'Парашоки шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+  { id:'p66', cat:'ch', emoji:'🧺', img:'66.jpg', tg:'Парашоки Fayz Super Clean', ru:'Порошок Fayz Super Clean', en:'Fayz Super Clean Powder', w:'3 кг', price:50, oldPrice:0, desc:'Парашоки шустушӯӣ дастӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+  { id:'p67', cat:'ch', emoji:'🧺', img:'67.jpg', tg:'Парашоки WAZIRI', ru:'Порошок WAZIRI', en:'WAZIRI Powder', w:'1 дона', price:45, oldPrice:0, desc:'Парашоки шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+  { id:'p68', cat:'ch', emoji:'🧺', img:'68.jpg', tg:'Парашоки Ariel', ru:'Порошок Ariel', en:'Ariel Powder', w:'3 кг', price:65, oldPrice:0, desc:'Парашоки шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+  { id:'p69', cat:'ch', emoji:'🧼', img:'69.jpg', tg:'Собуни 72%', ru:'Мыло 72%', en:'72% Laundry Soap', w:'1 дона', price:7, oldPrice:0, desc:'Собуни маишӣ.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+  { id:'p70', cat:'ch', emoji:'🧺', img:'70.jpg', tg:'Парашоки AVE Fabric Care', ru:'Порошок AVE Fabric Care', en:'AVE Fabric Care Powder', w:'3 кг', price:55, oldPrice:0, desc:'Парашоки шустушӯӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+  { id:'p71', cat:'ch', emoji:'🧺', img:'71.jpg', tg:'Парашоки Home Plus Color', ru:'Порошок Home Plus Color', en:'Home Plus Color Powder', w:'3 кг', price:55, oldPrice:0, desc:'Парашоки шустушӯӣ барои либосҳои ранга.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+  { id:'p72', cat:'ch', emoji:'🧼', img:'72.jpg', tg:'Собуни PARISA', ru:'Мыло PARISA', en:'PARISA Family Soap', w:'1 дона', price:7, oldPrice:0, desc:'Собуни оилавӣ.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+  { id:'p73', cat:'ch', emoji:'🧼', img:'73.jpg', tg:'Собуни Москва', ru:'Мыло Москва', en:'Moscow Soap', w:'1 дона', price:7, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+  { id:'p74', cat:'ch', emoji:'🧼', img:'74.jpg', tg:'Собуни KRIS Romance (2 дона)', ru:'Мыло KRIS Romance (2 шт)', en:'KRIS Romance Soap 2pcs', w:'2 дона', price:12, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+  { id:'p75', cat:'ch', emoji:'🧺', img:'75.jpg', tg:'Парашоки Spif', ru:'Порошок Spif', en:'Spif Powder', w:'450 г', price:12, oldPrice:0, desc:'Парашоки шустушӯӣ дастӣ.', comp:'Сурфактантҳо.', indic:'Барои шустани либос.' },
+  { id:'p76', cat:'ch', emoji:'🧼', img:'76.jpg', tg:'Собуни AROMA Mix', ru:'Мыло AROMA Mix', en:'AROMA Mix Soap', w:'1 дона', price:7, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+  { id:'p77', cat:'ch', emoji:'🧼', img:'77.jpg', tg:'Собуни Royal Lather (2 дона)', ru:'Мыло Royal Lather (2 шт)', en:'Royal Lather Soap 2pcs', w:'2 дона', price:14, oldPrice:0, desc:'Собуни хушбӯй Emerald Green.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+  { id:'p78', cat:'ch', emoji:'🧼', img:'78.jpg', tg:'Собуни Dazhou (3 дона)', ru:'Мыло Dazhou (3 шт)', en:'Dazhou Beauty Soap 3pcs', w:'3 дона', price:15, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' },
+  { id:'p79', cat:'ch', emoji:'🧼', img:'79.jpg', tg:'Собуни KRIS Elegance (2 дона)', ru:'Мыло KRIS Elegance (2 шт)', en:'KRIS Elegance Soap 2pcs', w:'2 дона', price:12, oldPrice:0, desc:'Собуни хушбӯй.', comp:'Равғанҳои табиӣ.', indic:'Барои шустан.' }
+];
+const byId = id => PRODUCTS.find(p => p.id === id);
 
-function t(key) {
-  if (I18N[lang] && I18N[lang][key]) return I18N[lang][key];
-  if (I18N.ru[key]) return I18N.ru[key];
-  return key;
-}
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
-function applyLanguage(next) {
-  lang = next === 'tj' ? 'tj' : 'ru';
-  try { localStorage.setItem('language', lang); } catch (e) {}
-  document.documentElement.setAttribute('lang', lang === 'tj' ? 'tg' : 'ru');
+let state={cart:load(LS.cart,{}),favs:load(LS.favs,[]),theme:localStorage.getItem(LS.theme)||'light',lang:localStorage.getItem(LS.lang)||'tg',profile:load(LS.profile,{name:'',phone:'',address:'',avatar:''}),page:'home',cat:'all',q:'',searchMode:false};
+let sortBy='def',fromPop=false,homeLoading=false;
+const pageScroll = {};
+const D=()=>I18N[state.lang];
+const t=k=>D()[k]||k;
+const count=()=>Object.values(state.cart).reduce((a,b)=>a+b,0);
+const subtotal=()=>Object.entries(state.cart).reduce((s,[id,q])=>{const p=byId(id);return s+(p?p.price*q:0)},0);
+const fee=s=>s>=FREE?0:FEE;
 
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const v = t(el.dataset.i18n);
-    if (v) el.textContent = v;
-  });
-  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-    const v = t(el.dataset.i18nPh);
-    if (v) el.placeholder = v;
-  });
-  document.querySelectorAll('[data-i18n-title]').forEach(el => {
-    const v = t(el.dataset.i18nTitle);
-    if (v) el.title = v;
-  });
+/* ===== ПОГОДА: СНЕГ / ДОЖДЬ ===== */
+let weatherMode=localStorage.getItem(LS.weather)||'off';
+let wCanvas,wCtx,wParts=[],wAnim=null;
 
-  document.querySelectorAll('#langBtn, #langBtnMob').forEach(btn => {
-    if (btn) btn.textContent = lang === 'ru' ? 'RU' : 'TJ';
-  });
-
-  renderAll();
-
-  const rm = document.getElementById('reportsModal');
-  if (rm && !rm.classList.contains('hidden')) renderReports();
-
-  const pm = document.getElementById('paymentsModal');
-  if (pm && !pm.classList.contains('hidden')) renderPaymentsTable();
-}
-
-function applyTheme(theme) {
-  const isDark = theme !== 'light';
-  document.documentElement.classList.toggle('dark', isDark);
-  try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
-  document.querySelectorAll('#themeBtn, #themeBtnMob').forEach(btn => {
-    if (btn) btn.textContent = isDark ? '☀️' : '🌙';
-  });
-}
-
-/* =========================================================
-   АВТОРИЗАЦИЯ
-   ========================================================= */
-const ACCESS_PASSWORD = '181279';
-const STORAGE_KEY = 'sso_manager_token';
-const STORAGE_VALUE = 'verified_true';
-
-(function initAuth() {
-  const loginScreen = document.getElementById('loginScreen');
-  const form = document.getElementById('loginForm');
-  const input = document.getElementById('password');
-  const error = document.getElementById('loginError');
-
-  if (localStorage.getItem(STORAGE_KEY) === STORAGE_VALUE) {
-    loginScreen.classList.add('hidden-login');
-  } else {
-    setTimeout(() => input.focus(), 100);
+function initWeather(){
+  wCanvas=$('weather-canvas');
+  wCtx=wCanvas.getContext('2d');
+  resizeWeather();
+  window.addEventListener('resize',resizeWeather);
+  updateWeatherBtn();
+  if(weatherMode!=='off'){
+    wCanvas.classList.add('show');
+    startWeather();
   }
+}
+function resizeWeather(){
+  if(!wCanvas)return;
+  const dpr=window.devicePixelRatio||1;
+  wCanvas.width=window.innerWidth*dpr;
+  wCanvas.height=window.innerHeight*dpr;
+  wCtx.setTransform(dpr,0,0,dpr,0,0);
+}
+function updateWeatherBtn(){
+  const b=$('weather-btn');
+  if(!b)return;
+  if(weatherMode==='snow'){
+    b.textContent='❄️';
+    b.title='Снег';
+    b.style.background='rgba(100,180,255,.22)';
+  }else if(weatherMode==='rain'){
+    b.textContent='🌧️';
+    b.title='Дождь';
+    b.style.background='rgba(70,150,255,.24)';
+  }else{
+    b.textContent='🌦️';
+    b.title='Погода выкл';
+    b.style.background='';
+  }
+}
+function cycleWeather(){
+  weatherMode=weatherMode==='off'?'snow':(weatherMode==='snow'?'rain':'off');
+  localStorage.setItem(LS.weather,weatherMode);
+  updateWeatherBtn();
+  if(weatherMode==='snow')toast('❄️ Снег');
+  else if(weatherMode==='rain')toast('🌧️ Дождь');
+  else toast('⛅ Погода выключена');
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (input.value === ACCESS_PASSWORD) {
-      localStorage.setItem(STORAGE_KEY, STORAGE_VALUE);
-      loginScreen.classList.add('hidden-login');
-      input.value = '';
-      error.classList.add('hidden');
-    } else {
-      error.classList.remove('hidden');
-      form.classList.remove('shake');
-      void form.offsetWidth;
-      form.classList.add('shake');
-      input.select();
-    }
-  });
-
-  document.querySelectorAll('#logoutBtn, #logoutBtnMob').forEach(btn => {
-    if (btn) {
-      btn.addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_KEY);
-        loginScreen.classList.remove('hidden-login');
-        input.value = '';
-        error.classList.add('hidden');
-        setTimeout(() => input.focus(), 200);
+  if(weatherMode==='off'){
+    wCanvas.classList.remove('show');
+    cancelAnimationFrame(wAnim);
+    wAnim=null;
+    wParts=[];
+    if(wCtx)wCtx.clearRect(0,0,window.innerWidth,window.innerHeight);
+  }else{
+    wCanvas.classList.add('show');
+    initWeatherParts();
+    if(!wAnim)loopWeather();
+  }
+}
+function initWeatherParts(){
+  const W=window.innerWidth,H=window.innerHeight;
+  wParts=[];
+  const num=weatherMode==='snow'?80:120;
+  for(let i=0;i<num;i++){
+    if(weatherMode==='snow'){
+      wParts.push({
+        x:Math.random()*W,
+        y:Math.random()*H,
+        r:1.6+Math.random()*2.8,
+        vy:0.8+Math.random()*1.9,
+        vx:-0.5+Math.random()*1.0,
+        a:0.55+Math.random()*0.4,
+        ph:Math.random()*Math.PI*2
+      });
+    }else{
+      wParts.push({
+        x:Math.random()*W,
+        y:Math.random()*H,
+        len:12+Math.random()*18,
+        vy:11+Math.random()*9,
+        vx:-2.8+Math.random()*1.4,
+        a:0.35+Math.random()*0.45
       });
     }
-  });
-})();
-
-/* =========================================================
-   БАЗА ДАННЫХ (ТУТ ВПИСЫВАЙТЕ НОМЕРА ТЕЛЕФОНОВ)
-   ========================================================= */
-const OCCUPIED = [
-  /* ==================== БЛОК А ==================== */
-  {block:'А', number:'8/4', name:'№63 Мирзозода Рухулло Саид', phone:'+992938440607', area:50.0, price:5000, roomAmount:250000, paid:36000, baqiya:214000, history:[
-    {m:'2026-10',v:28000},{m:'2026-11',v:4000},{m:'2026-12',v:4000}
-  ]},
-  {block:'А', number:'7/4', name:'№50 Чумахмедова Мавлуда Абдур', phone:'+992884822323', area:50.0, price:4500, roomAmount:225000, paid:16000, baqiya:209000, history:[
-    {m:'2026-07',v:9000},{m:'2026-08',v:1500},{m:'2026-09',v:2500},{m:'2026-12',v:3000}
-  ]},
-  {block:'А', number:'6/4', name:'№55 Назаров Ривочиддин Серг', phone:'+992938333436', area:50.0, price:500, roomAmount:250000, paid:80000, baqiya:170000, history:[
-    {m:'2026-06',v:50000},{m:'2026-07',v:11200},{m:'2026-08',v:5800},{m:'2026-09',v:6000},{m:'2026-11',v:7000}
-  ]},
-  {block:'А', number:'5/3', name:'№53 Нозимов Бекижон Абдушари', phone:'+992936006288', area:70.5, price:4500, roomAmount:317250, paid:45060, baqiya:272190, history:[
-    {m:'2026-08',v:9000},{m:'2026-09',v:9000},{m:'2026-10',v:9020},{m:'2026-11',v:9020},{m:'2026-12',v:9020}
-  ]},
-
-{block:'А', number:'4/6', name:'№74 Сангов Илхомуддин Боронович', phone:'+992887005703', area:73.0, price:5500, roomAmount:401500, paid:0, baqiya:401500, history:[
- 
-  ]},
-
-  {block:'А', number:'4/2', name:'№48 Шарифзода Далер Ахтамчон', phone:'+992883393636', area:69.3, price:5000, roomAmount:346500, paid:82600, baqiya:263900, history:[
-    {m:'2026-06',v:30000},{m:'2026-07',v:6600},{m:'2026-08',v:6500},{m:'2026-09',v:6600},{m:'2026-10',v:32900}
-  ]},
-  {block:'А', number:'3/3', name:'№25 Хабибова Сайпочо Карим', phone:'+992937045168', area:70.5, price:5000, roomAmount:352500, paid:172500, baqiya:180000, history:[
-    {m:'2026-02',v:102500},{m:'2026-08',v:8334},{m:'2026-09',v:20000},{m:'2026-10',v:10000},{m:'2026-11',v:8334},{m:'2026-12',v:23332}
-  ]},
-  {block:'А', number:'3/6', name:'№19 Бекназаров Музаффар Саит..', phone:'+992900650362', area:70.5, price:5500, roomAmount:387750, paid:221725, baqiya:166025, history:[
-    {m:'2025-12',v:138945},{m:'2026-03',v:7540},{m:'2026-04',v:7540},{m:'2026-05',v:7540},{m:'2026-06',v:30160},{m:'2026-10',v:15000},{m:'2026-12',v:15000}
-  ]},
-  {block:'А', number:'1/1', name:'№16 Хомидов Аличон Мукимчон', phone:'+992937455051', area:120.0, price:12000, roomAmount:1440000, paid:723847, baqiya:716153, history:[
-    {m:'2025-11',v:300000},{m:'2025-12',v:35100},{m:'2026-01',v:36000},{m:'2026-02',v:36300},{m:'2026-03',v:34500},{m:'2026-04',v:41600},{m:'2026-05',v:38060},{m:'2026-06',v:34957},{m:'2026-07',v:32000},{m:'2026-08',v:103230},{m:'2026-11',v:32100}
-  ]},
-  {block:'А', number:'1/2', name:'№23 Сангов Илхомуддин Боронович', phone:'+992887005703', area:425.0, price:10500, roomAmount:4462500, paid:2112122, baqiya:2350378, history:[
-    {m:'2026-01',v:1338750},{m:'2026-03',v:178000},{m:'2026-04',v:86500},{m:'2026-05',v:90000},{m:'2026-06',v:82000},{m:'2026-07',v:85000},{m:'2026-11',v:251872}
-  ]},
-  {block:'А', number:'1/3', name:'№23 Сангов Илхомуддин Боронович', phone:'+992887005703', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
-  {block:'А', number:'1/4', name:'№23 Сангов Илхомуддин Боронович', phone:'+992887005703', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
-  {block:'А', number:'1/5', name:'№23 Сангов Илхомуддин Боронович', phone:'+992887005703', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
-  {block:'А', number:'1/6', name:'№22 Начимов Рахматулло Абдук', phone:'+992931909191', area:100.0, price:11000, roomAmount:1100000, paid:344000, baqiya:766000, history:[
-    {m:'2026-01',v:150000},{m:'2026-02',v:20000},{m:'2026-03',v:20000},{m:'2026-04',v:20000},{m:'2026-05',v:20000},{m:'2026-06',v:23000},{m:'2026-07',v:20000},{m:'2026-09',v:61000}
-  ]},
-  {block:'А', number:'1/7', name:'№6 Розиков Сайжамил Чалил', phone:'+992110998484', area:120.0, price:1200, roomAmount:1327639, paid:599310, baqiya:728329, history:[
-    {m:'2025-08',v:345000},{m:'2025-09',v:9350},{m:'2025-10',v:15725},{m:'2025-11',v:18600},{m:'2025-12',v:18600},{m:'2026-01',v:23375},{m:'2026-02',v:19000},{m:'2026-03',v:19200},
-    {m:'2026-04',v:18700},{m:'2026-05',v:18560},{m:'2026-06',v:34000},{m:'2026-10',v:30000},{m:'2026-11',v:20000}
-  ]},
-
-  {block:'А', number:'0/2', name:'№74 Сангов Илхомуддин Боронович', phone:'+992887005703', area:135.0, price:10000, roomAmount:1350000, paid:0, baqiya:1350000, history:[
- 
-  ]},
-
-  /* ==================== БЛОК Б ==================== */
-  {block:'Б', number:'9/5', name:'№35 Хомидов Аличон Муким', phone:'+992937455051', area:49.8, price:4000, roomAmount:200000, paid:102000, baqiya:98000, history:[
-    {m:'2026-04',v:50000},{m:'2026-05',v:6000},{m:'2026-06',v:6000},{m:'2026-08',v:10000},{m:'2026-09',v:10000},{m:'2026-10',v:10000},{m:'2026-11',v:10000}
-  ]},
-  {block:'Б', number:'8/3', name:'№62 Муминзода Мухаммадсолех', phone:'+992918485980', area:70.5, price:4920, roomAmount:346860, paid:36000, baqiya:310860, history:[
-    {m:'2026-10',v:10000},{m:'2026-11',v:12000},{m:'2026-12',v:7000},,{m:'2026-12',v:7000}
-  ]},
-  {block:'Б', number:'8/5', name:'№40 Каримова Матлубахон Джур', phone:'+992', area:49.8, price:4000, roomAmount:200000, paid:200000, baqiya:0, history:[
-    {m:'2026-05',v:80000},{m:'2026-06',v:60000},{m:'2026-10',v:30000},{m:'2026-12',v:16000},{m:'2026-12',v:14000}
-  ]},
-  {block:'Б', number:'7/4', name:'№52 Мухритдинов Одилжон Ак', phone:'+992', area:50.0, price:4300, roomAmount:215000, paid:165000, baqiya:50000, history:[
-    {m:'2026-07',v:150000},{m:'2026-08',v:5000},{m:'2026-09',v:10000}
-  ]},
-  {block:'Б', number:'7/5', name:'№61 Сангаков Убайдулло Рахматуллоевич', phone:'+9929774596283', area:50.0, price:5000, roomAmount:250000, paid:107450, baqiya:142550, history:[
-    {m:'2026-10',v:82800},{m:'2026-11',v:10650},{m:'2026-12',v:14000}
-  ]},
-  {block:'Б', number:'6/7', name:'№66 Додарбеков Рахмончон Карим', phone:'+992931171997', area:69.3, price:4850, roomAmount:360000, paid:139500, baqiya:220500, history:[
-    {m:'2026-11',v:108000},{m:'2026-12',v:31500}
-  ]},
-  {block:'Б', number:'6/8', name:'№46 Жураев Абдухолик Махм', phone:'+992938140909', area:66.5, price:4800, roomAmount:319200, paid:189200, baqiya:130000, history:[
-    {m:'2026-06',v:100000},{m:'2026-07',v:5000},{m:'2026-08',v:30000},{m:'2026-12',v:24200}
-  ]},
-  {block:'Б', number:'5/3', name:'№51 Шарипов Мухаммадчон Саф', phone:'+79242046097', area:70.5, price:4500, roomAmount:317250, paid:177000, baqiya:140250, history:[
-    {m:'2026-07',v:100000},{m:'2026-08',v:10000},{m:'2026-09',v:10000},{m:'2026-10',v:37000},{m:'2026-12',v:20000}
-  ]},
-   {block:'Б', number:'5/2', name:'№69 Фозилов Зикруллох Мулочонович', phone:'+992937062546', area:70.5, price:5500, roomAmount:387750, paid:53000, baqiya:334750, history:[
-    {m:'2026-11',v:38000}, {m:'2026-12',v:15000}
-  ]},
-  {block:'Б', number:'5/4', name:'№38 Асроров Муродбек Давлат', phone:'+79955578869', area:49.8, price:4317, roomAmount:215000, paid:106027, baqiya:108973, history:[
-    {m:'2026-04',v:64000},{m:'2026-05',v:6017},{m:'2026-06',v:6000},{m:'2026-07',v:6000},{m:'2026-08',v:6010},{m:'2026-09',v:6000},{m:'2026-10',v:6000},{m:'2026-11',v:6000}
-  ]},
-  {block:'Б', number:'5/5', name:'№42 Шамсов Саймуддин Ахлид', phone:'+992937878007', area:49.8, price:5000, roomAmount:250000, paid:145000, baqiya:105000, history:[
-    {m:'2026-05',v:123000},{m:'2026-10',v:22000}
-  ]},
-  {block:'В', number:'5/5', name:'№44 Фозилов Хадятулло Шамс', phone:'+992', area:125.0, price:5300, roomAmount:662500, paid:260000, baqiya:402500, history:[
-    {m:'2026-05',v:180000},{m:'2026-10',v:73000},{m:'2026-12',v:7000}
-  ]},
-  {block:'В', number:'5/6', name:'№44 Фозилов Хадятулло Шамс', phone:'+992', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
-  {block:'Б', number:'4/4', name:'№11 Сафаров Сангак Рач', phone:'+992', area:49.8, price:4000, roomAmount:200000, paid:200000, baqiya:0, history:[
-    {m:'2025-11',v:100000},{m:'2025-12',v:74000},{m:'2026-06',v:25000}
-  ]},
-  {block:'Б', number:'4/5', name:'№101 Караев Шерали', phone:'', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
-  {block:'Б', number:'4/6', name:'№37 Умронов Амрулло Диловар', phone:'+992938383238', area:70.5, price:5000, roomAmount:352500, paid:200000, baqiya:152500, history:[
-    {m:'2026-04',v:200000}
-  ]},
-  {block:'Б', number:'5/8', name:'№54 Икромов Умар Толибович', phone:'+7474697799', area:66.5, price:4850, roomAmount:322525, paid:72500, baqiya:253025, history:[
-    {m:'2026-07',v:22500},{m:'2026-08',v:12500},{m:'2026-09',v:12500},{m:'2026-10',v:12500},{m:'2026-11',v:12500}
-  ]},
-  {block:'Б', number:'3/2', name:'№100 Муминов Зайнин Абдурахимович', phone:'', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
-  {block:'Б', number:'3/5', name:'№101 Караев Шерали', phone:'', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
-  {block:'Б', number:'3/6', name:'№102 Абулозода Манучехр', phone:'', area:0, price:0, roomAmount:0, paid:0, baqiya:1, history:[]},
-  {block:'Б', number:'3/7', name:'№36 Сафаров Мирзоназар Саймуза', phone:'+992931985678', area:69.3, price:5200, roomAmount:360360, paid:200676, baqiya:159694, history:[
-    {m:'2026-04',v:120000},{m:'2026-05',v:10023},{m:'2026-06',v:10607},{m:'2026-07',v:12530},{m:'2026-08',v:11504},{m:'2026-09',v:12012},{m:'2026-10',v:12000},{m:'2026-11',v:12000}
-  ]},
-  {block:'Б', number:'3/8', name:'№65 Акобиров Махсудчон Махмудович', phone:'+992934028281', area:66.5, price:5900, roomAmount:392350, paid:179560, baqiya:212790, history:[
-    {m:'2026-11',v:137000},{m:'2026-11',v:31920},{m:'2026-12',v:10640}
-  ]},
-  {block:'Б', number:'1/1', name:'№24 Качулов Махмадхуча Юсуф', phone:'+992934466444', area:120.0, price:1100, roomAmount:1320000, paid:1040000, baqiya:280000, history:[
-    {m:'2026-02',v:840000},{m:'2026-11',v:200000}
-  ]},
-  {block:'Б', number:'1/2', name:'№7 Точибаева Мухабатхон', phone:'+992931203600', area:120.0, price:1200, roomAmount:1327639, paid:632139, baqiya:695500, history:[
-    {m:'2025-08',v:200000},{m:'2025-09',v:37400},{m:'2025-10',v:40529},{m:'2025-11',v:37200},{m:'2025-12',v:27900},{m:'2026-01',v:37400},{m:'2026-02',v:33250},{m:'2026-03',v:38400},{m:'2026-04',v:28050},{m:'2026-05',v:31650},{m:'2026-06',v:25000},{m:'2026-07',v:35360},{m:'2026-10',v:30000},{m:'2026-11',v:30000}
-  ]},
-  {block:'Б', number:'1/3', name:'№15 Хомидов Аличон Муким', phone:'+992937455051', area:70.0, price:11500, roomAmount:805000, paid:666690, baqiya:138310, history:[
-    {m:'2025-11',v:200000},{m:'2025-12',v:72500},{m:'2026-01',v:15000},{m:'2026-02',v:45000},{m:'2026-03',v:20000},{m:'2026-04',v:80000},{m:'2026-05',v:73000},{m:'2026-08',v:15000},{m:'2026-09',v:15000},{m:'2026-10',v:41290},{m:'2026-11',v:15000},{m:'2026-12',v:74900}
-  ]},
-  {block:'Б', number:'1/4', name:'№24 Шарипов Шамсиддин Саид', phone:'+992930223322', area:120.0, price:1200, roomAmount:1440000, paid:370000, baqiya:1070000, history:[
-    {m:'2026-01',v:150000},{m:'2026-02',v:20000},{m:'2026-03',v:20000},{m:'2026-04',v:15000},{m:'2026-05',v:15000},{m:'2026-06',v:50000},{m:'2026-07',v:20000},{m:'2026-08',v:15000},{m:'2026-10',v:45000},{m:'2026-11',v:20000}
-  ]},
-  {block:'Б', number:'1/5', name:'№58 Эмомов Чума Халил', phone:'+992937006694', area:120.0, price:12000, roomAmount:1440000, paid:500000, baqiya:940000, history:[
-    {m:'2026-08',v:180000},{m:'2026-09',v:120000},{m:'2026-10',v:100000},{m:'2026-11',v:100000}
-  ]},
-  {block:'Б', number:'0/3', name:'№67 Гуломов Фирдавс Зикруллоевич', phone:'+992', area:18.0, price:9000, roomAmount:162000, paid:150000, baqiya:12000, history:[
-    {m:'2026-11',v:150000}
-  ]},
-
-  /* ==================== Дополнительные (позиции не были в таблице) ==================== */
-  {block:'А', number:'8/8', name:'№70 Абдурахмонов Чумабек Муродбекович', phone:'+992934165355', area:66.5, price:5500, roomAmount:365750, paid:4000, baqiya:361750, history:[
-     {m:'2026-12',v:4000},
-  ]},
-   {m:'2026-12',v:4000},
-  {block:'Б', number:'6/4', name:'№73 Грибель Алеся Ивановна', phone:'+992935003355', area:49.8, price:5800, roomAmount:290000, paid:100000, baqiya:190000, history:[
-    {m:'2026-12',v:100000},
-  ]},
- 
-  {block:'Б', number:'8/1', name:'№71 Собиров Назарали Курбоналиевич', phone:'+992935000626', area:47.0, price:5000, roomAmount:235000, paid:0, baqiya:235000, history:[]},
-  {block:'Б', number:'unknown', name:'Азизов Шукрулло Махмад (непонятный)', phone:'+992', area:0, price:0, roomAmount:0, paid:0, baqiya:0, history:[]},
-
-
-  /* БЛОК В */
-  {block:'В', number:'0/1', name:'№57 Ахмадчонов Зиевиддин Кием', phone:'+992119999565', area:70.0, price:10500, roomAmount:735000, paid:630000, baqiya:105000, history:[
-    {m:'2026-08',v:600000},{m:'2026-09',v:10000},{m:'2026-10',v:10000},{m:'2026-12',v:10000}
-  ]},
-  {block:'В', number:'1/1', name:'№49 Собиров Мусаябджон Махмад', phone:'+992938518787', area:120.0, price:9000, roomAmount:1080000, paid:910000, baqiya:169200, history:[
-    {m:'2026-06',v:105800},{m:'2026-07',v:50000},{m:'2026-07',v:755000}
-  ]},
-  {block:'В', number:'1/2', name:'№43 Азизов Шукрулло Махмад', phone:'+79537852717', area:470.0, price:10500, roomAmount:4935000, paid:1465000, baqiya:3470000, history:[
-    {m:'2026-05',v:1000000},{m:'2026-08',v:465000}
-  ]},
-  {block:'В', number:'1/3', name:'№21 Шодмонзода Шодмон', phone:'+992934477172', area:70.0, price:9286, roomAmount:650020, paid:356000, baqiya:294000, history:[
-    {m:'2026-01',v:200000},{m:'2026-03',v:36000},{m:'2026-04',v:20000},{m:'2026-05',v:20000},{m:'2026-06',v:20000},{m:'2026-08',v:10000},{m:'2026-09',v:15000}
-    ,{m:'2026-11',v:20000} ,{m:'2026-12',v:15000}
-  ]},
-  {block:'В', number:'3/1', name:'№14 Шарипов Киёмудин Шо', phone:'+992937666390', area:47.0, price:4650, roomAmount:218550, paid:218500, baqiya:0, history:[
-    {m:'2025-11',v:135000},{m:'2025-12',v:17000},{m:'2026-03',v:20000},{m:'2026-05',v:20000},{m:'2026-06',v:5000},{m:'2026-11',v:21500}
-  ]},
-  {block:'В', number:'3/2', name:'№64 Абдуллаевв Робия', phone:'+992', area:69.3, price:4000, roomAmount:277200, paid:80000, baqiya:197200, history:[
-    {m:'2026-11',v:80000}
-  ]},
-  {block:'В', number:'3/3', name:'№18 Юлдашев Расулчон Хош', phone:'+992', area:70.5, price:4000, roomAmount:282000, paid:96000, baqiya:186000, history:[
-    {m:'2025-11',v:96000}
-  ]},
-    {block:'В', number:'3/4', name:'№9 Хусаинов Олимчон Мух', phone:'+992934204141', area:49.8, price:5300, roomAmount:263940, paid:227600, baqiya:27230, history:[
-    {m:'2025-09',v:100000},{m:'2025-10',v:9110},{m:'2025-11',v:9110},{m:'2025-12',v:45540},{m:'2026-05',v:9180},{m:'2026-06',v:9110},{m:'2026-07',v:9110},{m:'2026-08',v:9110},{m:'2026-09',v:9110}
-    ,{m:'2026-10',v:9110},{m:'2026-11',v:9110},{m:'2026-12',v:9110}
-  ]},
-  {block:'В', number:'3/5', name:'№12 Юлдашев Расулчон Хоч', phone:'+992987288484', area:49.8, price:4000, roomAmount:199200, paid:86900, baqiya:113100, history:[
-    {m:'2025-10',v:74500},{m:'2025-12',v:12400}
-  ]},
-  {block:'В', number:'3/6', name:'№26 Юсуфов Сабур Талбиев', phone:'+992977812266', area:70.5, price:4900, roomAmount:345450, paid:237000, baqiya:108450, history:[
-    {m:'2026-02',v:160000},{m:'2026-03',v:18000},{m:'2026-06',v:39000},{m:'2026-09',v:20000}
-  ]},
-  {block:'В', number:'3/7', name:'№34 Гафоров Махмад Шераф', phone:'+992933264041', area:69.3, price:5500, roomAmount:381150, paid:339000, baqiya:41000, history:[
-    {m:'2026-01',v:339000}
-  ]},
-  {block:'В', number:'3/8', name:'№27 Юсуфов Мухаммад Тал', phone:'+992935023962', area:66.5, price:4962, roomAmount:329973, paid:330000, baqiya:0, history:[
-    {m:'2026-02',v:330000}
-  ]},
-  {block:'В', number:'4/3', name:'№20 Юсуфова Файзимох Ахм', phone:'+992', area:70.5, price:4500, roomAmount:317250, paid:306100, baqiya:11150, history:[
-    {m:'2025-12',v:160000},{m:'2026-01',v:29000},{m:'2026-02',v:35600},{m:'2026-04',v:17000},{m:'2026-07',v:59100},{m:'2026-12',v:5400}
-  ]},
-  {block:'В', number:'4/4', name:'№10 Сафаров Сангак Рачабо', phone:'+992', area:49.8, price:4000, roomAmount:199200, paid:200000, baqiya:0, history:[
-    {m:'2025-10',v:200000}
-  ]},
-  {block:'В', number:'4/5', name:'№5 Куватова Замира Азамо', phone:'+992', area:49.8, price:4000, roomAmount:200000, paid:180000, baqiya:20000, history:[
-    {m:'2025-08',v:100000},{m:'2025-11',v:80000}
-  ]},
-  {block:'В', number:'4/6', name:'№30 Мачидов Зокирчон Зоир', phone:'+992', area:70.5, price:5000, roomAmount:352500, paid:181266, baqiya:171234, history:[
-    {m:'2026-02',v:114000},{m:'2026-03',v:11000},{m:'2026-04',v:11000},{m:'2026-06',v:12000},{m:'2026-07',v:11500},{m:'2026-08',v:11000},{m:'2026-09',v:10766}
-  ]},
-  {block:'В', number:'4/7', name:'№17 Миршарипов Мирзомуддин', phone:'+992', area:69.3, price:4000, roomAmount:277200, paid:110000, baqiya:167200, history:[
-    {m:'2025-11',v:100000},{m:'2026-01',v:10000}
-  ]},
-  {block:'В', number:'5/1', name:'№31 Шоймардиов Баргет Сафи', phone:'+992934100878', area:47.0, price:5000, roomAmount:235000, paid:191070, baqiya:43930, history:[
-    {m:'2026-03',v:75000},{m:'2026-04',v:13300},{m:'2026-05',v:13000},{m:'2026-06',v:13000},{m:'2026-07',v:12070},{m:'2026-08',v:13000}
-    ,{m:'2026-09',v:13000},{m:'2026-10',v:13000},{m:'2026-11',v:13000},{m:'2026-12',v:13000}
-  ]},
-  {block:'В', number:'5/7', name:'№8 Азизов Саламшо Курбона', phone:'+992800032511', area:69.3, price:4329, roomAmount:299999.7, paid:280930, baqiya:19050, history:[
-    {m:'2025-09',v:94860},{m:'2025-10',v:20000},{m:'2025-11',v:15170},{m:'2025-12',v:13100},{m:'2026-01',v:13300},{m:'2026-02',v:14300},{m:'2026-03',v:13200},{m:'2026-04',v:16070},{m:'2026-05',v:14680},{m:'2026-06',v:14450},{m:'2026-07',v:14000}
-    ,{m:'2026-08',v:14100},{m:'2026-09',v:6200},{m:'2026-10',v:7500},{m:'2026-11',v:10000}
-  ]},
-  {block:'В', number:'5/8', name:'№29 Болтаев Курбон Садикович', phone:'+992', area:66.5, price:5250, roomAmount:349125, paid:224000, baqiya:125125, history:[
-    {m:'2026-02',v:160000},{m:'2026-03',v:24000},{m:'2026-06',v:10000},{m:'2026-07',v:10000},{m:'2026-10',v:10000},{m:'2026-11',v:10000}
-  ]},
-  {block:'В', number:'6/1', name:'№32 Рахматова Мадина Кут...', phone:'+992935442611', area:47.0, price:4000, roomAmount:188000, paid:158000, baqiya:30000, history:[
-    {m:'2026-04',v:110000},{m:'2026-09',v:28000},{m:'2026-11',v:20000}
-  ]},
-  {block:'В', number:'6/4', name:'№13 Абдуллоев Саидакрам К...', phone:'+992', area:49.8, price:4000, roomAmount:199200, paid:164200, baqiya:35000, history:[
-    {m:'2025-11',v:60000},{m:'2025-12',v:8000},{m:'2026-01',v:8000},{m:'2026-02',v:8000},{m:'2026-03',v:8000},{m:'2026-04',v:8000},{m:'2026-05',v:8000},{m:'2026-06',v:8000},{m:'2026-07',v:8000},{m:'2026-08',v:8000},{m:'2026-09',v:8000},{m:'2026-10',v:8000}
-    ,{m:'2026-11',v:8000} ,{m:'2026-12',v:8200}
-  ]},
-  {block:'В', number:'6/5', name:'№47 Хомидов Аличон Муким', phone:'+992937455051', area:49.8, price:4300, roomAmount:215000, paid:215000, baqiya:0, history:[
-    {m:'2026-06',v:215000}
-  ]},
-  {block:'В', number:'7/1', name:'№33 Суфиева Махина Сироч...', phone:'+992909556155', area:47.0, price:3700, roomAmount:173900, paid:136260, baqiya:37640, history:[
-    {m:'2026-04',v:60000},{m:'2026-05',v:9420},{m:'2026-06',v:9420},{m:'2026-07',v:9420},{m:'2026-08',v:9420}
-    ,{m:'2026-10',v:18840} ,{m:'2026-11',v:9420},{m:'2026-12',v:9420}
-  ]},
-  {block:'В', number:'7/4', name:'№41 Шодмонзода Комрон Ш...', phone:'+992930024376', area:49.8, price:4000, roomAmount:200000, paid:55000, baqiya:145000, history:[
-    {m:'2026-05',v:25000},{m:'2026-06',v:15000},{m:'2026-11',v:10000},{m:'2026-12',v:5000}
-  ]},
-  {block:'В', number:'7/5', name:'№45 Курбонова Максуда Ма...', phone:'+992999999007', area:49.8, price:4000, roomAmount:200000, paid:120000, baqiya:80000, history:[
-    {m:'2026-05',v:100000},{m:'2026-08',v:20000}
-  ]},
-  {block:'В', number:'8/1', name:'№59 Хасанова Фируза Авазовна', phone:'+79120433205', area:47.0, price:5000, roomAmount:235000, paid:80770, baqiya:154230, history:[
-    {m:'2026-09',v:50000},{m:'2026-10',v:10270},{m:'2026-11',v:10000},{m:'2026-12',v:10500}
-  ]},
-  {block:'В', number:'8/4', name:'№60 Шоев Абдулманон Одилчон', phone:'+992555556076', area:50.0, price:4300, roomAmount:215000, paid:205000, baqiya:10000, history:[
-    {m:'2026-09',v:205000}
-  ]},
-  {block:'В', number:'8/5', name:'№56 Пиржанова Зулайхо Олимч', phone:'+992971200071', area:50.0, price:4200, roomAmount:210000, paid:135000, baqiya:75000, history:[
-    {m:'2026-08',v:120000},{m:'2026-09',v:15000}
-  ]},
-  {block:'В', number:'9/1', name:'№39 Шоймардиов Баргет Сафи', phone:'+992934100878', area:47.0, price:4600, roomAmount:216200, paid:163267, baqiya:52933, history:[
-    {m:'2026-05',v:110200},{m:'2026-06',v:7067},{m:'2026-07',v:26000},{m:'2026-10',v:7000},{m:'2026-11',v:7000},{m:'2026-12',v:6000}
-  ]}
-];
-
-const LAYOUT_AB = [
-  {floor:0,  units:[1,2,3,4,5,6,7]}, // 7 магазинов
-  {floor:1,  units:[1,2,3,4,5,6,7]}, // 7 магазинов
-  {floor:2,  units:[1,2,3,4,5,6,7]}, // 7 магазинов
-  {floor:3,  units:[1,2,3,4,5,6,7,8]},
-  {floor:4,  units:[1,2,3,4,5,6,7,8]},
-  {floor:5,  units:[1,2,3,4,5,6,7,8]},
-  {floor:6,  units:[1,2,3,4,5,6,7,8]},
-  {floor:7,  units:[1,2,3,4,5,6,7,8]},
-  {floor:8,  units:[1,2,3,4,5,6,7,8]},
-  {floor:9,  units:[1,2,3,4,5,6,7,8]},
-  {floor:10, units:[1,2,3,4,5]}
-];
-
-const LAYOUT_V = [
-  {floor:0,  units:[1,2,3,4,5]}, // 5 магазинов (как было)
-  {floor:1,  units:[1,2,3,4,5]}, // 5 магазинов (как было)
-  {floor:2,  units:[1,2,3,4,5]}, // 5 магазинов (как было)
-  {floor:3,  units:[1,2,3,4,5,6,7,8]},
-  {floor:4,  units:[1,2,3,4,5,6,7,8]},
-  {floor:5,  units:[1,2,3,4,5,6,7,8]},
-  {floor:6,  units:[1,2,3,4,5,6,7,8]},
-  {floor:7,  units:[1,2,3,4,5,6,7,8]},
-  {floor:8,  units:[1,2,3,4,5,6,7,8]},
-  {floor:9,  units:[1,2,3,4,5,6,7,8]},
-  {floor:10, units:[1,2,3,4,5]}
-];
-
-// Функция, которая выбирает нужную планировку в зависимости от блока
-function getLayout(block) {
-  return (block === 'А' || block === 'Б') ? LAYOUT_AB : LAYOUT_V;
+  }
+}
+function startWeather(){
+  initWeatherParts();
+  if(!wAnim)loopWeather();
+}
+function loopWeather(){
+  if(weatherMode==='off'){wAnim=null;return}
+  const W=window.innerWidth,H=window.innerHeight;
+  wCtx.clearRect(0,0,W,H);
+  if(weatherMode==='snow'){
+    wParts.forEach(p=>{
+      p.ph+=0.02;
+      p.y+=p.vy;
+      p.x+=p.vx+Math.sin(p.ph)*0.7;
+      if(p.y>H+10){p.y=-10;p.x=Math.random()*W}
+      if(p.x<-10)p.x=W+10;
+      if(p.x>W+10)p.x=-10;
+      wCtx.beginPath();
+      wCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      wCtx.fillStyle=`rgba(255,255,255,${p.a})`;
+      wCtx.shadowColor='rgba(100,180,255,0.85)';
+      wCtx.shadowBlur=5;
+      wCtx.fill();
+      wCtx.shadowBlur=0;
+    });
+  }else if(weatherMode==='rain'){
+    wCtx.strokeStyle='rgba(90,175,255,0.8)';
+    wCtx.lineWidth=1.6;
+    wCtx.lineCap='round';
+    wParts.forEach(p=>{
+      p.y+=p.vy;
+      p.x+=p.vx;
+      if(p.y>H+25){p.y=-20;p.x=Math.random()*W}
+      if(p.x<-25)p.x=W+25;
+      wCtx.globalAlpha=p.a;
+      wCtx.beginPath();
+      wCtx.moveTo(p.x,p.y);
+      wCtx.lineTo(p.x+p.vx*1.1,p.y+p.len);
+      wCtx.stroke();
+    });
+    wCtx.globalAlpha=1;
+  }
+  wAnim=requestAnimationFrame(loopWeather);
 }
 
-const BLOCKS = ['А','Б','В'];
-
-const ALL_OBJECTS = [];
-BLOCKS.forEach(block => {
-  const blockLayout = getLayout(block);
-  blockLayout.forEach(({floor, units}) => {
-    units.forEach(unit => {
-      const number = `${floor}/${unit}`;
-      const occ = OCCUPIED.find(o => o.block === block && o.number === number);
-      if (occ) {
-        const hasOwner = !!occ.name;
-        const bal = (occ.baqiya === null || occ.baqiya === undefined) ? null : Number(occ.baqiya);
-        ALL_OBJECTS.push({
-          block, number, floor, unit,
-          name: occ.name || '', phone: occ.phone || '+992', area: occ.area, price: occ.price,
-          roomAmount: occ.roomAmount, paid: occ.paid || 0, baqiya: bal,
-          history: occ.history || [],
-          status: !hasOwner ? 'free' : (bal === 0 ? 'sold' : 'installment')
-        });
-      } else {
-        ALL_OBJECTS.push({
-          block, number, floor, unit,
-          name: '', phone: '', area: null, price: null, roomAmount: null,
-          paid: 0, baqiya: null, history: [], status: 'free'
-        });
-      }
-    });
+/* ===== ПОДБОР ПОХОЖИХ ТОВАРОВ ===== */
+function getProdGroup(p){
+  const s=(p.tg+' '+p.ru+' '+p.en).toLowerCase();
+  if(/собун|мыло|soap/.test(s)) return 'soap';
+  if(/зарфшӯӣ|посуд|dishwash/.test(s)) return 'dish';
+  if(/салфетк|wipes/.test(s)) return 'wipes';
+  if(/парашок|порошок|powder/.test(s)) return 'powder';
+  if(/кондиционер|гели|gel|softener/.test(s)) return 'laundry_liq';
+  if(/спрей|spray/.test(s)) return 'spray';
+  return p.cat;
+}
+function getProdBrand(p){
+  const s=(p.tg+' '+p.ru+' '+p.en).toLowerCase();
+  const brands=['home plus','ramis','fayz','ave','ariel','dazhou','kris','bebe chance','parisa','pezhman','waziri','spif','aroma','royal lather','secret family','mix','season','do it',"romi's"];
+  return brands.find(b=>s.includes(b))||'';
+}
+function getSimilarProducts(id, limit=4){
+  const p=byId(id);
+  if(!p) return [];
+  const grp=getProdGroup(p), br=getProdBrand(p);
+  const scored=PRODUCTS.filter(x=>x.id!==id).map(x=>{
+    const xgrp=getProdGroup(x), xbr=getProdBrand(x);
+    let score=0;
+    if(xgrp===grp) score+=100;
+    if(x.cat===p.cat) score+=20;
+    if(br && xbr===br) score+=40;
+    if(x.w===p.w) score+=10;
+    score-=Math.abs(x.price-p.price)*0.5;
+    return {x,score};
   });
+  scored.sort((a,b)=>b.score-a.score);
+  let res=scored.filter(o=>o.score>=60).map(o=>o.x);
+  if(res.length<limit){
+    const rest=scored.filter(o=>o.score<60 && o.x.cat===p.cat).map(o=>o.x);
+    res=res.concat(rest);
+  }
+  return res.slice(0,limit);
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  history.replaceState({p:'home'},'');
+  document.documentElement.setAttribute('data-theme',state.theme);
+  $('theme-switch').checked=state.theme==='dark';
+  $('theme-btn').textContent=state.theme==='dark'?'☀️':'🌙';
+  $('phone-input').addEventListener('input',maskPhone);
+  $('w-phone').addEventListener('input',maskPhone);
+  ['w-name','w-phone','w-addr'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')submitWelcome()}));
+  const mainEl=document.querySelector('main');
+  mainEl.addEventListener('scroll',()=>{
+    $('to-top').style.display=mainEl.scrollTop>400?'block':'none';
+    if(state.page==='home'&&!homeLoading&&mainEl.scrollTop+mainEl.clientHeight>=mainEl.scrollHeight-500){
+      loadMoreHome();
+    }
+  });
+  window.addEventListener('popstate',e=>{
+    fromPop=true;
+    const st=e.state||{p:'home'};
+    if(st.p==='category' && st.cat){
+      state.cat=st.cat;
+      state.searchMode=!!st.searchMode;
+      state.q=st.q||'';
+      $('search-input').value=state.q;
+      renderCategoryPage();
+      go('category');
+    }else{
+      go(st.p||'home');
+    }
+    fromPop=false;
+  });
+  applyLang();
+  initWeather();
+  initBannerSlider();
+  $('home-feed').innerHTML='<div class="skeleton"></div><div class="skeleton"></div>';
+  setTimeout(renderHome,500);
+  if(state.profile.phone)localStorage.setItem(LS.onb,'1');
+  setTimeout(()=>{
+    const sp=$('splash');sp.classList.add('hide');setTimeout(()=>sp.remove(),600);
+    if(!localStorage.getItem(LS.onb)){$('welcome').classList.add('show');setTimeout(()=>$('w-name').focus(),400)}
+  },Math.max(0,1800-(Date.now()-START)));
 });
 
-function calcKpi(objects) {
-  const total = objects.length;
-  const sold = objects.filter(o => o.status === 'sold').length;
-  const inst = objects.filter(o => o.status === 'installment').length;
-  const free = objects.filter(o => o.status === 'free').length;
-  const paid = objects.reduce((s, o) => s + (o.paid || 0), 0);
-  const baqiya = objects.reduce((s, o) => s + (o.baqiya || 0), 0);
-  return { total, sold, inst, free, paid, baqiya };
+function submitWelcome(){
+  const n=$('w-name').value.trim(),p=$('w-phone').value.trim(),a=$('w-addr').value.trim(),e=$('w-err');
+  const bad=m=>{e.textContent=m};
+  if(n.length<2)return bad(t('reqName'));
+  if(p.replace(/\D/g,'').length<12)return bad(t('badPhone'));
+  if(a.length<3)return bad(t('reqAddr'));
+  Object.assign(state.profile,{name:n,phone:p,address:a});
+  save(LS.profile,state.profile);localStorage.setItem(LS.onb,'1');
+  renderProfile();$('welcome').classList.remove('show');
+  toast('✅ '+t('saved'));
 }
 
-const KPI = calcKpi(ALL_OBJECTS);
-
-function money(v) {
-  return new Intl.NumberFormat('ru-RU').format(Math.round(v || 0)) + ' с.';
+function applyLang(){
+  const d=D();
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=d[e.dataset.t]);
+  document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=d[e.dataset.p]);
+  $('lang-btn').textContent=$('w-lang').textContent=state.lang.toUpperCase();
+  $('w-name').placeholder=d.name;$('w-addr').placeholder=d.address;
+  $('name-input').placeholder=d.name;$('address-input').placeholder=d.address;
+  $('sort-sel').innerHTML=['sortDef','asc','desc','az'].map((k,i)=>{const v=['def','asc','desc','az'][i];return `<option value="${v}" ${sortBy===v?'selected':''}>${d[k]}</option>`}).join('');
+  renderProfile();renderBanners();renderCats();
+  if(state.page==='category') renderCategoryPage();
+  if($('home-feed').children.length===0) renderHome();
+  updateCartUI();
+  if(state.page==='cart')renderCart();
+  if(state.page==='favorites')renderFavs();
 }
+function cycleLang(){const o=['tg','ru','en'];state.lang=o[(o.indexOf(state.lang)+1)%3];localStorage.setItem(LS.lang,state.lang);applyLang()}
+function toggleTheme(){state.theme=state.theme==='light'?'dark':'light';localStorage.setItem(LS.theme,state.theme);document.documentElement.setAttribute('data-theme',state.theme);$('theme-switch').checked=state.theme==='dark';$('theme-btn').textContent=state.theme==='dark'?'☀️':'🌙'}
 
-function renderKpi() {
-  const el = document.getElementById('kpi');
-  const items = [
-    { label: t('kpiTotal'),  value: KPI.total,          color:'text-slate-100' },
-    { label: t('kpiSold'),   value: KPI.sold,           color:'text-emerald-400' },
-    { label: t('kpiInst'),   value: KPI.inst,           color:'text-amber-400' },
-    { label: t('kpiFree'),   value: KPI.free,           color:'text-slate-400' },
-    { label: t('kpiPaid'),   value: money(KPI.paid),    color:'text-emerald-300' },
-    { label: t('kpiBaqiya'), value: money(KPI.baqiya),  color:'text-rose-300' }
-  ];
-  el.innerHTML = items.map(i => `
-    <div class="bg-[#0f1624] border border-slate-800 rounded-xl sm:rounded-2xl px-2 py-1.5 sm:px-3 sm:py-2.5">
-      <div class="text-[9px] sm:text-[10px] uppercase tracking-wide text-slate-500 truncate">${i.label}</div>
-      <div class="text-xs sm:text-base font-semibold ${i.color} truncate">${i.value}</div>
-    </div>
-  `).join('');
-}
+function go(p, skipHistory=false){
+  const main=document.querySelector('main');
+  if(state.page!==p)pageScroll[state.page]=main.scrollTop;
+  state.page=p;
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+  $('page-'+p).classList.add('active');
 
-const state = { block: 'ALL', status: 'all', search: '' };
+  const navPage = (p==='category') ? 'catalog' : p;
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===navPage));
 
-function filteredObjects() {
-  return ALL_OBJECTS.filter(o => {
-    if (state.block !== 'ALL' && o.block !== state.block) return false;
-    if (state.status !== 'all' && o.status !== state.status) return false;
-    if (state.search) {
-      const q = state.search.toLowerCase();
-      const hay = `${o.name} ${o.number} ${o.block}`.toLowerCase();
-      if (!hay.includes(q)) return false;
+  if(p==='cart')renderCart();
+  if(p==='favorites')renderFavs();
+  if(p==='catalog')renderCats();
+
+  main.scrollTop = fromPop ? (pageScroll[p]||0) : 0;
+  renderBar();
+  if(!skipHistory && !fromPop){
+    if(p==='category'){
+      history.pushState({p:'category',cat:state.cat,searchMode:state.searchMode,q:state.q},'');
+    }else{
+      if(!(history.state&&history.state.p===p)) history.pushState({p},'');
     }
-    return true;
-  });
-}
-
-function renderTabs() {
-  const el = document.getElementById('tabs');
-  const tabs = [
-    { id:'ALL', label: t('tabAll') }, { id:'А', label: t('tabA') },
-    { id:'Б', label: t('tabB') },     { id:'В', label: t('tabV') }
-  ];
-  el.innerHTML = tabs.map(tb => `
-    <button data-block="${tb.id}" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl text-xs sm:text-sm border transition whitespace-nowrap
-      ${state.block === tb.id ? 'bg-brand-500 text-slate-950 border-brand-500 font-medium' : 'bg-[#0f1624] border-slate-700 text-slate-300 hover:border-slate-500'}">
-      ${tb.label}
-    </button>
-  `).join('');
-  el.querySelectorAll('button').forEach(btn => {
-    btn.onclick = () => { state.block = btn.dataset.block; renderAll(); };
-  });
-}
-
-function renderStatusFilter() {
-  const el = document.getElementById('statusFilter');
-  const statuses = [
-    { id:'all',         label: t('stAll') },
-    { id:'sold',        label: t('stSold') },
-    { id:'installment', label: t('stInst') },
-    { id:'free',        label: t('stFree') }
-  ];
-  el.innerHTML = statuses.map(s => `
-    <button data-status="${s.id}" class="px-2 py-1 sm:px-3 sm:py-1.5 rounded-md sm:rounded-lg text-[10px] sm:text-xs border transition whitespace-nowrap
-      ${state.status === s.id ? 'bg-slate-100 text-slate-900 border-slate-100 font-medium' : 'bg-[#0f1624] border-slate-700 text-slate-300 hover:border-slate-500'}">
-      ${s.label}
-    </button>
-  `).join('');
-  el.querySelectorAll('button').forEach(btn => {
-    btn.onclick = () => { state.status = btn.dataset.status; renderAll(); };
-  });
-}
-
-function renderChessboard(block) {
-  const objects = ALL_OBJECTS.filter(o => o.block === block);
-  const blockLayout = getLayout(block);
-  const floors = [...new Set(blockLayout.map(l => l.floor))].sort((a,b) => b - a);
-  const maxUnits = Math.max(...blockLayout.map(l => l.units.length));
-
-  const houseSvg = `<svg class="apt-sq-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-    <polyline points="9 22 9 12 15 12 15 22"></polyline>
-  </svg>`;
-
-  let rows = '';
-  floors.forEach(floor => {
-    const units = blockLayout.find(l => l.floor === floor).units;
-    let cells = '';
-    for (let i = 1; i <= maxUnits; i++) {
-      if (units.includes(i)) {
-        const obj = objects.find(o => o.floor === floor && o.unit === i);
-        const statusClass = obj.status === 'sold' ? 'status-sold' : obj.status === 'installment' ? 'status-inst' : 'status-free';
-        let tooltipText = `${obj.number} · `;
-        if (obj.status === 'free') {
-          tooltipText += 'Свободно';
-        } else {
-          tooltipText += `${obj.name} | Оплачено: ${money(obj.paid)}`;
-        }
-        cells += `
-          <div class="apt-square ${statusClass}" data-block="${block}" data-number="${obj.number}">
-            ${houseSvg}
-            <span class="apt-sq-number">${obj.number}</span>
-            <div class="apt-tooltip">${tooltipText}</div>
-          </div>
-        `;
-      } else {
-        cells += `<div class="h-[44px] sm:h-[52px]"></div>`;
-      }
-    }
-    rows += `
-      <div class="flex items-center gap-1 sm:gap-2 mb-1">
-        <div class="w-4 sm:w-7 text-[9px] sm:text-[10px] text-slate-500 text-right">${floor}</div>
-        <div class="grid flex-1 gap-1 sm:gap-1.5" style="grid-template-columns: repeat(${maxUnits}, minmax(0,1fr));">${cells}</div>
-      </div>
-    `;
-  });
-
-  const k = calcKpi(objects);
-  return `
-    <div class="bg-[#0f1624] border border-slate-800 rounded-xl sm:rounded-2xl p-2 sm:p-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2 sm:mb-4 gap-2">
-        <h3 class="font-semibold text-sm sm:text-lg">${t('blockWord')} ${block}</h3>
-        <div class="text-[10px] sm:text-[11px] font-medium text-slate-400 flex gap-2 sm:gap-3 bg-[#080c14]/60 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-slate-800 justify-center sm:justify-start">
-          <span class="text-emerald-400">${t('stSold')}: ${k.sold}</span>
-          <span class="text-amber-400">${t('stInst')}: ${k.inst}</span>
-          <span class="text-sky-400">${t('stFree')}: ${k.free}</span>
-        </div>
-      </div>
-      <div class="space-y-1 sm:space-y-1.5 overflow-x-auto pb-2 scrollbar-hide">${rows}</div>
-    </div>
-  `;
-}
-
-function renderChessboards() {
-  const el = document.getElementById('chessboards');
-  const blocks = state.block === 'ALL' ? BLOCKS : [state.block];
-  el.innerHTML = blocks.map(b => renderChessboard(b)).join('');
-  el.querySelectorAll('.apt-square').forEach(square => {
-    square.onclick = () => {
-      const obj = ALL_OBJECTS.find(o => o.block === square.dataset.block && o.number === square.dataset.number);
-      openModal(obj);
-    };
-  });
-}
-
-function statusBadge(status) {
-  if (status === 'sold') return `<span class="px-1.5 py-0.5 sm:px-2 rounded text-[9px] sm:text-[10px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${t('stSold')}</span>`;
-  if (status === 'installment') return `<span class="px-1.5 py-0.5 sm:px-2 rounded text-[9px] sm:text-[10px] bg-amber-500/15 text-amber-300 border border-amber-500/30">${t('stInst')}</span>`;
-  return `<span class="px-1.5 py-0.5 sm:px-2 rounded text-[9px] sm:text-[10px] bg-slate-700/40 text-slate-400 border border-slate-600/40">${t('stFree')}</span>`;
-}
-
-function renderTable() {
-  const objects = filteredObjects();
-  const wrap = document.getElementById('tableWrap');
-  document.getElementById('filteredCount').textContent = `${objects.length} ${t('pcs')}`;
-  if (!objects.length) {
-    wrap.innerHTML = `<div class="p-4 text-center text-xs text-slate-500">${t('notFound')}</div>`;
-    return;
   }
-  wrap.innerHTML = `
-    <table class="w-full text-[10px] sm:text-xs">
-      <thead class="bg-[#0f1624] sticky top-0">
-        <tr class="text-left text-slate-400">
-          <th class="px-2 py-1.5 sm:px-3 sm:py-2 font-medium">${t('thNum')}</th>
-          <th class="px-2 py-1.5 sm:px-3 sm:py-2 font-medium">${t('thBuyer')}</th>
-          <th class="px-2 py-1.5 sm:px-3 sm:py-2 font-medium">${t('thStatus')}</th>
-          <th class="px-2 py-1.5 sm:px-3 sm:py-2 font-medium text-right">${t('thPaid')}</th>
-          <th class="px-2 py-1.5 sm:px-3 sm:py-2 font-medium text-right">${t('thBaqiya')}</th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-slate-800">
-        ${objects.map(o => `
-          <tr class="hover:bg-slate-800/40 cursor-pointer" data-block="${o.block}" data-number="${o.number}">
-            <td class="px-2 py-1.5 sm:px-3 sm:py-2 whitespace-nowrap font-medium">${o.block}-${o.number}</td>
-            <td class="px-2 py-1.5 sm:px-3 sm:py-2 truncate max-w-[100px] sm:max-w-[140px]">${o.name || '—'}</td>
-            <td class="px-2 py-1.5 sm:px-3 sm:py-2">${statusBadge(o.status)}</td>
-            <td class="px-2 py-1.5 sm:px-3 sm:py-2 text-right whitespace-nowrap">${o.paid ? money(o.paid) : '—'}</td>
-            <td class="px-2 py-1.5 sm:px-3 sm:py-2 text-right whitespace-nowrap">${o.baqiya ? money(o.baqiya) : (o.baqiya === 0 ? '0 с.' : '—')}</td>
-          </tr>
-        `).join('')}
-      </tbody>
-    </table>
-  `;
-  wrap.querySelectorAll('tr[data-number]').forEach(tr => {
-    tr.onclick = () => {
-      const obj = ALL_OBJECTS.find(o => o.block === tr.dataset.block && o.number === tr.dataset.number);
-      openModal(obj);
-    };
+}
+
+const HEART='<svg fill="FILL" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>';
+const imgTag=(p,cls)=>p.img?`<img src="${p.img}" class="${cls}" loading="lazy" alt="" onerror="this.outerHTML='<div class=\\'${cls} emoji\\'>${p.emoji}</div>'">`:`<div class="${cls} emoji">${p.emoji}</div>`;
+function cardHTML(p){
+  const f=state.favs.includes(p.id);
+  return `<div class="product-card" onclick="openProduct('${p.id}')">
+      ${p.old?`<div class="disc-badge">-${Math.round((1-p.price/p.old)*100)}%</div>`:''}
+      <button class="fav-btn ${f?'active':''}" onclick="event.stopPropagation();toggleFav('${p.id}',this)">${HEART.replace('FILL',f?'currentColor':'none')}</button>
+      <div class="product-img-container">${imgTag(p,'product-img')}</div>
+      <div class="product-price">${p.price} ${CUR}${p.old?`<s>${p.old} ${CUR}</s>`:''}</div>
+      <div class="product-name">${p[state.lang]}</div>
+      <div class="product-dosage">${p.w}</div>
+      <div class="card-act" data-id="${p.id}"></div></div>`;
+}
+function renderProducts(cid,items){
+  const c=$(cid);
+  if(!items.length){c.innerHTML=`<div class="empty-msg">🔍 ${t('none')}</div>`;return}
+  c.innerHTML=items.map(cardHTML).join('');
+  syncCards();
+}
+function appendProducts(cid,items){
+  const c=$(cid);
+  c.insertAdjacentHTML('beforeend', items.map(cardHTML).join(''));
+  syncCards();
+}
+function syncCards(){
+  document.querySelectorAll('.card-act').forEach(w=>{
+    const id=w.dataset.id,q=state.cart[id]||0;
+    w.innerHTML=q?`<div class="stepper" onclick="event.stopPropagation()"><button onclick="cardQty('${id}',-1)">−</button><b>${q}</b><button onclick="cardQty('${id}',1)">+</button></div>`
+      :`<button class="add-btn" onclick="event.stopPropagation();cardQty('${id}',1)">+ ${t('cart')}</button>`;
   });
 }
+function cardQty(id,d){d>0?addToCart(id):updateQty(id,-1)}
 
-function renderAll() {
-  renderKpi();
-  renderTabs();
-  renderStatusFilter();
-  renderChessboards();
-  renderTable();
+function renderBanners(){
+  $('banner-slider').innerHTML=BANNERS.map((b,i)=>`<div class="banner" data-i="${i}" onclick="bannerGo(${i})"><img src="${b.img}" alt="Banner ${i+1}" draggable="false" onerror="this.parentElement.style.background='linear-gradient(135deg,#0d5e33,#27b365)';this.style.display='none'"></div>`).join('');
+  $('banner-dots').innerHTML=BANNERS.length>1?BANNERS.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''):'';
+}
+function bannerGo(i){const l=BANNERS[i].link;if(!l)return;l==='catalog'?go('catalog'):openCategory(l)}
+let bannerTimer;
+function initBannerSlider(){
+  const sl=$('banner-slider');
+  const idx=()=>{const b=sl.children[0];if(!b)return 0;const step=b.getBoundingClientRect().width+12;return Math.round(sl.scrollLeft/step)};
+  sl.addEventListener('scroll',()=>{const i=idx();document.querySelectorAll('#banner-dots i').forEach((d,k)=>d.classList.toggle('on',k===i))});
+  clearInterval(bannerTimer);
+  bannerTimer=setInterval(()=>{if(state.page!=='home'||BANNERS.length<2)return;const i=(idx()+1)%BANNERS.length;const b=sl.children[i];if(b)sl.scrollTo({left:b.offsetLeft-sl.offsetLeft,behavior:'smooth'})},4500);
 }
 
-function showSheet(modal, content) {
-  modal.classList.remove('hidden');
-  if (window.innerWidth <= 640) setTimeout(() => content.classList.add('open'), 10);
+/* ===== ОТРИСОВКА КАТЕГОРИЙ ===== */
+function productCountByCat(catId){
+  if(catId==='all') return PRODUCTS.length;
+  return PRODUCTS.filter(p=>p.cat===catId).length;
 }
+function renderCats(){
+  // Главная — 4 колонки
+  $('home-categories').innerHTML=CATS.filter(c=>c.id!=='all').map(c=>`<div class="category-item" onclick="openCategory('${c.id}')"><div class="category-icon cat-${c.id}">${CAT_ICONS[c.id]||c.emoji}</div><span>${c[state.lang]}</span></div>`).join('');
 
-function hideSheet(modal, content) {
-  if (window.innerWidth <= 640) {
-    content.classList.remove('open');
-    setTimeout(() => modal.classList.add('hidden'), 250);
-  } else modal.classList.add('hidden');
-}
-
-/* === Хелперы для кнопок связи === */
-function extractClientName(fullName) {
-  if (!fullName) return '';
-  let name = fullName.replace(/^№\s*\d+\s*/i, '').trim();
-  name = name.replace(/^\d+\s*/, '').trim();
-  const parts = name.split(/\s+/).filter(Boolean);
-  return parts.slice(0, 2).join(' ');
-}
-
-function formatDateShort(d) {
-  const dd = String(d.getDate()).padStart(2, '0');
-  const mm = String(d.getMonth() + 1).padStart(2, '0');
-  const yy = String(d.getFullYear()).slice(-2);
-  return `${dd}.${mm}.${yy}`;
-}
-
-function openModal(obj) {
-  const modal = document.getElementById('modal');
-  const content = document.getElementById('modalContent');
-  document.getElementById('modalTitle').textContent = `${t('blockWord')} ${obj.block} · ${obj.number}`;
-
-  /* === Кнопки Звонок / Сообщение === */
-  const hasBuyer = !!obj.name;
-  const clientName = extractClientName(obj.name) || 'клиент';
-  const todayStr = formatDateShort(new Date());
-  const messageText = `Салом ${clientName}, Хотиррасон менамоем, ки имрӯз, ${todayStr}, муҳлати пардохти моҳонаи манзили шумо фаро расидааст. Лутфан, пардохти моҳонаро сари вақт анҷом диҳед.
-Ташаккур барои эътимод ва таваҷҷӯҳ!
-Бо эҳтиром,
-Хисрав Сохтмон`;
-  
-  const clientPhone = obj.phone || '+992'; 
-  const telHref = `tel:${clientPhone}`;
-  const smsHref = `sms:${clientPhone}?body=` + encodeURIComponent(messageText);
-
-  const contactBlock = hasBuyer ? `
-    <div class="flex gap-2 justify-end pt-3 mt-1 border-t border-slate-800/50">
-      <a href="${telHref}"
-         class="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 rounded-lg text-[11px] font-medium transition border border-emerald-500/30">
-        <span>📞</span><span>${t('callBtn')}</span>
-      </a>
-      <a href="${smsHref}"
-         class="flex items-center gap-1.5 px-3 py-1.5 bg-brand-500/10 text-brand-500 hover:bg-brand-500/20 rounded-lg text-[11px] font-medium transition border border-brand-500/30">
-        <span>💬</span><span>${t('messageBtn')}</span>
-      </a>
-    </div>` : '';
-
-  const historyRows = obj.history && obj.history.length
-    ? obj.history.map(h => {
-        const [year, month] = h.m.split('-');
-        const monthNames = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
-        const displayMonth = `${monthNames[parseInt(month) - 1]} ${year}`;
-        return `
-        <tr class="border-b border-slate-800/60 text-xs sm:text-sm">
-          <td class="py-1.5 sm:py-2 text-slate-400">${displayMonth}</td>
-          <td class="py-1.5 sm:py-2 text-right font-medium">${money(h.v)}</td>
-        </tr>`;
-      }).join('')
-    : `<tr><td colspan="2" class="py-4 text-center text-xs text-slate-500">${t('noHistory')}</td></tr>`;
-
-  document.getElementById('modalBody').innerHTML = `
-    <div class="space-y-3 sm:space-y-4">
-      <div class="grid grid-cols-2 gap-2 sm:gap-3">
-        <div class="bg-[#080c14]/60 border border-slate-800 rounded-xl p-2 sm:p-3">
-          <div class="text-[9px] sm:text-[10px] text-slate-500 uppercase">${t('buyerLabel')}</div>
-          <div class="text-xs sm:text-sm font-medium mt-0.5 sm:mt-1">${obj.name || t('freeWord')}</div>
-        </div>
-        <div class="bg-[#080c14]/60 border border-slate-800 rounded-xl p-2 sm:p-3">
-          <div class="text-[9px] sm:text-[10px] text-slate-500 uppercase">${t('statusLabel')}</div>
-          <div class="mt-0.5 sm:mt-1">${statusBadge(obj.status)}</div>
-        </div>
-        <div class="bg-[#080c14]/60 border border-slate-800 rounded-xl p-2 sm:p-3">
-          <div class="text-[9px] sm:text-[10px] text-slate-500 uppercase">${t('areaLabel')}</div>
-          <div class="text-xs sm:text-sm font-medium mt-0.5 sm:mt-1">${obj.area ? obj.area + ' м²' : '—'}</div>
-        </div>
-        <div class="bg-[#080c14]/60 border border-slate-800 rounded-xl p-2 sm:p-3">
-          <div class="text-[9px] sm:text-[10px] text-slate-500 uppercase">${t('costLabel')}</div>
-          <div class="text-xs sm:text-sm font-medium mt-0.5 sm:mt-1">${obj.roomAmount ? money(obj.roomAmount) : '—'}</div>
-        </div>
-        <div class="bg-[#080c14]/60 border border-slate-800 rounded-xl p-2 sm:p-3">
-          <div class="text-[9px] sm:text-[10px] text-slate-500 uppercase">${t('paidLabel')}</div>
-          <div class="text-xs sm:text-sm font-semibold text-emerald-300 mt-0.5 sm:mt-1">${money(obj.paid)}</div>
-        </div>
-        <div class="bg-[#080c14]/60 border border-slate-800 rounded-xl p-2 sm:p-3">
-          <div class="text-[9px] sm:text-[10px] text-slate-500 uppercase">${t('baqiyaLabel')}</div>
-          <div class="text-xs sm:text-sm font-semibold text-rose-300 mt-0.5 sm:mt-1">${obj.baqiya !== null ? money(obj.baqiya) : '—'}</div>
-        </div>
+  // Каталог — 2 колонки с крупными иконками, только категории
+  const allCount=productCountByCat('all');
+  let html=`<div class="cat-card cat-card-all" onclick="openCategory('all')">
+    <div class="cat-card-all-wrap">
+      <div class="cat-card-icon">${CAT_ICONS.all}</div>
+      <div>
+        <div class="cat-card-name">${t('allProducts')}</div>
+        <div class="cat-card-count">${allCount} ${t('catFound')}</div>
+      </div>
+    </div>
+    <div class="cat-card-arrow">›</div>
+  </div>`;
+  html+=CATS.filter(c=>c.id!=='all').map(c=>{
+    const cnt=productCountByCat(c.id);
+    return `<div class="cat-card" onclick="openCategory('${c.id}')">
+      <div class="cat-card-top">
+        <div class="cat-card-icon cat-${c.id}">${CAT_ICONS[c.id]||c.emoji}</div>
+        <div class="cat-card-arrow">›</div>
       </div>
       <div>
-        <h4 class="text-[10px] sm:text-xs uppercase tracking-wide text-slate-500 mb-1.5 sm:mb-2">${t('historyTitle')}</h4>
-        <div class="bg-[#080c14]/60 border border-slate-800 rounded-xl overflow-hidden max-h-[250px] sm:max-h-[300px] overflow-y-auto">
-          <table class="w-full"><tbody>${historyRows}</tbody></table>
-        </div>
+        <div class="cat-card-name">${c[state.lang]}</div>
+        <div class="cat-card-count">${cnt} ${t('catFound')}</div>
       </div>
-      ${contactBlock}
     </div>`;
-  showSheet(modal, content);
-}
-
-function closeModal() {
-  hideSheet(document.getElementById('modal'), document.getElementById('modalContent'));
-}
-
-/* =========================================================
-   РАЗДЕЛ ОПЛАТЫ
-   ========================================================= */
-const generateMonths = () => {
-  const months = [];
-  const monthNames = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
-  let d = new Date(2025, 7, 1);
-  const end = new Date(2028, 11, 31);
-  while (d <= end) {
-    months.push({
-      id: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`,
-      label: `${monthNames[d.getMonth()]} ${String(d.getFullYear()).slice(2)}`
-    });
-    d.setMonth(d.getMonth() + 1);
-  }
-  return months;
-};
-
-const PAYMENT_MONTHS = generateMonths();
-let PAYMENTS_DB = {};
-
-const payState = {
-  viewMode: 'matrix',
-  selectedMonth: '2026-01'
-};
-
-function syncPaymentsFromHistory() {
-  PAYMENTS_DB = {};
-  ALL_OBJECTS.forEach(obj => {
-    if (!obj.history || obj.history.length === 0) return;
-    const key = `${obj.block}-${obj.number}`;
-    if (!PAYMENTS_DB[key]) PAYMENTS_DB[key] = {};
-    obj.history.forEach(h => {
-      if (h.m) {
-        PAYMENTS_DB[key][h.m] = (PAYMENTS_DB[key][h.m] || 0) + h.v;
-      }
-    });
-  });
-  savePaymentsDB();
-}
-
-function savePaymentsDB() {
-  localStorage.setItem('paymentsDB', JSON.stringify(PAYMENTS_DB));
-}
-
-function initMonthSelector() {
-  const sel = document.getElementById('payFilterMonth');
-  sel.innerHTML = PAYMENT_MONTHS.map(m => `<option value="${m.id}">${m.label}</option>`).join('');
-  sel.value = payState.selectedMonth;
-  sel.onchange = (e) => {
-    payState.selectedMonth = e.target.value;
-    renderPaymentsTable();
-  };
-}
-
-document.getElementById('btnViewMatrix').onclick = () => {
-  payState.viewMode = 'matrix';
-  document.getElementById('btnViewMatrix').className = 'flex-1 sm:flex-none px-2 py-1 sm:px-3 sm:py-1.5 rounded-md text-[10px] sm:text-xs font-medium transition bg-slate-700 text-white';
-  document.getElementById('btnViewSingle').className = 'flex-1 sm:flex-none px-2 py-1 sm:px-3 sm:py-1.5 rounded-md text-[10px] sm:text-xs font-medium transition text-slate-400 hover:text-slate-200';
-  document.getElementById('monthSelectorWrap').classList.add('hidden');
-  document.getElementById('monthSelectorWrap').classList.remove('flex');
-  document.getElementById('payFilterPayment').classList.add('hidden');
-  renderPaymentsTable();
-};
-
-document.getElementById('btnViewSingle').onclick = () => {
-  payState.viewMode = 'single';
-  document.getElementById('btnViewSingle').className = 'flex-1 sm:flex-none px-2 py-1 sm:px-3 sm:py-1.5 rounded-md text-[10px] sm:text-xs font-medium transition bg-slate-700 text-white';
-  document.getElementById('btnViewMatrix').className = 'flex-1 sm:flex-none px-2 py-1 sm:px-3 sm:py-1.5 rounded-md text-[10px] sm:text-xs font-medium transition text-slate-400 hover:text-slate-200';
-  document.getElementById('monthSelectorWrap').classList.remove('hidden');
-  document.getElementById('monthSelectorWrap').classList.add('flex');
-  document.getElementById('payFilterPayment').classList.remove('hidden');
-  renderPaymentsTable();
-};
-
-function renderPaymentsTable() {
-  const wrap = document.getElementById('paymentsTableWrap');
-  const filterBlock = document.getElementById('payFilterBlock').value;
-  const filterStatus = document.getElementById('payFilterStatus').value;
-
-  let objects = ALL_OBJECTS.filter(o => o.status !== 'free');
-  if (filterBlock !== 'ALL') objects = objects.filter(o => o.block === filterBlock);
-  if (filterStatus !== 'all') objects = objects.filter(o => o.status === filterStatus);
-
-  if (payState.viewMode === 'single') {
-    const filterPayment = document.getElementById('payFilterPayment').value;
-    if (filterPayment !== 'all') {
-      objects = objects.filter(obj => {
-        const key = `${obj.block}-${obj.number}`;
-        const val = (PAYMENTS_DB[key] && PAYMENTS_DB[key][payState.selectedMonth]) || 0;
-        if (filterPayment === 'paid') return val > 0;
-        if (filterPayment === 'unpaid') return val === 0;
-        return true;
-      });
-    }
-  }
-
-  if (!objects.length) {
-    wrap.innerHTML = `<div class="p-8 text-center text-slate-500 text-xs sm:text-sm">Нет объектов по выбранным фильтрам</div>`;
-    wrap.scrollTop = 0;
-    return;
-  }
-
-  const now = new Date();
-  const currentMonthId = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-
-  /* === РЕЖИМ 1: СПИСОК ЗА КОНКРЕТНЫЙ МЕСЯЦ === */
-  if (payState.viewMode === 'single') {
-    const month = payState.selectedMonth;
-    const monthLabel = PAYMENT_MONTHS.find(m => m.id === month)?.label || month;
-    let totalReceived = 0;
-    let debtorsCount = 0;
-    let desktopRows = '';
-    let mobileCards = '';
-
-    objects.forEach((obj, index) => {
-      const key = `${obj.block}-${obj.number}`;
-      const val = (PAYMENTS_DB[key] && PAYMENTS_DB[key][month]) || 0;
-      const isPaid = val > 0;
-      if (isPaid) totalReceived += val;
-      else debtorsCount++;
-
-      desktopRows += `
-        <tr class="border-b border-slate-800 hover:bg-slate-800/30 transition">
-          <td class="px-4 py-3 text-xs text-slate-500 whitespace-nowrap">${index + 1}</td>
-          <td class="px-4 py-3 text-xs font-medium whitespace-nowrap">${key}</td>
-          <td class="px-4 py-3 text-xs text-slate-300">${obj.name}</td>
-          <td class="px-4 py-3">
-            ${isPaid
-              ? `<span class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">Оплачено</span>`
-              : `<span class="px-2 py-1 rounded bg-rose-500/20 text-rose-400 text-[10px] font-bold">Не оплачено</span>`
-            }
-          </td>
-          <td class="px-4 py-3 text-right text-xs font-bold ${isPaid ? 'text-emerald-300' : 'text-slate-500'}">
-            ${isPaid ? money(val) : '—'}
-          </td>
-          <td class="px-4 py-3 text-center">
-            <button onclick="togglePayment('${key}', '${month}', ${month > currentMonthId})"
-              class="px-3 py-1.5 rounded-lg text-[10px] font-medium transition whitespace-nowrap
-              ${isPaid
-                ? 'bg-rose-500/10 text-rose-300 border border-rose-500/30 hover:bg-rose-500/20'
-                : 'bg-brand-500 text-slate-950 hover:bg-brand-600'}">
-              ${isPaid ? 'Отменить' : '➕ Внести'}
-            </button>
-          </td>
-        </tr>
-      `;
-
-      mobileCards += `
-        <div class="bg-[#0f1624] border border-slate-800 p-3 rounded-xl flex flex-col gap-2">
-          <div class="flex justify-between items-center">
-            <span class="font-bold text-brand-500 text-sm">${key}</span>
-            ${isPaid
-              ? `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">Оплачено</span>`
-              : `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 text-[10px] font-bold">Не оплачено</span>`
-            }
-          </div>
-          <div class="text-xs text-slate-300">${obj.name}</div>
-          <div class="flex justify-between items-center mt-1 border-t border-slate-800 pt-2">
-            <span class="text-[10px] text-slate-500 uppercase">Сумма:</span>
-            <span class="text-sm font-bold ${isPaid ? 'text-emerald-300' : 'text-slate-500'}">
-              ${isPaid ? money(val) : '—'}
-            </span>
-          </div>
-          <button onclick="togglePayment('${key}', '${month}', ${month > currentMonthId})"
-            class="w-full mt-1 px-3 py-2 rounded-lg text-xs font-medium transition
-            ${isPaid
-              ? 'bg-rose-500/10 text-rose-300 border border-rose-500/30 hover:bg-rose-500/20'
-              : 'bg-brand-500 text-slate-950 hover:bg-brand-600'}">
-            ${isPaid ? 'Отменить оплату' : '➕ Внести оплату'}
-          </button>
-        </div>
-      `;
-    });
-
-    document.getElementById('payTotalReceived').textContent = money(totalReceived);
-    document.getElementById('payTotalDebtors').textContent = debtorsCount;
-
-    wrap.innerHTML = `
-      <div class="bg-[#080c14]/80 px-3 py-2 sm:px-4 sm:py-2 border-b border-slate-700 text-xs sm:text-sm font-semibold text-brand-500 flex justify-between items-center sticky top-0 z-20 backdrop-blur">
-        <span>Оплаты за: ${monthLabel}</span>
-      </div>
-      <div class="md:hidden block p-3 space-y-2">${mobileCards}</div>
-      <div class="hidden md:block overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-          <thead class="bg-[#0f1624] shadow-sm border-b border-slate-800">
-            <tr class="text-slate-400 text-[10px] uppercase tracking-wider">
-              <th class="px-4 py-2 font-medium border-b border-slate-800 w-10">№</th>
-              <th class="px-4 py-2 font-medium border-b border-slate-800">Квартира</th>
-              <th class="px-4 py-2 font-medium border-b border-slate-800">Покупатель</th>
-              <th class="px-4 py-2 font-medium border-b border-slate-800">Статус</th>
-              <th class="px-4 py-2 font-medium text-right border-b border-slate-800">Сумма</th>
-              <th class="px-4 py-2 font-medium text-center border-b border-slate-800">Действие</th>
-            </tr>
-          </thead>
-          <tbody>${desktopRows}</tbody>
-        </table>
-      </div>
-    `;
-    wrap.scrollTop = 0;
-    return;
-  }
-
-  /* === РЕЖИМ 2: МАТРИЦА === */
-  let totalReceived = 0;
-  let debtorsCount = 0;
-
-  let thead = `<tr>
-    <th class="hide-on-mobile sticky left-0 top-0 z-30 bg-[#0f1624] px-2 py-2 sm:px-3 sm:py-3 text-center text-[10px] sm:text-xs font-semibold text-slate-300 border-b border-r border-slate-700 w-[30px] min-w-[30px]">№</th>
-    <th class="matrix-sticky-apt sticky left-0 sm:left-[30px] top-0 z-30 bg-[#0f1624] px-2 py-2 sm:px-3 sm:py-3 text-left text-[10px] sm:text-xs font-semibold text-slate-300 border-b border-r border-slate-700 min-w-[60px] sm:min-w-[90px]">Кв.</th>
-    <th class="matrix-sticky-buyer sticky left-[60px] sm:left-[120px] top-0 z-30 bg-[#0f1624] px-2 py-2 sm:px-3 sm:py-3 text-left text-[10px] sm:text-xs font-semibold text-slate-300 border-b border-r border-slate-700 min-w-[100px] sm:min-w-[150px]">Покупатель</th>`;
-
-  PAYMENT_MONTHS.forEach(m => {
-    thead += `<th class="sticky top-0 z-20 bg-[#0f1624] px-1 py-2 sm:px-2 sm:py-3 text-center text-[9px] sm:text-[10px] font-medium text-slate-400 border-b border-r border-slate-800 min-w-[60px] sm:min-w-[70px]">${m.label}</th>`;
-  });
-  thead += `</tr>`;
-
-  let tbody = '';
-  objects.forEach((obj, index) => {
-    const key = `${obj.block}-${obj.number}`;
-    const objPayments = PAYMENTS_DB[key] || {};
-    let row = `<tr class="hover:bg-slate-800/30 transition">
-      <td class="hide-on-mobile sticky left-0 z-10 bg-[#0f1624] px-2 py-2 sm:px-3 text-center text-[10px] sm:text-xs text-slate-500 border-b border-r border-slate-800">${index + 1}</td>
-      <td class="matrix-sticky-apt sticky left-0 sm:left-[30px] z-10 bg-[#0f1624] px-2 py-2 sm:px-3 text-[10px] sm:text-xs font-medium border-b border-r border-slate-800 whitespace-nowrap">${key}</td>
-      <td class="matrix-sticky-buyer sticky left-[60px] sm:left-[120px] z-10 bg-[#0f1624] px-2 py-2 sm:px-3 text-[10px] sm:text-xs text-slate-300 border-b border-r border-slate-800 truncate max-w-[100px] sm:max-w-[150px]" title="${obj.name}">${obj.name || '—'}</td>`;
-
-    PAYMENT_MONTHS.forEach(m => {
-      const val = objPayments[m.id] || 0;
-      const isPaid = val > 0;
-      const isFuture = m.id > currentMonthId;
-      let cellClass = "text-center border-b border-r border-slate-800 p-1 cursor-pointer transition";
-      let content = '';
-      if (isFuture) {
-        cellClass += " bg-[#080c14]/30";
-        content = `<span class="text-[9px] sm:text-[10px] text-slate-600">—</span>`;
-      } else if (isPaid) {
-        cellClass += " bg-emerald-500/20 hover:bg-emerald-500/30";
-        content = `<span class="text-[9px] sm:text-[10px] text-emerald-300 font-bold">${money(val)}</span>`;
-        totalReceived += val;
-      } else {
-        cellClass += " bg-rose-500/10 hover:bg-rose-500/20";
-        content = `<span class="text-[9px] sm:text-[10px] text-rose-400/80 font-medium">Не опл.</span>`;
-        debtorsCount++;
-      }
-      row += `<td class="${cellClass}" onclick="togglePayment('${key}', '${m.id}', ${isFuture})">${content}</td>`;
-    });
-    row += `</tr>`;
-    tbody += row;
-  });
-
-  document.getElementById('payTotalReceived').textContent = money(totalReceived);
-  document.getElementById('payTotalDebtors').textContent = debtorsCount;
-
-  wrap.innerHTML = `
-    <table class="w-full text-left border-collapse">
-      <thead>${thead}</thead>
-      <tbody>${tbody}</tbody>
-    </table>
-  `;
-  wrap.scrollTop = 0;
-}
-
-window.togglePayment = function(objKey, monthId, isFuture) {
-  if (isFuture) return;
-  if (!PAYMENTS_DB[objKey]) PAYMENTS_DB[objKey] = {};
-  if (PAYMENTS_DB[objKey][monthId] > 0) {
-    if (confirm(`Отменить оплату для ${objKey} за ${monthId}?`)) {
-      delete PAYMENTS_DB[objKey][monthId];
-    }
-  } else {
-    const obj = ALL_OBJECTS.find(o => `${o.block}-${o.number}` === objKey);
-    const defaultAmount = obj.roomAmount ? Math.round((obj.roomAmount / 12) / 100) * 100 : 5000;
-    const input = prompt(`Введите сумму оплаты для ${objKey} за ${monthId}:`, defaultAmount);
-    if (input !== null) {
-      const amount = parseFloat(input.replace(/\s/g, '').replace(',', '.'));
-      if (!isNaN(amount) && amount > 0) {
-        PAYMENTS_DB[objKey][monthId] = amount;
-      }
-    }
-  }
-  savePaymentsDB();
-  renderPaymentsTable();
-};
-
-document.getElementById('paymentsBtn').onclick = () => {
-  document.getElementById('paymentsModal').classList.remove('hidden');
-  if (!document.getElementById('payFilterMonth').options.length) {
-    initMonthSelector();
-  }
-  renderPaymentsTable();
-};
-
-document.querySelectorAll('#paymentsClose, #paymentsCloseDesk').forEach(btn => {
-  if (btn) btn.onclick = () => {
-    document.getElementById('paymentsModal').classList.add('hidden');
-  };
-});
-document.getElementById('paymentsBackdrop').onclick = () => {
-  document.getElementById('paymentsModal').classList.add('hidden');
-};
-document.getElementById('payFilterBlock').onchange = renderPaymentsTable;
-document.getElementById('payFilterStatus').onchange = renderPaymentsTable;
-document.getElementById('payFilterPayment').onchange = renderPaymentsTable;
-
-/* =========================================================
-   ОТЧЁТЫ (Firebase)
-   ========================================================= */
-const IMGBB_KEYS = [
-  '4b7f7e2d31a3612f63e8f09ae45cb516',
-  '044c84fb33e068293052ead694715174',
-  'ae79450043550a3062e2c2d40308a877'
-];
-
-const FIREBASE_PROJECT_ID = 'control-dom-509c9';
-const FIREBASE_API_KEY = 'AIzaSyCO93lwu3eW46nxJJM3BhG2qkMobp89CYE';
-const FIRESTORE_ROOT = 'https://firestore.googleapis.com/v1/projects/' + FIREBASE_PROJECT_ID + '/databases/(default)/documents';
-const REPORTS_COLLECTION = FIRESTORE_ROOT + '/reports';
-
-const REPORT_TTL = 10 * 24 * 60 * 60 * 1000;
-const DAILY_LIMIT = 10;
-
-const REPORT_IDS = ['abdulloh', 'faridun', 'firdas', 'hisrav', 'gumruk'];
-const REPORT_NAMES = {
-  abdulloh: { ru: 'ОТЧЕТ АБДУЛЛОХ', tj: 'ҲИСОБОТ АБДУЛЛОҲ' },
-  faridun:  { ru: 'ОТЧЕТ ФАРИДУН',  tj: 'ҲИСОБОТ ФАРИДУН'  },
-  firdas:   { ru: 'ОТЧЕТ ФИРДАС',   tj: 'ҲИСОБОТ ФИРДАС'   },
-  hisrav:   { ru: 'ОТЧЕТ ХИСРАВ',   tj: 'ҲИСОБОТ ХИСРАВ'   },
-  gumruk:   { ru: 'ВОРИДОТ ГУМРУК', tj: 'ВОРИДОТ ГУМРУК'   }
-};
-
-function reportName(id) {
-  const n = REPORT_NAMES[id];
-  if (!n) return id;
-  return n[lang] || n.ru;
-}
-
-function toFsValue(v) {
-  if (v === null || v === undefined) return { nullValue: null };
-  if (typeof v === 'string') return { stringValue: v };
-  if (typeof v === 'boolean') return { booleanValue: v };
-  if (typeof v === 'number') return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
-  return { stringValue: String(v) };
-}
-
-function fromFsValue(v) {
-  if (!v || typeof v !== 'object') return null;
-  if ('stringValue' in v) return v.stringValue;
-  if ('integerValue' in v) return Number(v.integerValue);
-  if ('doubleValue' in v) return Number(v.doubleValue);
-  if ('booleanValue' in v) return !!v.booleanValue;
-  if ('nullValue' in v) return null;
-  if ('timestampValue' in v) return v.timestampValue;
-  return null;
-}
-
-function fsDocToReport(doc) {
-  const f = doc.fields || {};
-  return {
-    id: (doc.name || '').split('/').pop(),
-    reportType: fromFsValue(f.reportType),
-    imageUrl: fromFsValue(f.imageUrl),
-    dateUploaded: fromFsValue(f.dateUploaded),
-    deleteAfter: fromFsValue(f.deleteAfter),
-    customDate: fromFsValue(f.customDate),
-    note: fromFsValue(f.note)
-  };
-}
-
-let reportsCache = {};
-let reportsState = 'idle';
-let reportsError = '';
-REPORT_IDS.forEach(id => { reportsCache[id] = []; });
-
-function reportsFor(id) { return reportsCache[id] || []; }
-
-async function deleteReportDoc(docId) {
-  const url = REPORTS_COLLECTION + '/' + encodeURIComponent(docId) + '?key=' + encodeURIComponent(FIREBASE_API_KEY);
-  const res = await fetch(url, { method: 'DELETE' });
-  if (!res.ok && res.status !== 404) {
-    let txt = '';
-    try { txt = await res.text(); } catch (e) {}
-    throw new Error('HTTP ' + res.status + ' ' + String(txt).slice(0, 200));
-  }
-}
-
-async function addReportDoc(item) {
-  const body = { fields: {
-    reportType:   toFsValue(item.reportType),
-    imageUrl:     toFsValue(item.imageUrl),
-    dateUploaded: toFsValue(item.dateUploaded),
-    deleteAfter:  toFsValue(item.deleteAfter),
-    customDate:   toFsValue(item.customDate || ''),
-    note:         toFsValue(item.note || '')
-  }};
-  const url = REPORTS_COLLECTION
-    + '?key=' + encodeURIComponent(FIREBASE_API_KEY)
-    + '&documentId=' + encodeURIComponent(item.id);
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body)
-  });
-  if (!res.ok) {
-    let txt = '';
-    try { txt = await res.text(); } catch (e) {}
-    throw new Error('HTTP ' + res.status + ' ' + String(txt).slice(0, 200));
-  }
-  return res.json();
-}
-
-async function loadReportsFromServer() {
-  const fresh = {};
-  REPORT_IDS.forEach(id => { fresh[id] = []; });
-  const now = Date.now();
-  const expiredIds = [];
-  const collected = [];
-  let pageToken = '';
-  let guard = 0;
-  do {
-    guard++;
-    if (guard > 20) break;
-    let url = REPORTS_COLLECTION
-      + '?key=' + encodeURIComponent(FIREBASE_API_KEY)
-      + '&pageSize=300';
-    if (pageToken) url += '&pageToken=' + encodeURIComponent(pageToken);
-    const res = await fetch(url, { method: 'GET' });
-    if (!res.ok) {
-      let txt = '';
-      try { txt = await res.text(); } catch (e) {}
-      throw new Error('HTTP ' + res.status + ' ' + String(txt).slice(0, 200));
-    }
-    const data = await res.json();
-    const docs = Array.isArray(data.documents) ? data.documents : [];
-    docs.forEach(d => collected.push(d));
-    pageToken = data.nextPageToken || '';
-  } while (pageToken);
-
-  collected.forEach(d => {
-    const r = fsDocToReport(d);
-    if (r.deleteAfter && Number(r.deleteAfter) < now) {
-      expiredIds.push(r.id);
-    } else {
-      if (fresh[r.reportType]) fresh[r.reportType].push(r);
-    }
-  });
-
-  for (const id of expiredIds) {
-    try { await deleteReportDoc(id); } catch (e) {}
-  }
-
-  reportsCache = fresh;
-  reportsState = 'ready';
-}
-
-function renderReports() {
-  const wrap = document.getElementById('reportsBody');
-  if (reportsState === 'loading' || reportsState === 'idle') {
-    wrap.innerHTML = `<div class="text-center text-xs text-slate-500 py-4">${t('loadingReports')}</div>`;
-    if (reportsState === 'idle') {
-      reportsState = 'loading';
-      loadReportsFromServer().then(renderReports).catch(err => {
-        reportsState = 'error';
-        reportsError = err.message;
-        renderReports();
-      });
-    }
-    return;
-  }
-  
-  if (reportsState === 'error') {
-    wrap.innerHTML = `
-      <div class="text-center text-xs text-rose-400 py-4">
-        ${t('firebaseErr')} ${reportsError}
-        <br><button onclick="loadReportsFromServer().then(renderReports)" class="mt-2 px-3 py-1 bg-slate-800 rounded">${t('retry')}</button>
-        <div class="mt-2 text-[10px] text-slate-500">${t('rulesHint')}</div>
-      </div>
-    `;
-    return;
-  }
-
-  wrap.innerHTML = REPORT_IDS.map(id => {
-    const list = reportsFor(id);
-    return `
-      <div class="mb-4">
-        <h4 class="font-semibold text-sm mb-2">${reportName(id)}</h4>
-        ${list.length === 0 ? `<div class="text-xs text-slate-500">${t('noReports')}</div>` : `
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            ${list.map(r => `
-              <div class="relative group bg-[#080c14] border border-slate-800 rounded-lg overflow-hidden">
-                <img src="${r.imageUrl}" class="w-full h-24 object-cover cursor-pointer" onclick="window.open('${r.imageUrl}', '_blank')" />
-                <div class="p-1.5 text-[10px]">
-                  <div class="text-slate-400">${r.customDate || r.dateUploaded.split('T')[0]}</div>
-                  <div class="text-slate-300 truncate">${r.note || t('reportNoteEmpty')}</div>
-                </div>
-                <button onclick="deleteReport('${r.id}')" class="absolute top-1 right-1 bg-black/60 hover:bg-rose-500 text-white w-5 h-5 rounded flex items-center justify-center text-[10px] opacity-0 group-hover:opacity-100 transition">✕</button>
-              </div>
-            `).join('')}
-          </div>
-        `}
-      </div>
-    `;
   }).join('');
+  $('catalog-categories').innerHTML=html;
+
+  // Вкладки внутри страницы категории
+  $('catalog-tabs').innerHTML=CATS.map(c=>`<button class="tab-btn ${state.cat===c.id && !state.searchMode?'active':''}" onclick="switchCatTab('${c.id}')">${c[state.lang]}</button>`).join('');
 }
 
-window.deleteReport = async function(id) {
-  if (!confirm(t('confirmDelete'))) return;
-  try {
-    await deleteReportDoc(id);
-    for (const key in reportsCache) {
-      reportsCache[key] = reportsCache[key].filter(r => r.id !== id);
+function switchCatTab(id){
+  state.cat=id;
+  state.searchMode=false;
+  state.q='';
+  $('search-input').value='';
+  $('s-clear').style.display='none';
+  renderCategoryPage();
+  renderCats();
+  history.replaceState({p:'category',cat:state.cat,searchMode:false,q:''},'');
+  document.querySelector('main').scrollTop=0;
+}
+
+/* ===== ОТКРЫТИЕ КАТЕГОРИИ ===== */
+function openCategory(id){
+  state.cat=id;
+  state.searchMode=false;
+  state.q='';
+  $('search-input').value='';
+  $('s-clear').style.display='none';
+  renderCategoryPage();
+  renderCats();
+  go('category');
+}
+
+function renderCategoryPage(){
+  const catObj=CATS.find(c=>c.id===state.cat)||CATS[0];
+  let title, sub, ico;
+  if(state.searchMode){
+    title=t('searchRes');
+    sub=`"${state.q}"`;
+    ico=`<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:var(--primary)"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>`;
+  }else{
+    title=catObj[state.lang];
+    sub=`${productCountByCat(state.cat)} ${t('catFound')}`;
+    ico=CAT_ICONS[state.cat]||`<span style="font-size:26px">${catObj.emoji}</span>`;
+  }
+  $('cat-page-title').textContent=title;
+  $('cat-page-sub').textContent=sub;
+  $('cat-page-ico').innerHTML=ico;
+
+  renderCategory();
+}
+
+function renderCategory(){
+  let a=PRODUCTS.slice();
+  if(state.searchMode){
+    const q=state.q.trim().toLowerCase();
+    a=a.filter(p=>[p.tg,p.ru,p.en].some(s=>s.toLowerCase().includes(q)));
+  }else if(state.cat!=='all'){
+    a=a.filter(p=>p.cat===state.cat);
+  }
+  if(sortBy==='asc')a.sort((x,y)=>x.price-y.price);
+  if(sortBy==='desc')a.sort((x,y)=>y.price-x.price);
+  if(sortBy==='az')a.sort((x,y)=>x[state.lang].localeCompare(y[state.lang]));
+  $('catalog-count').textContent=`${a.length} ${t('found')}`;
+  renderProducts('category-products',a);
+}
+
+/* ПОИСК */
+function onSearch(v){
+  state.q=v;
+  $('s-clear').style.display=v?'block':'none';
+  if(v.trim().length>0){
+    state.searchMode=true;
+    renderCategoryPage();
+    if(state.page!=='category'){
+      go('category');
+    }else{
+      history.replaceState({p:'category',cat:state.cat,searchMode:true,q:state.q},'');
     }
-    renderReports();
-  } catch (e) {
-    alert(t('deleteErr') + e.message);
+  }else{
+    state.searchMode=false;
+    if(state.page==='category'){
+      renderCategoryPage();
+      history.replaceState({p:'category',cat:state.cat,searchMode:false,q:''},'');
+    }else{
+      renderCats();
+    }
   }
-};
+}
+function clearSearch(){
+  $('search-input').value='';
+  state.q='';
+  state.searchMode=false;
+  $('s-clear').style.display='none';
+  if(state.page==='category') renderCategoryPage();
+  else go('catalog');
+}
 
-document.getElementById('reportsBtn').onclick = () => {
-  document.getElementById('reportsModal').classList.remove('hidden');
-  renderReports();
-};
-document.getElementById('reportsClose').onclick = () => document.getElementById('reportsModal').classList.add('hidden');
-document.getElementById('reportsBackdrop').onclick = () => document.getElementById('reportsModal').classList.add('hidden');
+function renderHome(){
+  if(!PRODUCTS.length) return;
+  renderProducts('home-feed', shuffle(PRODUCTS));
+  homeLoading=false;
+}
+function loadMoreHome(){
+  if(homeLoading) return;
+  homeLoading=true;
+  appendProducts('home-feed', shuffle(PRODUCTS));
+  setTimeout(()=>homeLoading=false,400);
+}
 
-/* =========================================================
-   ИНИЦИАЛИЗАЦИЯ
-   ========================================================= */
-document.addEventListener('DOMContentLoaded', () => {
-  applyLanguage(lang);
-  applyTheme(localStorage.getItem('theme') || 'dark');
-  syncPaymentsFromHistory();
-  renderAll();
-  
-  // Погода
-  updateWeatherBtn();
-  initParticles();
-  document.getElementById('weatherBtn')?.addEventListener('click', toggleWeather);
-  document.getElementById('weatherBtnMob')?.addEventListener('click', toggleWeather);
-
-  // Обработчики поиска
-  const searchInput = document.getElementById('search');
-  if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-      state.search = e.target.value;
-      renderTable();
-    });
+function openProduct(id){
+  const p=byId(id);if(!p)return;
+  const f=state.favs.includes(id);
+  const catObj=CATS.find(c=>c.id===p.cat)||{};
+  const catName=catObj[state.lang]||'';
+  const rel=getSimilarProducts(id,4);
+  $('product-detail-content').innerHTML=`
+    ${imgTag(p,'detail-img')}
+    <div class="detail-title">${p[state.lang]}</div>
+    <div class="detail-sub">${p.w}${catName?' · '+catName:''}</div>
+    <div class="detail-price-row"><div class="detail-price">${p.price} ${CUR}</div>${p.old?`<s>${p.old} ${CUR}</s>`:''}</div>
+    <div class="stock-info">✓ ${t('inStock')}</div>
+    <div class="detail-actions">
+      <div class="card-act" data-id="${id}"></div>
+      <button class="icon-btn dfav ${f?'active':''}" onclick="toggleFav('${id}',this)">${HEART.replace('FILL',f?'currentColor':'none')}</button>
+      <button class="icon-btn" onclick="shareProduct('${id}')"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4M18 8a3 3 0 100-6 3 3 0 000 6zM6 15a3 3 0 100-6 3 3 0 000 6zM18 22a3 3 0 100-6 3 3 0 000 6z"/></svg></button>
+    </div>
+    ${rel.length?`<div class="section-title"><h2>${t('similar')}</h2></div><div class="product-grid" id="rel-grid"></div>`:''}`;
+  syncCards();
+  if(rel.length){
+    renderProducts('rel-grid',rel);
+    syncCards();
   }
-  
-  // Закрытие модалки
-  const modalClose = document.getElementById('modalClose');
-  const modalBackdrop = document.getElementById('modalBackdrop');
-  if (modalClose) modalClose.onclick = closeModal;
-  if (modalBackdrop) modalBackdrop.onclick = closeModal;
-  
-  // Переключатели темы и языка
-  const themeBtn = document.getElementById('themeBtn');
-  const themeBtnMob = document.getElementById('themeBtnMob');
-  if (themeBtn) themeBtn.onclick = () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
-  if (themeBtnMob) themeBtnMob.onclick = () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+  go('product');
+  document.querySelector('main').scrollTop=0;
+}
+function shareProduct(id){
+  const p=byId(id),txt=`${p[state.lang]} — ${p.price} ${CUR}`;
+  if(navigator.share)navigator.share({title:'JAIHUN MARKET',text:txt,url:location.href}).catch(()=>{});
+  else if(navigator.clipboard)navigator.clipboard.writeText(`${txt} ${location.href}`).then(()=>toast('✅ '+t('copied')));
+}
 
-  const langBtn = document.getElementById('langBtn');
-  const langBtnMob = document.getElementById('langBtnMob');
-  if (langBtn) langBtn.onclick = () => applyLanguage(lang === 'ru' ? 'tj' : 'ru');
-  if (langBtnMob) langBtnMob.onclick = () => applyLanguage(lang === 'ru' ? 'tj' : 'ru');
-});
+function addToCart(id){state.cart[id]=(state.cart[id]||0)+1;save(LS.cart,state.cart);updateCartUI();toast(`✅ ${byId(id)[state.lang]} ${t('added')}`)}
+function removeFromCart(id){delete state.cart[id];save(LS.cart,state.cart);updateCartUI();renderCart()}
+function updateQty(id,d){const n=(state.cart[id]||0)+d;if(n<=0)return removeFromCart(id);state.cart[id]=n;save(LS.cart,state.cart);updateCartUI();renderCart()}
+function clearCart(){state.cart={};save(LS.cart,state.cart);updateCartUI();renderCart()}
+function updateCartUI(){
+  const c=count();
+  [$('cart-badge'),$('nav-badge')].forEach(b=>{b.style.display=c?'flex':'none';b.textContent=c});
+  syncCards();renderBar();
+}
+function renderBar(){
+  const c=count(),b=$('cart-bar');
+  if(!c||state.page==='cart'){b.style.display='none';return}
+  b.style.display='flex';
+  b.innerHTML=`<span>🛒 ${t('cart')} · ${c} ${t('pcs')}</span><span>${subtotal()} ${CUR}</span>`;
+}
+function renderCart(){
+  const ids=Object.keys(state.cart).filter(id=>byId(id));
+  const empty=!ids.length;
+  $('cart-empty').classList.toggle('hidden',!empty);
+  $('checkout-section').classList.toggle('hidden',empty);
+  $('free-bar').classList.toggle('hidden',empty);
+  if(empty){$('cart-items').innerHTML='';return}
+  $('cart-items').innerHTML=ids.map(id=>{
+    const p=byId(id),q=state.cart[id];
+    return `<div class="cart-item">${imgTag(p,'cart-item-img')}<div class="cart-item-info">
+      <div class="cart-item-title">${p[state.lang]}</div><div class="cart-item-price">${p.price*q} ${CUR}</div>
+      <div class="cart-item-actions"><div class="qty-control"><button class="qty-btn" onclick="updateQty('${id}',-1)">−</button><span class="qty-val">${q}</span><button class="qty-btn" onclick="updateQty('${id}',1)">+</button></div>
+      <button class="remove-btn" onclick="removeFromCart('${id}')"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button></div></div></div>`}).join('');
+  const s=subtotal(),f=fee(s),left=FREE-s;
+  $('sum-sub').textContent=`${s} ${CUR}`;
+  $('sum-del').textContent=f?`${f} ${CUR}`:t('free');
+  $('sum-total').textContent=`${s+f} ${CUR}`;
+  $('free-bar').innerHTML=(left>0?`<div class="fb-t">🚚 ${t('left').replace('{n}',left+' '+CUR)}</div>`:`<div class="fb-t ok">🎉 ${t('freeOk')}</div>`)+`<div class="fb-track"><i style="width:${Math.min(100,s/FREE*100)}%"></i></div>`;
+  if(!$('name-input').value)$('name-input').value=state.profile.name||'';
+  if(!$('phone-input').value)$('phone-input').value=state.profile.phone||'';
+  if(!$('address-input').value)$('address-input').value=state.profile.address||'';
+}
+function maskPhone(e){
+  let d=e.target.value.replace(/\D/g,'');if(d.startsWith('992'))d=d.slice(3);d=d.slice(0,9);
+  let o='+992';if(d)o+=' '+d.slice(0,2);if(d.length>2)o+=' '+d.slice(2,5);if(d.length>5)o+=' '+d.slice(5,7);if(d.length>7)o+=' '+d.slice(7,9);
+  e.target.value=d?o:'';
+}
+
+function toggleFav(id,btn){
+  const i=state.favs.indexOf(id);i>-1?state.favs.splice(i,1):state.favs.push(id);
+  save(LS.favs,state.favs);
+  if(btn){btn.classList.toggle('active',i<0);btn.querySelector('svg').setAttribute('fill',i<0?'currentColor':'none')}
+  if(state.page==='favorites')renderFavs();
+}
+function renderFavs(){
+  const a=PRODUCTS.filter(p=>state.favs.includes(p.id));
+  $('favorites-empty').classList.toggle('hidden',!!a.length);
+  if(a.length)renderProducts('favorites-list',a);else $('favorites-list').innerHTML='';
+}
+
+function checkout(method){
+  const name=$('name-input').value.trim(),phone=$('phone-input').value.trim(),address=$('address-input').value.trim();
+  if(phone.replace(/\D/g,'').length<12){toast('📞 '+t('badPhone'));$('phone-input').focus();return}
+  const rows=Object.entries(state.cart).map(([id,q])=>{const p=byId(id);return p&&{n:p[state.lang],q,s:p.price*q}}).filter(Boolean);
+  const sub=rows.reduce((a,r)=>a+r.s,0),f=fee(sub),total=sub+f;
+  let txt=`🛒 *Супориши нав аз JAIHUN MARKET!*\n\n`;
+  if(name)txt+=`👤 Ном: ${name}\n`;
+  txt+=`📞 Телефон: ${phone}\n`;
+  if(address)txt+=`📍 Суроға: ${address}\n`;
+  txt+=`\n📦 *Таркиби фармоиш:*\n`+rows.map(r=>`- ${r.n} (${r.q} шт) = ${r.s} ${CUR}`).join('\n');
+  txt+=`\n\n🚚 Интиқол: ${f?f+' '+CUR:'Ройгон'}\n💰 *Ҳамагӣ: ${total} ${CUR}*\n\n_${t('orderMsg')}_`;
+  const enc=encodeURIComponent(txt);
+  window.open(method==='wa'?`https://wa.me/${WA_PHONE}?text=${enc}`:`https://t.me/share/url?url=${encodeURIComponent('Заказ JAIHUN MARKET')}&text=${enc}`,'_blank');
+  save(LS.orders,[{date:new Date().toLocaleString(),rows,total},...load(LS.orders,[])].slice(0,20));
+  Object.assign(state.profile,{name:name||state.profile.name,phone,address:address||state.profile.address});
+  save(LS.profile,state.profile);renderProfile();
+  toast('✅ '+t('sent'));clearCart();
+}
+
+function renderProfile(){
+  const p=state.profile;
+  $('prof-name').textContent=(p.name||t('guest'))+' ✎';
+  $('prof-phone').textContent=p.phone||t('noPhone');
+  $('avatar-img').style.display=p.avatar?'block':'none';
+  $('avatar-letter').style.display=p.avatar?'none':'block';
+  if(p.avatar)$('avatar-img').src=p.avatar;else $('avatar-letter').textContent=p.name?p.name[0].toUpperCase():'J';
+}
+function uploadAvatar(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{state.profile.avatar=ev.target.result;save(LS.profile,state.profile);renderProfile();toast('✅ '+t('saved'))};
+  r.readAsDataURL(f);
+}
+function editField(field){openModal('input',field)}
+function clearData(){if(!confirm(t('confirm')))return;localStorage.clear();location.reload()}
+
+function openModal(type,field){
+  const ok=$('modal-ok'),cancel=$('modal-cancel'),inp=$('modal-input'),text=$('modal-text');
+  cancel.textContent=t('cancel');cancel.style.display='block';ok.style.display='none';inp.style.display='none';
+  if(type==='orders'){
+    $('modal-title').textContent=t('myOrders');
+    const o=load(LS.orders,[]);
+    text.innerHTML=o.length?o.map(r=>`<div class="order-row"><div style="color:var(--text-muted);font-size:11px">${r.date}</div>${r.rows.map(x=>`${x.n} × ${x.q}`).join(', ')}<div><b>${r.total} ${CUR}</b></div></div>`).join(''):`<div style="padding:20px 0">${t('noOrders')}</div>`;
+  }else if(type==='about'){
+    $('modal-title').textContent=t('about');text.textContent=t('aboutText');
+  }else if(type==='support'){
+    $('modal-title').textContent=t('support');
+    text.innerHTML=`<div style="font-size:16px;font-weight:700;color:var(--primary);margin:20px 0">${SUPPORT}</div>`;
+    ok.style.display='block';ok.textContent=t('call');ok.onclick=()=>{location.href='tel:'+SUPPORT.replace(/\s/g,'')};
+  }else if(type==='input'){
+    $('modal-title').textContent=field==='name'?t('newName'):t('newAddr');text.textContent='';
+    inp.style.display='block';inp.value=state.profile[field]||'';
+    ok.style.display='block';ok.textContent=t('save');
+    ok.onclick=()=>{state.profile[field]=inp.value.trim();save(LS.profile,state.profile);renderProfile();closeModal();toast('✅ '+t('saved'))};
+    setTimeout(()=>inp.focus(),100);
+  }
+  $('custom-modal').classList.add('active');
+}
+function closeModal(){$('custom-modal').classList.remove('active')}
+
+let toastT;
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2200)}
 </script>
 </body>
 </html>
